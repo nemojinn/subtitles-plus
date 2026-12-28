@@ -85,6 +85,66 @@ unsafe extern "system" fn enqueue(connection: usize, command: *const Command, to
     unsafe { std::mem::transmute::<usize, Enqueue>(REAL.load(Ordering::Acquire))(connection, command, total) }
 }
 
+/// Tequila Native `opus::decode` RVA and request layout (`crates/tequila-sound/src/opus.rs`).
+const OPUS_DECODE_RVA: usize = 0x4F2_0AD0;
+const OPUS_HEAD: usize = 2;
+
+#[repr(C)]
+struct OpusRequest {
+    packet: *const u8,
+    bytes: u64,
+    _10: u32,
+    stream: i32,
+}
+
+type OpusDecodeFn = unsafe extern "system" fn(*const OpusRequest);
+static REAL_OPUS_DECODE: AtomicUsize = AtomicUsize::new(0);
+
+unsafe extern "system" fn opus_decode_hook(request: *const OpusRequest) {
+    if !request.is_null()
+        && let Some(ears) = EARS.get()
+    {
+        let _ = std::panic::catch_unwind(|| unsafe {
+            let r = &*request;
+            let len = r.bytes as usize;
+            if !r.packet.is_null() && r.stream >= 0 && len > OPUS_HEAD && len <= 0x1_0000 {
+                let payload = std::slice::from_raw_parts(r.packet.add(OPUS_HEAD), len - OPUS_HEAD);
+                ears.packet(1, r.stream as u32, payload);
+            }
+        });
+    }
+    let real = REAL_OPUS_DECODE.load(Ordering::Acquire);
+    if real != 0 {
+        unsafe { std::mem::transmute::<usize, OpusDecodeFn>(real)(request) };
+    }
+}
+
+/// If Tequila Native replaced `addr` with `jmp rel32` -> `jmp [rip+0]; <u64 target>`,
+/// redirects the 8-byte target pointer in the relay stub to `ours`.
+unsafe fn hook_tequila_relay(addr: usize, ours: usize, keep: &AtomicUsize) -> bool {
+    unsafe {
+        let code = std::slice::from_raw_parts(addr as *const u8, 5);
+        if code[0] != 0xE9 {
+            return false;
+        }
+        let rel = i32::from_le_bytes([code[1], code[2], code[3], code[4]]);
+        let stub = (addr + 5).wrapping_add_signed(rel as isize);
+        let stub_bytes = std::slice::from_raw_parts(stub as *const u8, 14);
+        if stub_bytes[..6] != [0xFF, 0x25, 0x00, 0x00, 0x00, 0x00] {
+            return false;
+        }
+        let real = usize::from_le_bytes(stub_bytes[6..14].try_into().unwrap());
+        keep.store(real, Ordering::Release);
+        let mut old = 0u32;
+        if VirtualProtect((stub + 6) as *const _, 8, PAGE_EXECUTE_READWRITE, &mut old) == 0 {
+            return false;
+        }
+        std::ptr::write_unaligned((stub + 6) as *mut usize, ours);
+        VirtualProtect((stub + 6) as *const _, 8, old, &mut old);
+        true
+    }
+}
+
 /// The video comes from memory, so what should say its name is its first byte.
 const FROM_MEMORY: u32 = 0x0400_0000;
 
@@ -166,7 +226,7 @@ fn find(other_build: &mut Option<(u32, u32)>) -> Option<(Game, usize)> {
             continue;
         }
         match image(base) {
-            Some((STAMP, SIZE)) => {}
+            Some((STAMP, size)) if size >= SIZE && size <= SIZE + 0x0010_0000 => {}
             Some(other) => {
                 if other.1 > 0x0400_0000 {
                     *other_build = Some(other);
@@ -216,7 +276,14 @@ pub fn install(ears: &'static Ears) -> Option<Game> {
     };
     log!("Found the game at {:#x}", game.base);
     let _ = EARS.set(ears);
-    if swap(game.base + ENQUEUE_SLOT, enqueue as *const () as usize, &REAL, real) {
+    let got_xapu = swap(game.base + ENQUEUE_SLOT, enqueue as *const () as usize, &REAL, real);
+    let got_tequila = unsafe {
+        hook_tequila_relay(game.base + OPUS_DECODE_RVA, opus_decode_hook as *const () as usize, &REAL_OPUS_DECODE)
+    };
+    if got_tequila {
+        log!("Hooked Tequila Native Opus decoder");
+    }
+    if got_xapu || got_tequila {
         Some(game)
     } else {
         log!("Windows won't let us listen in on the audio. The mod stops here");
