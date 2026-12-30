@@ -830,13 +830,14 @@ impl Diary {
             log!("Radio {}, tuned to {name}{whose}", if *on { "on" } else { "off" });
             self.clips.clear();
         }
-        for h in heard.iter().filter(|_| *on) {
+        for h in heard {
             let clip = &library.clips[h.clip as usize];
             let ours = Director::ours(library, clip, &view.radio).is_some();
             if !self.clips.insert((h.clip, *station, ours)) {
                 continue;
             }
             let game = match tracks.iter().find_map(|t| t.is(clip)) {
+                _ if !*on => "the player's own radio is off",
                 Some(Why::Hash) => "the game agrees, by name",
                 Some(_) => "the game agrees, by length",
                 None if tracks.is_empty() => "the game doesn't say what it plays",
@@ -844,6 +845,7 @@ impl Diary {
             };
             let verdict = match clip.kind {
                 _ if ours => "Yours",
+                _ if !*on => "A radio somewhere around",
                 Kind::News | Kind::Advert => "Not sure it's yours",
                 _ => "Someone else's",
             };
