@@ -7,7 +7,7 @@
 //! (addresses in the comments, for whoever ports this to the next build).
 
 use crate::clips::ID;
-use crate::director::{Radio, Track};
+use crate::director::{Nearby, Radio, Track};
 use crate::mem::{address, copy, pointer, read, text};
 use crate::screens::{Place, Reading, Source, Wish};
 use crate::street::{Air, Clock, How, Line, Own, People, Person, Talker, plain};
@@ -47,6 +47,27 @@ const TRACK_INFO: [usize; 2] = [0x2f0, 0x2f8];
 /// 0x144fc4550: length in seconds.
 const TRACK_SECONDS: usize = 0x350;
 const TRACK_SIZE: usize = 0x360;
+
+/// 0x142433b00: a station keeps a list of all the radios that have it on, those
+/// of cars and those that stand around. 0x142432340 turns them on and off. The
+/// manager has room for 256 stations, and how many there are (0x145335960).
+const STATIONS: usize = 0x40;
+const STATION_COUNT: usize = 0x840;
+const STATION_RADIO_COUNT: usize = 0x354;
+const STATION_RADIOS: usize = 0x358;
+/// Of a radio: which sort it is, how loud, whether it's on, and from here on
+/// where, which depends on the sort (slot 0x40 of its functions). That's the
+/// thing it is part of, or else a place in meters, or where to find that.
+const RADIO_KIND: usize = 0x388;
+const RADIO_LOUD: usize = 0x39c;
+const RADIO_PLAYS: usize = 0x3d7;
+const RADIO_OWNER: usize = 0x3e8;
+const RADIO_PLACE: usize = 0x3f0;
+/// In cars (0x1416bcfe0), in things like a boombox (0x1414e4a00), and those
+/// whose place is kept elsewhere (0x1402248b0). The rest have a place.
+const IN_A_CAR: u32 = 2;
+const IN_A_THING: u32 = 3;
+const PLACE_ELSEWHERE: u32 = 6;
 
 /// From a vehicle to its radio, the way 0x144fd45c0 goes. First 0x144ec34b0:
 /// the vehicle's number leads to its row in a table, and the row to its parts.
@@ -316,16 +337,69 @@ impl Game {
         let riding = !driving && pointer(manager + RADIO_VEHICLE).is_some();
         // Zero is a station we can't read. Podcasts still work then, since no
         // other car plays them.
-        let name = self.station().and_then(|s| read(pointer(s + STATION_INFO)? + INFO_NAME));
+        let name = self.station().and_then(Self::station_name);
         let station = name.or((driving || riding && on).then_some(0));
-        Radio { on, station, riding, tracks: Vec::new() }
+        Radio { on, station, riding, ..Radio::default() }
+    }
+
+    fn station_name(station: usize) -> Option<u32> {
+        read(pointer(station + STATION_INFO)? + INFO_NAME)
+    }
+
+    /// The radios that stand around in the world, and none of those in cars.
+    pub fn radios_around(&self) -> Vec<Nearby> {
+        let all = || {
+            let player = Self::position(pointer(self.at(PLAYER))?)?;
+            let manager = pointer(self.at(RADIO))?;
+            let mut found = Vec::new();
+            for station in Self::pointers(Some(manager + STATIONS), manager + STATION_COUNT)? {
+                let radios = Self::pointers(pointer(station + STATION_RADIOS), station + STATION_RADIO_COUNT);
+                let Some(name) = Self::station_name(station) else {
+                    continue;
+                };
+                found.extend(
+                    radios.into_iter().flatten().filter_map(|radio| Self::nearby(radio, station, name, player)),
+                );
+            }
+            Some(found)
+        };
+        all().unwrap_or_default()
+    }
+
+    /// The pointers in a list, and where it says how many they are.
+    fn pointers(at: Option<usize>, count: usize) -> Option<Vec<usize>> {
+        let mut all = vec![0u64; read::<u32>(count)?.min(256) as usize];
+        (!all.is_empty() && copy(at?, &mut all)).then(|| all.into_iter().filter_map(address).collect())
+    }
+
+    fn nearby(id: usize, station: usize, name: u32, player: [f32; 3]) -> Option<Nearby> {
+        let kind = read::<u32>(id + RADIO_KIND).filter(|&kind| kind != IN_A_CAR)?;
+        let raw = |at: usize| read(at).zip(read(at + 4)).zip(read(at + 8)).map(|((x, y), z)| [x, y, z]);
+        let place = match kind {
+            IN_A_THING => pointer(id + RADIO_OWNER).and_then(Self::position).or_else(|| raw(id + RADIO_PLACE)),
+            PLACE_ELSEWHERE => pointer(id + RADIO_PLACE).and_then(raw),
+            _ => raw(id + RADIO_PLACE),
+        };
+        let place = place.filter(|&place| place != [0.0; 3])?;
+        Some(Nearby {
+            id,
+            kind,
+            station,
+            name,
+            on: read::<u8>(id + RADIO_PLAYS)? != 0,
+            loud: read(id + RADIO_LOUD)?,
+            meters: Self::between(place, player)?,
+        })
     }
 
     /// What the tuned station is playing. More than one while it crosses over
     /// from one track to the next.
     pub fn tracks(&self) -> Vec<Track> {
+        self.station().map_or(Vec::new(), Self::tracks_of)
+    }
+
+    pub fn tracks_of(station: usize) -> Vec<Track> {
         let list = || {
-            let station = self.station()?;
             let count = read::<u32>(station + STATION_TRACK_COUNT)?.min(16) as usize;
             let mut tracks = Vec::new();
             for i in 0..count {

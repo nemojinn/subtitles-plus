@@ -67,11 +67,13 @@ SETTINGS
 The mod has its own page in VISE's menu. In the game, press F4 or Insert, then
 go to Extensions & Custom Menus and Subtitles Plus. Every kind of subtitle has its
 own switch there: podcasts, talk shows, DJs, jingles, news, ads, TV, phone
-videos, people in the street and police radio.
+videos, people in the street, police radio and radios around you.
 
 To keep the screen calm, TVs and people only count within 4 meters. The police,
-Jason, Lucia and anybody who shouts count from 8, megaphones from anywhere. Want
-more? Raise the TV distance and the street distance, up to 100 meters.
+Jason, Lucia and anybody who shouts count from 8, megaphones from anywhere.
+A radio around you, like the one in a safehouse, counts within 8 meters and
+while your own is off. The radios of other cars never count. Want more? Raise
+these distances in the menu, up to 100 meters.
 
 The look can be changed too: size, background, edge and position. Auto, the
 default, follows the game's settings. With anything else the mod draws its

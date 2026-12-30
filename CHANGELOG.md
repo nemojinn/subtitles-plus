@@ -6,6 +6,7 @@
 
 - New installer. It finds VISE with any launcher, such as Vodka, Vodka Continued, Tequila, LMB, Darner and Suspect, and can install to several at once.
 - Installer for Linux, for launchers that use Proton such as PengVIn.
+- Subtitles for radios around you, like the one in a safehouse, with a switch and a distance in the menu.
 
 ### Fixed
 

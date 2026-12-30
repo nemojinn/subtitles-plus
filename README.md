@@ -90,7 +90,7 @@ To uninstall, run `Uninstall.cmd` (on Linux `./install.sh --uninstall`) or delet
 
 ## Settings
 
-The mod has its own page in VISE's menu, where you can switch each kind of subtitle on or off: podcasts, talk shows, DJs, jingles, news, ads, TV, phone videos, people in the street and police radio.
+The mod has its own page in VISE's menu, where you can switch each kind of subtitle on or off: podcasts, talk shows, DJs, jingles, news, ads, TV, phone videos, people in the street, police radio and radios around you.
 
 1. In the game, press F4 or Insert to open VISE's menu.
 2. Go to **Extensions & Custom Menus**, then **Subtitles Plus**.
@@ -103,7 +103,7 @@ When you start to play, a note says that the mod runs, and another one if there'
 
 Changes work right away. The same settings are in `SubtitlesPlus\SubtitlesPlus.ini`, which the mod makes at its first start.
 
-To keep the screen calm, TVs and people only count within 4 meters. The police, Jason, Lucia and anybody who shouts count from 8, and megaphones from anywhere. Want more on the screen? Raise the street distance and the TV distance, up to 100 meters. Want less? Switch off People in the street or Police radio. Do subtitles stay too long when you walk or drive away? Set a cutoff in meters for TVs, people, shouts or the police radio.
+To keep the screen calm, TVs and people only count within 4 meters. The police, Jason, Lucia and anybody who shouts count from 8, and megaphones from anywhere. A radio around you, like the one in a safehouse, counts within 8 meters and while your own is off. The radios of other cars never count. Want more on the screen? Raise the street distance and the TV distance, up to 100 meters. Want less? Switch off People in the street or Police radio. Do subtitles stay too long when you walk or drive away? Set a cutoff in meters for TVs, people, shouts or the police radio.
 
 ## Building
 

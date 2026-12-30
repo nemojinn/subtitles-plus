@@ -72,12 +72,12 @@ const PAGE: &[(&CStr, &[Row])] = &[
             (
                 "news",
                 c"News",
-                c"The news on the radio. It shows only when the game confirms that it comes from your own radio.",
+                c"The news on the radio. It shows only when the game confirms that it comes from the radio you listen to.",
             ),
             (
                 "ads",
                 c"Ads",
-                c"Ads on the radio. They show only when the game confirms that they come from your own radio.",
+                c"Ads on the radio. They show only when the game confirms that they come from the radio you listen to.",
             ),
             ("tv", c"TV", c"TVs and other screens that talk, in the house or in a bar."),
             ("phone_videos", c"Phone videos", c"The videos on your phone."),
@@ -87,11 +87,17 @@ const PAGE: &[(&CStr, &[Row])] = &[
                 c"What people around you say: passers-by, clerks, gangs, the police, and Jason and Lucia themselves.",
             ),
             ("police_radio", c"Police radio", c"Dispatch, police helicopters, and officers who call in."),
+            (
+                "other_radios",
+                c"Radios around you",
+                c"Radios that stand around, like the one in the house, while your own is off. Those of other cars never show.",
+            ),
         ],
     ),
     (
         c"How close",
         &[
+            ("radio_distance", c"Radio distance, meters", c"How close a radio in the house has to be. Normal is 8."),
             ("tv_distance", c"TV distance, meters", c"How close a TV has to be. Normal is 4."),
             (
                 "street_distance",
@@ -452,7 +458,7 @@ mod tests {
         let old = Table { size: std::mem::offset_of!(Table, _is_menu_open) as u32, _minor: 0, ..table() };
         let (_, missing) = unsafe { put_up(&old, &Settings::default()) }.unwrap();
         let up = UP.take();
-        assert_eq!((up.len(), missing), (1 + keys().count() - 13, 13)); // no headings, numbers or lists
+        assert_eq!((up.len(), missing), (1 + keys().count() - 14, 14)); // no headings, numbers or lists
         assert!(up.iter().all(|row| row.range.is_none()));
         let refused = |table: *const Table| unsafe { put_up(table, &Settings::default()) }.is_none();
         assert!(refused(std::ptr::null()));

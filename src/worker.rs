@@ -12,7 +12,7 @@ use windows_sys::Win32::System::Threading::CreateMutexW;
 use windows_sys::core::w;
 
 use crate::clips::{Clip, Kind, Library};
-use crate::director::{AT_ONCE, Director, Radio, SETTLED_MS, THEIRS, Track, View, Why};
+use crate::director::{AT_ONCE, Director, Nearby, Radio, SETTLED_MS, THEIRS, Track, View, Why};
 use crate::ears::{Ears, Heard};
 use crate::game::{Game, Options};
 use crate::language::{self, Words};
@@ -60,6 +60,10 @@ const STREET: u32 = 1 << 31;
 const NOTICE: u32 = u32::MAX - 1;
 /// So many of the game's own lines go into the log.
 const MOST: u32 = 600;
+/// How often we look for a radio close by.
+const LOOK_AROUND: Duration = Duration::from_millis(250);
+/// The log tells of a radio again when it comes closer than this, in meters.
+const NEAR: f32 = 15.0;
 /// How often the log says how late lines came, if there were any.
 const SUM_UP: Duration = Duration::from_secs(180);
 
@@ -209,6 +213,8 @@ fn work(module: usize, dir: &Path) {
         greeted: false,
         newer,
         deaf: Some((Instant::now(), 0)),
+        around: None,
+        looked_around: None,
         diary: Diary::default(),
     };
     worker.run();
@@ -276,6 +282,9 @@ struct Worker {
     /// Since when somebody plays without any sound coming by, and how often we
     /// have looked for it elsewhere. `None` once that's settled.
     deaf: Option<(Instant, u32)>,
+    /// The radio close by that the player listens to, and when we last looked.
+    around: Option<Nearby>,
+    looked_around: Option<Instant>,
     diary: Diary,
 }
 
@@ -426,14 +435,31 @@ impl Worker {
         stage().window = reason.is_some();
     }
 
+    /// The radio that stands close by and that the player hears, if there is one.
+    fn radio_around(&mut self, now: Instant, heard: &[Heard]) -> Option<Nearby> {
+        if !self.settings.other_radios || heard.is_empty() {
+            self.around = None;
+        } else if passed(&mut self.looked_around, now, LOOK_AROUND) {
+            let all = self.game.radios_around();
+            let limit = self.settings.radio_distance as f32;
+            self.around = Nearby::nearest(&all, self.around.map(|near| near.id), limit);
+            self.diary.around(&self.words[self.language].1.library, &all);
+        }
+        self.around
+    }
+
     fn tick(&mut self, now: Instant) {
+        let heard = self.ears.heard(now);
+        let mut radio = self.game.radio();
+        let around = if radio.on { None } else { self.radio_around(now, &heard) };
         let words = &self.words[self.language].1;
         let library = &words.library;
-        let heard = self.ears.heard(now);
         let options = self.game.options();
-        let mut radio = self.game.radio();
+        if let Some(near) = around {
+            radio = Radio { on: true, station: Some(near.name), away: Some(near.meters), ..Radio::default() };
+        }
         if radio.on && (Director::needs_proof(library, &heard) || self.diary.asks(now, &heard)) {
-            radio.tracks = self.game.tracks();
+            radio.tracks = around.map_or_else(|| self.game.tracks(), |near| Game::tracks_of(near.station));
             self.diary.tracks(now, library, &radio);
         }
         let (theirs, went_up) = {
@@ -649,7 +675,9 @@ impl Worker {
 struct Diary {
     options: Option<Option<Options>>,
     /// On, tuned to, and whether the player isn't the driver.
-    station: Option<(bool, Option<u32>, bool)>,
+    station: Option<(bool, Option<u32>, bool, bool)>,
+    /// Those that stand around: which, its station, whether it's on, and close.
+    radios: HashSet<(usize, u32, bool, bool)>,
     paused: bool,
     /// Clip, station, and whether it was the player's.
     clips: HashSet<(u32, Option<u32>, bool)>,
@@ -838,23 +866,40 @@ impl Diary {
         }
     }
 
+    fn station_name(library: &Library, station: u32) -> String {
+        match library.stations.iter().find(|(s, _)| *s == station) {
+            _ if station == 0 => "a station we can't read".into(),
+            Some((_, name)) => name.clone(),
+            None => format!("a station we don't know ({station:#010x})"),
+        }
+    }
+
+    /// The radios that stand around: once for each, and again when it comes
+    /// close or goes over to something else.
+    fn around(&mut self, library: &Library, all: &[Nearby]) {
+        for r in all {
+            if self.radios.len() < MOST as usize && self.radios.insert((r.id, r.name, r.on, r.meters < NEAR)) {
+                let (name, on) = (Self::station_name(library, r.name), if r.on { "on" } else { "off" });
+                log!("A radio (kind {}, {on}, loudness {:.2}) {:.1} m away, tuned to {name}", r.kind, r.loud, r.meters);
+            }
+        }
+    }
+
     fn radio(&mut self, game: &Game, library: &Library, view: &View, heard: &[Heard]) {
         if self.paused != view.paused {
             self.paused = view.paused;
             log!("{} (flags {:?})", if view.paused { "Paused" } else { "Back in the game" }, game.pause_flags());
         }
-        let Radio { on, station, riding, tracks } = &view.radio;
-        if self.station != Some((*on, *station, *riding)) {
-            self.station = Some((*on, *station, *riding));
-            let name = match station {
-                None => "nothing".into(),
-                Some(0) => "a station we can't read".into(),
-                Some(h) => match library.stations.iter().find(|(s, _)| s == h) {
-                    Some((_, name)) => name.clone(),
-                    None => format!("a station we don't know ({h:#010x})"),
-                },
+        let Radio { on, station, riding, away, tracks } = &view.radio;
+        let state = (*on, *station, *riding, away.is_some());
+        if self.station != Some(state) {
+            self.station = Some(state);
+            let name = station.map_or("nothing".into(), |station| Self::station_name(library, station));
+            let whose = match away {
+                Some(meters) => format!(", {meters:.1} m away from you"),
+                None if *riding => ", you aren't driving".into(),
+                None => String::new(),
             };
-            let whose = if *riding { ", you aren't driving" } else { "" };
             log!("Radio {}, tuned to {name}{whose}", if *on { "on" } else { "off" });
             self.clips.clear();
         }
@@ -872,6 +917,7 @@ impl Diary {
                 None => "the game says it plays something else",
             };
             let verdict = match clip.kind {
+                _ if ours && away.is_some() => "On the radio close by",
                 _ if ours => "Yours",
                 _ if !*on => "A radio somewhere around",
                 Kind::News | Kind::Advert => "Not sure it's yours",

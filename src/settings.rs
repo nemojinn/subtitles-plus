@@ -40,7 +40,11 @@ pub struct Settings {
     pub phone_videos: bool,
     pub street: bool,
     pub police_radio: bool,
-    /// How far away a TV may be, in meters, and somebody who says something.
+    /// Radios that stand around, like the one in the house.
+    pub other_radios: bool,
+    /// How far away one of those radios may be, in meters, a TV, and somebody who
+    /// says something.
+    pub radio_distance: i32,
     pub tv_distance: i32,
     pub street_distance: i32,
     /// From how far away a line that is up goes, in meters. 0 is a little
@@ -83,6 +87,8 @@ impl Settings {
         phone_videos: true,
         street: true,
         police_radio: true,
+        other_radios: true,
+        radio_distance: 8,
         tv_distance: 4,
         street_distance: 4,
         tv_cutoff: 0,
@@ -141,6 +147,8 @@ impl Settings {
             "phone_videos" => Field::Switch(&mut self.phone_videos),
             "street" => Field::Switch(&mut self.street),
             "police_radio" => Field::Switch(&mut self.police_radio),
+            "other_radios" => Field::Switch(&mut self.other_radios),
+            "radio_distance" => Field::Number(&mut self.radio_distance, METERS),
             "tv_distance" => Field::Number(&mut self.tv_distance, METERS),
             "street_distance" => Field::Number(&mut self.street_distance, METERS),
             "tv_cutoff" => Field::Number(&mut self.tv_cutoff, CUTOFF),
@@ -337,7 +345,7 @@ pub const FOR_SCENES: Settings = {
 
 /// What a line in the file can begin with.
 #[cfg(test)]
-pub const KEYS: [&str; 31] = [
+pub const KEYS: [&str; 33] = [
     "language",
     "podcasts",
     "talk_shows",
@@ -349,6 +357,8 @@ pub const KEYS: [&str; 31] = [
     "phone_videos",
     "street",
     "police_radio",
+    "other_radios",
+    "radio_distance",
     "tv_distance",
     "street_distance",
     "tv_cutoff",

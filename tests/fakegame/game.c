@@ -170,6 +170,14 @@ __declspec(noinline) void WINAPI real_volume(Bink *b, uint32_t track, int level)
 static void put(uint8_t *thing, float x, float y, float z) { // a place is kept as a square of the map and what is left
     int sx = (int)(x / 32) - (x < 0), sy = (int)(y / 32) - (y < 0); *(float *)(thing + 0x70) = x - sx * 32; *(float *)(thing + 0x74) = y - sy * 32; *(float *)(thing + 0x78) = z;
     *(int16_t *)(thing + 0x7c) = sx; *(int16_t *)(thing + 0x7e) = sy; }
+enum { CAR = 2, THING = 3, A_PLACE = 4, ZONE = 6 };
+static uint8_t *world_radio(int sort, const char *name, float x, float y) { // a radio of the world's own, as 0x142433b00 puts it on a station's list
+    uint8_t *s = station(name), *r = calloc(1, 0x500), **all = *(uint8_t ***)(s + 0x358); uint32_t *n = (uint32_t *)(s + 0x354), k = 0; if (!all) *(uint8_t ***)(s + 0x358) = all = calloc(8, 8); all[(*n)++] = r;
+    uint32_t *known = (uint32_t *)(manager + 0x840); uint8_t **stations = (uint8_t **)(manager + 0x40); while (k < *known && stations[k] != s) k++; if (k == *known) { stations[k] = s; ++*known; }
+    *(uint8_t **)(r + 0x1c0) = s; *(uint32_t *)(r + 0x388) = sort; *(float *)(r + 0x39c) = 1; r[0x3d7] = 1; float *place = (float *)(r + 0x3f0);
+    if (sort == THING || sort == CAR) { uint8_t *owner = calloc(1, 0x100); put(owner, x, y, 10); *(uint8_t **)(r + 0x3e8) = owner; return r; }
+    if (sort == ZONE) place = *(float **)place = calloc(3, 4);
+    place[0] = x; place[1] = y; place[2] = 10; return r; }
 static void build_tv(void) { // one of the world's 58 videos, and the thing in the pool that shows it
     uint8_t *pool = calloc(1, 0x40), *things = calloc(TV + 1, 0x100); uint32_t *states = calloc(TV + 1, 4); states[TV] = 0x40000000 | (TV_AGE & 0x3ff) << 17; tv = things + TV * 0x100;
     G64(0x0abbe7c0 + TV_KIND * 8) = (uint64_t)pool; *(uint8_t **)pool = things; *(uint32_t *)(pool + 8) = 0x100; *(uint32_t **)(pool + 0x28) = states; *(uint32_t *)(pool + 0x30) = 0x40000000;
@@ -384,6 +392,12 @@ int main(int argc, char **argv) { // game.exe <mod.asi> <lines|videos|street|cha
     SAY("a vehicle we can't read, with a podcast on"); uint32_t number = *(uint32_t *)(taxi + 0x9c); *(uint32_t *)(taxi + 0x9c) = 0; play(0, 0, 0); ride("radio_media_player", 1); play(0, 1233, 18.4); wait(4);
     SAY("out of the taxi"); *(uint32_t *)(taxi + 0x9c) = number; ride(0, 0); play(0, 0, 0); wait(2);
     SAY("the game plays a clip that doesn't sound like ours"); tune("radio_dirty_south_classics"); playing("radio_dirty_south_classics", 19.44, 0); wait(6);
+    SAY("in the house, a radio on a shelf 5 m away, and the one in the car outside"); tune(0); play(0, 0, 0); put(player, -31, 97, 10); uint8_t *shelf = world_radio(THING, "radio_flash_fm", -31, 102); world_radio(CAR, "radio_media_player", -31, 98); play(0, 601, 0); play(1, 1233, 18.4); wait(4);
+    SAY("9 m away, which it may be once it's up"); put(player, -31, 93, 10); wait(1.5); SAY("20 m"); put(player, -31, 82, 10); wait(3);
+    SAY("back, and it's off"); put(player, -31, 97, 10); shelf[0x3d7] = 0; play(0, 601, 0); wait(3);
+    SAY("one that is part of the room, with the news"); play(1, 0, 0); shelf = world_radio(A_PLACE, "radio_wktt", -28, 97); playing("radio_wktt", 70.87, 0); play(0, 1110, 0); wait(5); shelf[0x3d7] = 0;
+    SAY("one whose place is kept elsewhere"); shelf = world_radio(ZONE, "radio_flash_fm", -31, 99); play(0, 601, 0); wait(4);
+    SAY("our own comes on next to it"); tune("radio_media_player"); play(1, 601, 0); play(0, 1233, 18.4); wait(4); shelf[0x3d7] = 0; play(1, 0, 0);
     SAY("speaker names off, then subtitles off"); tune("radio_media_player"); o[0x370] = 0; play(0, 1233, 45); wait(3); *(int *)(o + 0x360) = 0; wait(7);
     SAY("radio off"); *(int *)(o + 0x360) = 2; o[0x370] = 1; wait(1.5); tune(0); play(0, 0, 0); wait(2);
     printf("%ld of %ld calls passed on, %ld changed on the way\nEND\n", calls, sent, changed); return calls != sent || changed; }

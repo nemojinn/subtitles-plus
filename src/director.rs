@@ -3,6 +3,8 @@
 //! The rule for the radio is short: it is on, a station is tuned, and the clip
 //! we hear is one that station plays. Where the player sits doesn't matter, so
 //! getting out of a car and back in, or into a taxi, needs no special case.
+//! With no radio of their own on, it's one that stands close by, like the one
+//! in the house. Those of other cars never count.
 //!
 //! Which video the player hears, `screens` knows. The game has subtitles of its
 //! own for some of what is said in them, but often leaves them out. So here we
@@ -22,6 +24,9 @@ const RESUME: Duration = Duration::from_secs(4);
 /// Coming in this late, a line needs at least `TAIL_MS` left to be worth showing.
 const LATE_MS: u32 = 400;
 const TAIL_MS: u32 = 700;
+/// The radio we follow may be this much farther away than another one, or than
+/// the limit, before we let go of it.
+const NEARBY_LEEWAY: f32 = 1.5;
 pub const AT_ONCE: usize = 2;
 /// Lines of one conversation in the game are this close together at most;
 /// popping up in between would be worse than staying away.
@@ -55,7 +60,34 @@ pub struct Radio {
     pub station: Option<u32>,
     /// In a vehicle, but not as the driver. For the log.
     pub riding: bool,
+    /// How far away it is, if it's one that stands around.
+    pub away: Option<f32>,
     pub tracks: Vec<Track>,
+}
+
+/// A radio that stands around in the world.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Nearby {
+    pub id: usize,
+    /// What the game counts it as. For the log.
+    pub kind: u32,
+    pub station: usize,
+    /// Name hash of the station.
+    pub name: u32,
+    pub on: bool,
+    /// How loud it's set, from 0 to 1.
+    pub loud: f32,
+    pub meters: f32,
+}
+
+impl Nearby {
+    /// Of all of them the one the player listens to. `current` is the last one,
+    /// and stays that a little longer.
+    pub fn nearest(all: &[Self], current: Option<usize>, limit: f32) -> Option<Self> {
+        let leeway = |radio: &Self| if current == Some(radio.id) { NEARBY_LEEWAY } else { 0.0 };
+        let near = all.iter().filter(|r| r.on && r.loud > 0.0 && r.meters <= limit + leeway(r));
+        near.min_by(|a, b| (a.meters - leeway(a)).total_cmp(&(b.meters - leeway(b)))).copied()
+    }
 }
 
 /// The state of the game that matters here.
@@ -318,6 +350,20 @@ mod tests {
     use super::*;
     use crate::clips::tests::fingerprints;
     use crate::screens::Wish;
+
+    #[test]
+    fn follows_the_nearest_radio_and_keeps_to_it() {
+        let radio = |id, meters| Nearby { id, kind: 3, station: 1, name: 1, on: true, loud: 0.5, meters };
+        let nearest = |all: &[Nearby], current| Nearby::nearest(all, current, 8.0).map(|r| r.id);
+        assert_eq!(nearest(&[radio(1, 5.0), radio(2, 4.0)], None), Some(2));
+        assert_eq!(nearest(&[radio(1, 5.0), radio(2, 4.0)], Some(1)), Some(1));
+        assert_eq!(nearest(&[radio(1, 6.0), radio(2, 4.0)], Some(1)), Some(2));
+        assert_eq!(nearest(&[radio(1, 9.0)], None), None);
+        assert_eq!(nearest(&[radio(1, 9.0)], Some(1)), Some(1));
+        assert_eq!(nearest(&[radio(1, 10.0)], Some(1)), None);
+        let (off, silent) = (Nearby { on: false, ..radio(1, 1.0) }, Nearby { loud: 0.0, ..radio(2, 1.0) });
+        assert_eq!(nearest(&[off, silent, radio(3, 7.0)], Some(1)), Some(3));
+    }
 
     const FLASH: &str = "radio_flash_fm";
     const WKTT: &str = "radio_wktt";
