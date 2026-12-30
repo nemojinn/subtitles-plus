@@ -1,34 +1,38 @@
-SUBTITLES PLUS 1.2.0
+SUBTITLES PLUS 1.3.0
 More subtitles for GTA VI: radio, podcasts, TV, phone videos, police radio and
 people in the street, in the game's own subtitle style.
 
 
 INSTALL
 
-You need GTA VI build 1.0.2.1 on a launcher such as Vodka or Tequila, and VISE
-0.9.10 or later (https://github.com/letilav0/VISE/releases).
+You need GTA VI build 1.0.2.1 and VISE 0.9.10 or later
+(https://github.com/letilav0/VISE/releases), on any launcher that VISE runs
+on: Vodka, Vodka Continued, Tequila, LMB, Darner, Suspect, PengVIn and others.
 
 With the installer:
 
 1. Close the game and unpack the whole zip.
-2. Double-click Install.cmd. It finds VISE, copies the mod into its plugins
-   folder, and asks before it switches off a mod that clashes with this one.
+2. Double-click Install.cmd. It looks for VISE on your computer, shows the
+   launchers it's in, and copies the mod to the ones you choose. It asks before
+   it switches off a mod that clashes with this one.
 
-Windows may warn about a file from the internet. Install.cmd and
-installer\install.ps1 are plain text, so you can read what they do.
+On Linux, for launchers that use Proton like PengVIn: run ./install.sh
+
+Windows may warn about a file from the internet. The installers are plain
+text, so you can read what they do.
 
 By hand:
 
 1. Close the game.
-2. Find VISE's plugins folder. It's next to vise_core.dll: usually beside
-   vodka.exe or tequila.exe, sometimes in the mods folder there.
+2. Find VISE's plugins folder. It's next to vise_core.dll: beside the
+   launcher's .exe, or in the mods, native or bin folder there.
 3. Copy what is in this zip's plugins folder in there: SubtitlesPlus.asi and the
    SubtitlesPlus folder. The two have to stay next to each other.
 4. If you have radio-subs.asi, remove it. Otherwise podcasts get two sets of
    subtitles.
 
-To uninstall, start Uninstall.cmd or delete SubtitlesPlus.asi and the
-SubtitlesPlus folder.
+To uninstall, start Uninstall.cmd (Linux: ./install.sh --uninstall) or delete
+SubtitlesPlus.asi and the SubtitlesPlus folder.
 
 Set Subtitles to On in the game's own settings. With Off or mission-only,
 nothing from this mod shows either. Size, background and speaker names follow

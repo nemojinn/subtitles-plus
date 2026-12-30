@@ -1,5 +1,16 @@
 # Changelog
 
+## Subtitles Plus v1.3.0 (in progress)
+
+### New
+
+- New installer. It finds VISE with any launcher, such as Vodka, Vodka Continued, Tequila, LMB, Darner and Suspect, and can install to several at once.
+- Installer for Linux, for launchers that use Proton such as PengVIn.
+
+### Fixed
+
+- Radio, street and police radio subtitles in versions that decode the game's sound in another way. Not confirmed on Darner yet.
+
 ## Subtitles Plus v1.2.0
 
 ### New

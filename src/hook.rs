@@ -10,6 +10,7 @@
 //! to a decoder of its own where the game's functions for Opus begin. There we
 //! make those jumps lead to us first.
 
+use std::cell::Cell;
 use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
 use std::sync::{Mutex, MutexGuard, OnceLock};
 use std::time::{Duration, Instant};
@@ -61,9 +62,23 @@ const _: () = assert!(std::mem::offset_of!(Process, input) == 0x2c);
 type Enqueue = unsafe extern "system" fn(usize, *const Command, *mut u32) -> i32;
 
 static REAL: AtomicUsize = AtomicUsize::new(0);
+/// The function that was in the slot when we first came by. If whoever changed
+/// the slot later passes calls on to us, `REAL` would lead in a circle.
+static FIRST: AtomicUsize = AtomicUsize::new(0);
+
+thread_local! {
+    static INSIDE: Cell<bool> = const { Cell::new(false) };
+}
 static EARS: OnceLock<&'static Ears> = OnceLock::new();
 
 unsafe extern "system" fn enqueue(connection: usize, command: *const Command, total: *mut u32) -> i32 {
+    let call = |to: &AtomicUsize| {
+        // SAFETY: the function that was in the slot, called as the game would.
+        unsafe { std::mem::transmute::<usize, Enqueue>(to.load(Ordering::Acquire))(connection, command, total) }
+    };
+    if INSIDE.replace(true) {
+        return call(&FIRST);
+    }
     if !command.is_null()
         && let Some(ears) = EARS.get()
     {
@@ -87,8 +102,9 @@ unsafe extern "system" fn enqueue(connection: usize, command: *const Command, to
             }
         });
     }
-    // SAFETY: the function that was in the slot, called as the game would.
-    unsafe { std::mem::transmute::<usize, Enqueue>(REAL.load(Ordering::Acquire))(connection, command, total) }
+    let result = call(&REAL);
+    INSIDE.set(false);
+    result
 }
 
 /// What the native version's decoder is asked for: a packet with two bytes in
@@ -433,7 +449,10 @@ pub fn install(ears: &'static Ears) -> Option<Game> {
     log!("Found the game at {:#x}", game.base);
     let _ = EARS.set(ears);
     let listens = match way {
-        Way::Slot(real) => swap(game.base + ENQUEUE_SLOT, enqueue as *const () as usize, &REAL, real),
+        Way::Slot(real) => {
+            FIRST.store(real, Ordering::Release);
+            swap(game.base + ENQUEUE_SLOT, enqueue as *const () as usize, &REAL, real)
+        }
         Way::Jumps => {
             log!("This is a native version, which decodes the sound itself");
             listen_natively(game)
@@ -445,6 +464,40 @@ pub fn install(ears: &'static Ears) -> Option<Game> {
         log!("Windows won't let us listen in on the audio. The mod stops here");
         None
     }
+}
+
+/// For when somebody has been playing for a while and not one packet came by.
+/// Some versions of the game fill the slot again later, and others decode the
+/// sound themselves without looking like a native version from the outside.
+/// Listens there instead, and says for the log what it found.
+pub fn listen_elsewhere(game: Game) -> String {
+    let ours = enqueue as *const () as usize;
+    let slot = mem::read::<u64>(game.base + ENQUEUE_SLOT).unwrap_or(0) as usize;
+    let jumps = NATIVE_OPUS.map(|at| jump(game.base + at).map(|(_, to)| to));
+    let already = jumps[3].is_some() && REAL_OPUS[3].load(Ordering::Acquire) != 0;
+    if !already && jumps.iter().all(Option::is_some) {
+        let done = listen_natively(game);
+        return format!(
+            "No sound came by so far. This version decodes it itself, so we listen there now{}",
+            if done { "" } else { ", but Windows won't let us" }
+        );
+    }
+    if slot != ours
+        && !already
+        && let Some(real) = imported(game, ENQUEUE_SLOT)
+    {
+        let done = swap(game.base + ENQUEUE_SLOT, ours, &REAL, real);
+        return format!(
+            "No sound came by so far. The game sends it somewhere else by now, so we listen there{}",
+            if done { "" } else { ", but Windows won't let us" }
+        );
+    }
+    // What somebody has to know who wants to find out where it goes.
+    let code = NATIVE_OPUS.map(|at| mem::read::<u64>(game.base + at).map_or(0, u64::swap_bytes));
+    format!(
+        "No sound came by so far, so there are no subtitles for radio, street and police radio. Slot {}, functions {code:016x?}",
+        if slot == ours { "ours".into() } else { format!("{slot:#x}") }
+    )
 }
 
 /// Begins to follow the videos; false as long as the game has no Bink yet.

@@ -22,7 +22,7 @@ __declspec(noinline) uint8_t WINAPI native_begin(uint8_t *o, uint32_t format, ui
 __declspec(noinline) void WINAPI native_stream(uint8_t *o) { if (o != object) changed++; InterlockedIncrement(&calls); }
 __declspec(noinline) void WINAPI native_decode(const Request *r) { if (r->bytes != 14 || r->drop != 9 || r->channels != 2) changed++; InterlockedIncrement(&calls); }
 static void make_native(void) { // two sections more, and the jumps by way of a page nearby
-    *(uint16_t *)(img + 0x86) = 1; *(uint16_t *)(img + 0x94) = 0xf0; if (*getenv("NATIVE") == '1') memcpy(img + 0x188, ".pcdata", 8); *(uint32_t *)(img + 0xd0) += 0x6000; object = calloc(1, 0x6000);
+    *(uint16_t *)(img + 0x86) = 1; *(uint16_t *)(img + 0x94) = 0xf0; if (*getenv("NATIVE") == '1') memcpy(img + 0x188, ".pcdata", 8); if (*getenv("NATIVE") != '3') *(uint32_t *)(img + 0xd0) += 0x6000; object = calloc(1, 0x6000);
     void *ours[4] = {native_begin, native_stream, native_stream, native_decode}; DWORD old;
     for (int i = 0; i < 4; i++) { uint8_t *relay = img + 0x2000 + i * 16, *at = img + OPUS[i]; memcpy(relay, "\xff\x25\0\0\0\0", 6); memcpy(relay + 6, &ours[i], 8);
         memset(at, 0xcc, 10); *at = 0xe9; *(int32_t *)(at + 1) = (int32_t)(relay - (at + 5)); }
@@ -235,7 +235,8 @@ int main(int argc, char **argv) { // game.exe <mod.asi> <lines|videos|street|cha
     if (argc > 4 && *argv[4] != '-') { load_mod(argv[4]); wait(.2); }
     load_mod(argv[1]); if (argc > 5 && *argv[5] != '-') load_mod(argv[5]);
     wait(.5); G64(OPEN_SLOT) = (uint64_t)real_open; G64(CLOSE_SLOT) = (uint64_t)real_close; G64(VOLUME_SLOT) = (uint64_t)real_volume; G64(SLOT) = (uint64_t)(native ? not_native : real_enqueue); double t = now();
-    if (native) { uint64_t was = G64(OPUS[3]); wait(.5); printf("the jumps are %s before the sound begins\n", G64(OPUS[3]) == was ? "left alone" : "CHANGED"); G64(0x09ae8960) = 1; t = now(); while (G64(OPUS[3]) == was && now() - t < 20) wait(.02); }
+    if (native && *getenv("NATIVE") == '3') wait(1); // nothing tells that it's a native version
+    else if (native) { uint64_t was = G64(OPUS[3]); wait(.5); printf("the jumps are %s before the sound begins\n", G64(OPUS[3]) == was ? "left alone" : "CHANGED"); G64(0x09ae8960) = 1; t = now(); while (G64(OPUS[3]) == was && now() - t < 20) wait(.02); }
     else while (G64(SLOT) == (uint64_t)real_enqueue && now() - t < 20) wait(.02);
     printf("%7.2f hooked after %.2f s\n", now() - t0, now() - t);
     // The game finishes loading.
@@ -253,7 +254,7 @@ int main(int argc, char **argv) { // game.exe <mod.asi> <lines|videos|street|cha
         *(int *)(o + 0x2f8) = 3; *(int *)(o + 0x364) = 1; wait(.7); SAY("SHOT large"); wait(1); pause(1); wait(.5); SAY("SHOT paused"); wait(1); pause(0); play(0, 1233, 25);
         if (late) { SAY("VISE comes in late"); attach(argv[3]); wait(4); SAY("SHOT box"); }
         tune(0); play(0, 0, 0); wait(1); SAY("SHOT off"); wait(1); SAY("END"); return 0; }
-    wait(1);
+    wait(native && *getenv("NATIVE") == '3' ? 13 : 1);
     if (!strcmp(argv[2], "videos")) {
         for (t = now(); G64(CLOSE_SLOT) == (uint64_t)real_close && now() - t < 5;) wait(.02);
         const char *dir = "platform:/movies/tv/"; put(player, -31, 97, 10); put(tv, -61, 97, 10); tv_shows(1, 0);

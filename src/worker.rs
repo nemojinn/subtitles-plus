@@ -50,6 +50,8 @@ const WAIT_FOR_VIDEOS: Duration = Duration::from_secs(60);
 /// We know a clip within a fifth of a second. If the game has been playing it
 /// for this long and we still don't, something is wrong.
 const DEAF: Duration = Duration::from_secs(4);
+/// Somebody has been playing this long and nothing has made a sound.
+const NO_SOUND: Duration = Duration::from_secs(10);
 /// Somebody in the street has said something by then.
 const SILENT: Duration = Duration::from_secs(300);
 /// Tells the lines of the street from the clips of the library.
@@ -206,6 +208,7 @@ fn work(module: usize, dir: &Path) {
         notes: Vec::new(),
         greeted: false,
         newer,
+        deaf: Some((Instant::now(), 0)),
         diary: Diary::default(),
     };
     worker.run();
@@ -270,6 +273,9 @@ struct Worker {
     greeted: bool,
     /// Where the answer about a newer version comes from.
     newer: Option<Receiver<String>>,
+    /// Since when somebody plays without any sound coming by, and how often we
+    /// have looked for it elsewhere. `None` once that's settled.
+    deaf: Option<(Instant, u32)>,
     diary: Diary,
 }
 
@@ -516,6 +522,7 @@ impl Worker {
             })
             .collect();
         self.follow_the_street(now, &view, theirs, names, &mut want);
+        self.mind_the_silence(now, &view);
         self.say(now, &view, &mut want);
         if !view.paused {
             let mut stage = stage();
@@ -526,6 +533,27 @@ impl Worker {
                 self.unseen = if unseen { self.unseen + TICK } else { Duration::ZERO };
             }
             stage.set(want);
+        }
+    }
+
+    /// Looks for the game's sound elsewhere if none of it has come by yet.
+    fn mind_the_silence(&mut self, now: Instant, view: &View) {
+        let Some((since, tries)) = &mut self.deaf else {
+            return;
+        };
+        if !self.ears.formats().is_empty() {
+            if *tries > 0 {
+                log!("Now the game's sound does come by");
+            }
+            self.deaf = None;
+        } else if !view.playing || view.paused {
+            *since = now;
+        } else if now.saturating_duration_since(*since) > NO_SOUND {
+            log!("{}", hook::listen_elsewhere(self.game));
+            (*since, *tries) = (now, *tries + 1);
+            if *tries == 3 {
+                self.deaf = None;
+            }
         }
     }
 

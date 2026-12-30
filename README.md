@@ -71,20 +71,22 @@ In Spanish, the short things people say most are translated, about 51,000 lines.
 
 ## Install
 
-You need GTA VI build 1.0.2.1 on a launcher such as Vodka or Tequila, and [VISE](https://github.com/letilav0/VISE/releases) 0.9.10 or later. Download the zip from [Releases](https://github.com/nemojinn/subtitles-plus/releases).
+You need GTA VI build 1.0.2.1 and [VISE](https://github.com/letilav0/VISE/releases) 0.9.10 or later, on any launcher that VISE runs on: Vodka, Vodka Continued, Tequila, LMB, Darner, Suspect, PengVIn and others. Download the zip from [Releases](https://github.com/nemojinn/subtitles-plus/releases).
 
-**With the installer:** close the game, unpack the whole zip and double-click `Install.cmd`. It finds VISE, copies the mod into the `plugins` folder, and asks before it switches off a mod that clashes with this one.
+**With the installer:** close the game, unpack the whole zip and double-click `Install.cmd`. It looks for VISE on your computer, shows the launchers it's in, copies the mod to the ones you choose, and asks before it switches off a mod that clashes with this one.
+
+**On Linux**, for launchers that use Proton like PengVIn: run `./install.sh`.
 
 **By hand:**
 
 1. Close the game.
-2. Find VISE's `plugins` folder. It's next to `vise_core.dll`: usually beside `vodka.exe` or `tequila.exe`, sometimes in the `mods` folder there.
+2. Find VISE's `plugins` folder. It's next to `vise_core.dll`: beside the launcher's `.exe`, or in the `mods`, `native` or `bin` folder there.
 3. Copy `SubtitlesPlus.asi` and the `SubtitlesPlus` folder into it, next to each other.
 4. If you have `radio-subs.asi`, remove it. Otherwise podcasts get two sets of subtitles.
 
 **Set Subtitles to On in the game's own settings.** With Off or mission-only, nothing from this mod shows either. The mod tells you when that's the case.
 
-To uninstall, run `Uninstall.cmd` or delete the same two things.
+To uninstall, run `Uninstall.cmd` (on Linux `./install.sh --uninstall`) or delete the same two things.
 
 ## Settings
 

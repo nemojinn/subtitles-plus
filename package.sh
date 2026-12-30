@@ -4,7 +4,7 @@
 # archives with .cmd or .ps1 files.
 set -eu
 root=$(cd "$(dirname "$0")" && pwd)
-version=1.2.0
+version=1.3.0
 work=$(mktemp -d)
 trap 'rm -r "$work"' EXIT
 crlf() { sed 's/\r*$/\r/' "$1" > "$2"; }
@@ -19,6 +19,7 @@ crlf "$root/LICENSE" "$work/LICENSE.txt"
 crlf "$root/installer/install.ps1" "$work/installer/install.ps1"
 crlf "$root/installer/Install.cmd" "$work/Install.cmd"
 crlf "$root/installer/Uninstall.cmd" "$work/Uninstall.cmd"
+cp "$root/installer/install.sh" "$work/install.sh"
 cd "$work"
 rm -f "$root/dist/SubtitlesPlus-$version.zip" "$root/dist/SubtitlesPlus-$version-vise-manager.zip"
 zip -qrX "$root/dist/SubtitlesPlus-$version.zip" .
