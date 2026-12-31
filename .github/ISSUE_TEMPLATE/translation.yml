@@ -6,7 +6,7 @@ body:
     id: language
     attributes:
       label: Language
-      options: [Spanish, Russian, French, English]
+      options: [Spanish, Russian, French, Portuguese (Brazil), English]
     validations:
       required: true
   - type: textarea

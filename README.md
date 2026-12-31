@@ -6,15 +6,14 @@ Adds the subtitles GTA VI is missing: radio, podcasts, TV, phone videos, police 
 
 **Supported languages:** English, Spanish, Russian, French, Portuguese (Brazil)
 
-## What's new in 1.2
+## What's new in 1.3
 
-- **French**, by KandoOo777: radio, podcasts, police radio, and most of TV and phone.
-- **90 more videos:** Snapmatic, Weazel News, Megamundo News, shows and ads. That makes 234.
-- **Street talk in Spanish**, a first part: the 51,000 short lines that people say most, and the GPS voice.
-- **Your own look:** size, background, edge and position. On Auto, the subtitles follow the game's settings.
-- **Subtitles go sooner** when you walk or drive away, with a cutoff in meters if you want to set it yourself.
-- **Notes on the screen:** when the mod starts, when a new version is out, and when the game's own subtitles aren't fully on. Each can be switched off.
-- **More native versions**, like Vodka Continued 1.1.4's. Not tested there yet.
+- **Portuguese (Brazil)**, by gugutab and phillipeque: radio, podcasts, TV, phone videos, police radio and a first part of the street talk.
+- **French, complete except for street talk:** the 90 videos from 1.2, and a corrected police radio.
+- **Two languages at once:** when somebody on the radio or TV speaks Spanish, you see the Spanish in grey and the translation underneath. You can also choose only one of them.
+- **Radios around you:** the one in a safehouse gets subtitles too.
+- **New installer** that finds VISE with any launcher, and one for Linux.
+- **Settings in the game's own menu**, by JGtm. Optional, with the Native Settings mod.
 
 The full list is in the [changelog](CHANGELOG.md).
 
@@ -40,7 +39,7 @@ That's how much of the text is translated. What isn't shows in English.
 
 The mod follows the game's language. You can also pick one in the menu. When somebody on the radio or TV speaks Spanish, you see the Spanish in grey and what it means underneath. [The menu](#settings) can show only one of the two. In the Spanish version they keep their original words.
 
-Song lyrics aren't included. Most of the street lines were transcribed by a machine, so expect a wrong word now and then. The Spanish was translated by an AI, the French is a first version with some rough lines, most of the Portuguese was made with the help of an AI, and [corrections are welcome](#help-improve-the-mod).
+Song lyrics aren't included. Most of the street lines were transcribed by a machine, so expect a wrong word now and then. The Spanish was translated by an AI, the French is a first version completed by an AI, most of the Portuguese was made with the help of an AI, and [corrections are welcome](#help-improve-the-mod).
 
 ### Future languages
 
@@ -104,7 +103,7 @@ When you start to play, a note says that the mod runs, and another one if there'
 
 Changes work right away. The same settings are in `SubtitlesPlus\SubtitlesPlus.ini`, which the mod makes at its first start. What you change in the file works while the game runs, too, except for the check for a new version.
 
-**In the game's own settings:** with [Native Settings](https://gitlab.com/rdtg/native-settings) 0.2.2 or later you can have them there as well. Close the game, move `SubtitlesPlus.ini` one folder up, next to `SubtitlesPlus.asi`, and only then copy the section from `NativeSettings-SubtitlesPlus.xml` into your `NativeSettings.xml`, the way the first lines of that file say. Both menus share the same settings: what you change in one shows in the other.
+**In the game's own settings:** with [Native Settings](https://gitlab.com/rdtg/native-settings) 0.2.2 or later you can have them there as well. Close the game, move `SubtitlesPlus.ini` one folder up, next to `SubtitlesPlus.asi`, and only then copy the section from `NativeSettings-SubtitlesPlus.xml` into your `NativeSettings.xml`, the way the first lines of that file say. Both menus share the same settings: what you change in one shows in the other. With VISE 1.2.1, Native Settings 0.2.2 needs a fix that isn't out yet.
 
 To keep the screen calm, TVs and people only count within 4 meters. The police, Jason, Lucia and anybody who shouts count from 8, and megaphones from anywhere. A radio around you, like the one in a safehouse, counts within 8 meters and while your own is off. The radios of other cars never count. Want more on the screen? Raise the street distance and the TV distance, up to 100 meters. Want less? Switch off People in the street or Police radio. Do subtitles stay too long when you walk or drive away? Set a cutoff in meters for TVs, people, shouts or the police radio.
 
@@ -123,7 +122,7 @@ sh package.sh target/x86_64-pc-windows-gnu/release/subtitles_plus.dll
 
 You don't need to know how to code.
 
-**Translations.** The Spanish was written by an AI, and the Russian, French and Portuguese each come from one or two people, so a native speaker will find things to fix. If you speak one of them, corrections are very welcome, even for a single line:
+**Translations.** The Spanish and a part of the French were written by an AI, and the rest comes from one or two people per language, so a native speaker will find things to fix. If you speak one of them, corrections are very welcome, even for a single line:
 
 - **The easy way:** open a [translation fix](https://github.com/nemojinn/subtitles-plus/issues/new?template=translation.yml) and write how the line should read.
 - **With a pull request:** edit the files in [`data/es`](data/es), [`data/ru`](data/ru), [`data/fr`](data/fr) or [`data/pt`](data/pt). Change only the text, and leave the numbers, times and tabs as they are.

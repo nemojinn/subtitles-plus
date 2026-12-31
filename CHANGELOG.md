@@ -1,6 +1,6 @@
 # Changelog
 
-## Subtitles Plus v1.3.0 (in progress)
+## Subtitles Plus v1.3.0
 
 ### New
 
@@ -11,7 +11,7 @@
 - French for the 90 videos added in 1.2, and for the police calls that were still in English.
 - English for about 1,000 radio lines that are spoken in Spanish, for example on Cocoteo FM and La Ola.
 - Subtitles for radios around you, like the one in a safehouse, with a switch and a distance in the menu.
-- The settings can also be in the game's own menu, with Native Settings. Both menus share them.
+- The settings can also be in the game's own menu, with Native Settings. Both menus share them. With VISE 1.2.1, Native Settings 0.2.2 needs a fix that isn't out yet.
 - Changes in `SubtitlesPlus.ini` work while the game runs.
 
 ### Changed
