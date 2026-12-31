@@ -188,19 +188,19 @@
 @69b8e350	tv	1406	1920x1080		Annonce d'assurance Esperanza
 1560	3560		Rico.
 3560	4060		Buenas.
-3980	5180		Holà.
+3980	5180		Bonjour.
 4060	5340		Bonjour.
 5340	8440		Les chiots étaient chers, mais vous en avez pour votre argent.
-8440	12180		Donc, c'est un dîner parce que ces chiots sont plus grands qu'un pitbull.
-12180	15544		Bon, pour l'argent que je gagne avec Esperanza Insurance,
+8440	12180		Alors ça a fait un paquet de fric, parce que ces chiots sont plus grands qu'un pitbull.
+12180	15544		Bon, avec l'argent que j'ai gagné grâce à Esperanza Insurance,
 15544	19160		Je suis devenue une grand danoise, mija. Nada de petits chihuahuas ici.
 19160	22960		Et maintenant, sont-ils bien élevés ?
 22960	26500		Oui, non. Chuchi et Puchi se comportent souvent mal.
 26500	28000		Sont-ils amis ?
 28000	29680		Pourquoi ? Tu veux jouer avec eux ?
 29680	32300		Puis-je ?
-32300	33520		C'est clair que si, mija.
-33520	36500		¿Pa' qué son los puppies si no es pa' compartimentir?
+32300	33520		Bien sûr, ma belle.
+33520	36500		À quoi servent des chiots, sinon à partager ?
 37180	40600		Oh, ils sont si doux et moelleux.
 @09d443d5	tv	2132	1920x1080		Annonce garage tuner Euroform : "Votre voiture est le problème"
 240	2000		Personne ne sait que tu existes.
@@ -410,7 +410,7 @@
 74500	77900		La justice est une souffrance avec vengeance.
 77900	82580		Et si vous voulez vous venger de votre douleur, dame una llamada à
 82580	86040		1-999-VENGEANCE.
-86040	87580		Aussi hablo español.
+86040	87580		Je parle aussi espagnol.
 87580	93060		Parce que ta douleur est mon but.
 93060	94700		Composez le 1-999-REVENGE
 @965dedea	tv	1322	1920x1080		Annonce de résidence-services Les Sables du Temps
@@ -529,7 +529,7 @@
 4020	10364		Oye mi gente, c'est El Gallo, qui te dit de descendre au marché aux puces de Tishawaka,
 10364	12720		l'endroit où les suenos deviennent réalité.
 12720	16800		Autrement dit, si vos rêves impliquent de passer une mammographie à l’arrière d’un magasin d’iguanes.
-16800	18720		Vamos.
+16800	18720		Allons-y.
 18720	21260		Tishawaka à tout eu.
 21260	23220		Avez-vous besoin d'un spa ? Bing.
 23220	24900		De nouvelles extensions de cheveux ? Claquer.
@@ -542,7 +542,7 @@
 42720	44900		Des contrefaçons de créateurs comme Trims et Verdon ?
 44900	46760		Des toilettes d'occasion vendues par un dentiste ?
 46760	49260		Une tortue de compagnie illégale ? Oui, coño.
-49820	52460		Oui. Aqui hay tremenda jama, sere.
+49820	52460		Oh. Il y a de la super bouffe ici, mec.
 52460	55880		Nous avons de la nourriture mexicaine si inauthentique que les Blancs l'aiment.
 55880	60660		Ouais. Des croquetas plus grosses que ta tête et un café si fort que tu pourrais finir par mourir.
 60660	62300		Nous effectuons également des services funéraires.
@@ -1583,7 +1583,7 @@
 94460	98220		Comme des bombes à confettis humains.
 99400	101900		Tragique. Encore une question.
 102420	104460		C'est comme ça que tu as payé tes études de médecine ?
-104460	108600		Estupide.
+104460	108600		Stupide.
 109900	111100		Hum.
 110060	111640		Au revoir.
 111640	115440		Dr.
@@ -1894,7 +1894,7 @@
 11500	13260		Vous auriez pu attendre deux secondes.
 13260	15180		Vous savez que mon oncle s'occupe du contrôle du stationnement ?
 15180	16460		Je pourrais vous faire arrêter.
-16460	18220		La concha de ta mère !
+16460	18220		Putain de ta mère !
 18220	19980		Apprends juste à te garer, salope !
 21660	22620		Putain !
 22620	23566		Arrêtez-vous !
@@ -1958,7 +1958,7 @@
 11420	13420		Oh mon Dieu !
 @c9183f7e	phone	343	720x1280		Vidéo téléphonique : un homme qui rampe sur la route
 2060	3260		Je vais vomir.
-2780	4780		Oui, oui, oui, maldito mamagüevo !
+2780	4780		Oh, oh, oh, maudit connard !
 4780	6380		Tu es trop foutu.
 6380	8780		La prochaine fois, bois du Pißwasser Nein.
 9740	11433		Pas d'alcool, pas de problème.
@@ -3468,7 +3468,7 @@
 107420	108620		Mm-hmm.
 110120	112560		Wow, je suis vraiment idiot.
 112560	115820		Comment vais-je nettoyer ce reguero ?
-115820	124980		C'est pourquoi le viejo a dit, euh, euh, quien, quien no agarra trapo se resbala en su charco de sopa.
+115820	124980		Comme dit le vieux dicton, euh, euh, qui, qui n'attrape pas le chiffon glisse dans sa flaque de soupe.
 134320	138620		Eh bien, je l'admets, votre CV est le meilleur que je ne le pensais.
 138620	140340		Alors voici une question, madame.
 140340	141460		Yarelis.
@@ -3477,7 +3477,7 @@
 147160	148760		Option Hôpital ?
 148760	152020		Eh bien, docteur, je suis tellement passionné... Si ce n'est pas ma chienne, Yarelis.
 152020	152820		Ah.
-152820	154200		Venu ici.
+152820	154200		Viens ici.
 154200	155220		Tu le sais, salope.
 155220	157480		Personne n'a dit ça. Euh, euh, oui, oui, oui, oui, oui.
 157480	160520		Infirmière Laurel, ceci est un entretien formel.
@@ -3527,8 +3527,8 @@
 69660	72560		Je suis venu aussi vite que possible. Comment va le patient ?
 72560	74660		Est-elle intubée à trois heures au-dessus de 80 ?
 74660	80080		Oui, et je lui ai donné 50 cc de prisuprololamine, mais ça ne marche pas.
-80080	82520		Perdon.
-82520	84320		Je crois que je suis resté fidèle.
+80080	82520		Pardon.
+82520	84320		Je crois que je m'enrhume.
 84920	86120		Resfriando.
 86800	89040		Frio ? Attendez une seconde.
 90060	93340		Avez-vous dit que Suzette avait été mordue par un iguane ?
@@ -3550,7 +3550,7 @@
 149380	152380		C'est l'amour de ma vie.
 152380	154860		Allez.
 158360	160780		Je sais seulement faire des bassins.
-160780	161980		Espérer.
+160780	161980		Attends.
 162700	166920		Votre cafétéria est-elle équipée d'un congélateur de plain-pied ?
 166920	169340		Oui. Pourquoi ?
 170840	176360		Pourquoi ? Hypothermie thérapeutique amphibie.
@@ -3573,12 +3573,12 @@
 226140	228140		Au fait, le paradis est super bizarre.
 228140	231200		Les anges sont tous nus, comme en full frontal.
 232600	235760		On dirait que tu es revenu à ton ancien moi.
-237100	238860		Si.
+237100	238860		Oui.
 239940	242680		Je ne veux pas que tu voies quelqu'un d'autre nu que moi, d'accord ?
 251280	254620		Je m'en fiche que tu aies failli tuer ton cousin.
 254620	259540		Nous avons besoin de plus de médecins comme vous à l’hôpital La Ultima Opción.
 259540	261020		Tu peux commencer demain ?
-261679	263900		C'est clair, jefe.
+261679	263900		Bien sûr, chef.
 264540	267120		Vous pouvez m'appeler le Dr.
 267120	268960		Domingue Dominguez.
 268960	269800		Ah.
@@ -3608,4 +3608,4 @@
 335800	340000		Félicitations pour avoir rejoint l'hôpital La Ultima Opción, Yarelis,
 340660	342400		et bienvenue à Vice City.
 342400	349980		Je suppose que le service de nuit n'est qu'une fête où les injections arrivent dans des seringues.
-350580	356060		Camarón qui se duerme se llova la corriente.
+350580	356060		La crevette qui s'endort est emportée par le courant.

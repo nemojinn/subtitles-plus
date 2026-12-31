@@ -1,4 +1,4 @@
-SUBTITLES PLUS 1.2.0 - CREDITS
+SUBTITLES PLUS 1.3.0 - CREDITS
 
 
 MADE BY
@@ -71,6 +71,15 @@ KandoOo777 - the French translation
 https://github.com/nemojinn/subtitles-plus/issues/7
     What the radio, TV, phone videos and police radio say, in French. With
     corrections to the police radio.
+
+gugutab - the Brazilian Portuguese translation
+https://github.com/nemojinn/subtitles-plus/issues/3
+    What the radio, TV, phone videos, police radio and a part of the street
+    say, in Portuguese.
+
+phillipeque
+https://github.com/nemojinn/subtitles-plus/issues/3
+    Went through the Portuguese of the radio, TV and police radio.
 
 matveef2016-hash - the Russian translation
 https://github.com/nemojinn/subtitles-plus/pull/2

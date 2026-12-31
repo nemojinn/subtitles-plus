@@ -8,8 +8,14 @@ use crate::clips::{Library, joaat};
 use crate::talk::Talk;
 
 /// What the setting can be, the way the file has it, and what the menu calls it.
-pub const CHOICES: [(&str, &std::ffi::CStr); 5] =
-    [("auto", c"Same as the game"), ("en", c"English"), ("es", c"Spanish"), ("ru", c"Russian"), ("fr", c"French")];
+pub const CHOICES: [(&str, &std::ffi::CStr); 6] = [
+    ("auto", c"Same as the game"),
+    ("en", c"English"),
+    ("es", c"Spanish"),
+    ("ru", c"Russian"),
+    ("fr", c"French"),
+    ("pt", c"Portuguese"),
+];
 pub const ENGLISH: &str = "en";
 
 /// The languages of the game, in the order that the studio's older games number
@@ -17,10 +23,11 @@ pub const ENGLISH: &str = "en";
 const OF_THE_GAME: [&str; 13] =
     ["en", "fr", "de", "it", "es", "pt", "pl", "ru", "ko", "zh-hant", "ja", "es-419", "zh-hans"];
 /// Other names that they may go by.
-const ALSO: [(&str, &[&str]); 5] = [
+const ALSO: [(&str, &[&str]); 6] = [
     ("en", &["en-us", "en-gb", "american"]),
     ("es", &["es-es"]),
     ("es-419", &["es-mx", "mx", "mex"]),
+    ("pt", &["pt-br", "br"]),
     ("zh-hant", &["zh-tw", "cht"]),
     ("zh-hans", &["zh", "zh-cn", "chs"]),
 ];
@@ -60,6 +67,10 @@ pub fn subtitles_are_off(language: &str) -> [&'static str; 2] {
         Some("fr") => {
             ["Subtitles Plus : sous-titres du jeu pas réglés sur Oui.", "Mettez-les sur Oui dans les réglages du jeu."]
         }
+        Some("pt") => [
+            "Subtitles Plus: as legendas do jogo não estão ativas.",
+            "Ative todas as legendas nas configurações do jogo.",
+        ],
         Some("ru") => ["Subtitles Plus: субтитры в игре включены не всегда.", "Выберите «Да» в настройках игры."],
         _ => ["Subtitles Plus: the game's subtitles aren't fully on.", "Set Subtitles to On in the game's settings."],
     }
@@ -70,6 +81,7 @@ pub fn it_runs(language: &str, version: &str) -> String {
     match language.split('-').next() {
         Some("es") => format!("Subtitles Plus {version} está activo. Ajustes: F4"),
         Some("fr") => format!("Subtitles Plus {version} est actif. Réglages : F4"),
+        Some("pt") => format!("Subtitles Plus {version} está ativo. Ajustes: F4"),
         Some("ru") => format!("Subtitles Plus {version} работает. Настройки: F4"),
         _ => format!("Subtitles Plus {version} is running. Settings: F4"),
     }
@@ -80,6 +92,7 @@ pub fn there_is_a_new_one(language: &str, version: &str) -> String {
     match language.split('-').next() {
         Some("es") => format!("Ya salió Subtitles Plus {version}. Está en GitHub."),
         Some("fr") => format!("Subtitles Plus {version} est sorti. Voir GitHub."),
+        Some("pt") => format!("Saiu o Subtitles Plus {version}. Está no GitHub."),
         Some("ru") => format!("Вышла Subtitles Plus {version}. Она на GitHub."),
         _ => format!("Subtitles Plus {version} is out. Get it on GitHub."),
     }
@@ -138,6 +151,10 @@ impl Words {
             wrong.push(talk.police.translate("police", &text));
         }
         notes.extend(wrong.into_iter().filter_map(Result::err).map(|e| e.to_string()));
+        // Whoever reads Spanish needs no translation, and the file has the very words.
+        if folder.file_name().is_some_and(|name| name == "es") {
+            library.clips.iter_mut().flat_map(|c| &mut c.lines).for_each(|line| line.spoken = None);
+        }
         let pairs = names.iter().flat_map(|text| text.lines()).filter(|line| !line.starts_with('#'));
         let names = pairs.filter_map(|line| line.split_once('\t'));
         let names = names.map(|(ours, theirs)| (ours.trim().to_owned(), crate::clips::plain(theirs)));
@@ -171,6 +188,7 @@ mod tests {
             ("es", "es"),
             ("ru-RU", "ru"),
             ("ru_ru", "ru"),
+            ("pt-BR", "pt"),
             ("zh-CN", "zh-hans"),
             ("zh-Hant-HK", "zh-hant"),
             ("nl-NL", "en"),
@@ -185,6 +203,7 @@ mod tests {
         let text = |name: &str| String::from_utf8(crate::shipped(name)).unwrap();
         let mut library = Library::read(&crate::shipped("fingerprints.bin"), &text("subtitles.txt")).unwrap();
         library.add_videos(&text("tv.txt")).unwrap();
+        library.add_spoken(&text("spoken.txt")).unwrap();
         let police = Book::read("police", &crate::shipped("police.bin"), text("police.txt")).unwrap();
         Words::english(library, Talk { street: Book::default(), police })
     }
@@ -212,6 +231,9 @@ mod tests {
                 }
             }
             let all: usize = words.library.clips.iter().map(|c| c.lines.len()).sum();
+            // What is said in Spanish has its translation, but in Spanish, where it needs none.
+            let spoken = words.library.clips.iter().flat_map(|c| &c.lines).filter(|l| l.spoken.is_some()).count();
+            assert_eq!(spoken > 1600, !folder.ends_with("es"), "{folder:?}: {spoken}");
             // Songs stay as they're sung, and some stations speak Spanish anyway.
             assert!(same * 15 < all, "{same} of {all} lines are still in English");
             assert_ne!(words.name("Officer"), "Officer");

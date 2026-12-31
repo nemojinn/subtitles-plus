@@ -6,11 +6,15 @@
 
 - New installer. It finds VISE with any launcher, such as Vodka, Vodka Continued, Tequila, LMB, Darner and Suspect, and can install to several at once.
 - Installer for Linux, for launchers that use Proton such as PengVIn.
+- Portuguese (Brazil) for the radio, podcasts, TV, phone videos and police radio, and for about 101,000 lines of street talk.
+- Two languages at once: when somebody on the radio or TV speaks Spanish, the Spanish is in grey and its translation underneath. A setting in the menu shows both, only the Spanish or only the translation.
+- English for about 1,000 radio lines that are spoken in Spanish, for example on Cocoteo FM and La Ola.
 - Subtitles for radios around you, like the one in a safehouse, with a switch and a distance in the menu.
 
 ### Fixed
 
 - Radio, street and police radio subtitles in versions that decode the game's sound in another way. Not confirmed on Darner yet.
+- French for the lines spoken in Spanish on the radio and TV, which was partly garbled.
 
 ## Subtitles Plus v1.2.0
 

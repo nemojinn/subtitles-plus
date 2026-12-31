@@ -13,6 +13,14 @@ const SIZES: Choices = &[("auto", c"Auto"), ("small", c"Small"), ("medium", c"Me
 const BACKGROUNDS: Choices = &[("auto", c"Auto"), ("none", c"None"), ("light", c"Light"), ("dark", c"Dark")];
 const EDGES: Choices =
     &[("auto", c"Auto"), ("none", c"None"), ("thin", c"Thin"), ("thick", c"Thick"), ("shadow", c"Shadow")];
+/// What shows when somebody speaks Spanish, and the subtitles aren't in Spanish.
+const SPANISH: Choices =
+    &[("both", c"Both languages"), ("spoken", c"Only what's spoken"), ("translation", c"Only the translation")];
+/// The numbers of those.
+pub mod spanish {
+    pub const BOTH: i32 = 0;
+    pub const SPOKEN: i32 = 1;
+}
 const POSITIONS: Choices = &[("auto", c"Auto"), ("higher", c"Higher"), ("top", c"Top")];
 
 /// What the file says when the mod makes it, at its first start.
@@ -30,6 +38,8 @@ pub enum Draw {
 pub struct Settings {
     /// Which of `language::CHOICES`.
     pub language: i32,
+    /// Which of `SPANISH`.
+    pub spanish: i32,
     pub podcasts: bool,
     pub talk_shows: bool,
     pub djs: bool,
@@ -77,6 +87,7 @@ pub struct Settings {
 impl Settings {
     const NEW: Self = Self {
         language: 0,
+        spanish: spanish::BOTH,
         podcasts: true,
         talk_shows: true,
         djs: true,
@@ -137,6 +148,7 @@ impl Settings {
         const DELAY: RangeInclusive<i32> = -5000..=5000;
         Some(match key {
             "language" => Field::Choice(&mut self.language, &language::CHOICES),
+            "spanish" => Field::Choice(&mut self.spanish, SPANISH),
             "podcasts" => Field::Switch(&mut self.podcasts),
             "talk_shows" => Field::Switch(&mut self.talk_shows),
             "djs" => Field::Switch(&mut self.djs),
@@ -345,8 +357,9 @@ pub const FOR_SCENES: Settings = {
 
 /// What a line in the file can begin with.
 #[cfg(test)]
-pub const KEYS: [&str; 33] = [
+pub const KEYS: [&str; 34] = [
     "language",
+    "spanish",
     "podcasts",
     "talk_shows",
     "djs",
@@ -411,7 +424,7 @@ mod tests {
             "line 3: there is no setting called shout",
             "line 4: expected name = value",
             "line 7: tv_distance goes from 1 to 100",
-            "line 9: language is one of auto, en, es, ru, fr",
+            "line 9: language is one of auto, en, es, ru, fr, pt",
         ];
         assert_eq!(wrong, wants);
     }

@@ -60,7 +60,15 @@ type Row = (&'static str, &'static CStr, &'static CStr);
 const PAGE: &[(&CStr, &[Row])] = &[
     (
         c"Language",
-        &[("language", c"Subtitle language", c"What isn't translated yet stays in English, like most of the street talk.")],
+        &[
+            ("language", c"Subtitle language", c"What isn't translated yet stays in English, like most of the street talk."),
+            (
+                "spanish",
+                c"When they speak Spanish",
+                c"On the radio and TV. Both has the Spanish in grey, and what it means in your language underneath. \
+                  Sentences that mix languages stay as they are.",
+            ),
+        ],
     ),
     (
         c"What gets subtitles",
@@ -386,7 +394,7 @@ mod tests {
         p: Text, l: Text, _: Text, all: *const Text, n: u32, v: i32, f: OnChange, u: *mut c_void, _: *mut Handle,
     ) -> i32 {
         let last = unsafe { CStr::from_ptr(*all.add(n as usize - 1)) };
-        assert!([c"French", c"Large", c"Dark", c"Shadow", c"Top"].contains(&last));
+        assert!([c"Portuguese", c"Only the translation", c"Large", c"Dark", c"Shadow", c"Top"].contains(&last));
         put(p, l, v, Some((0, n as i32 - 1, 1)), Some((f, u as usize)))
     }
 
@@ -458,7 +466,7 @@ mod tests {
         let old = Table { size: std::mem::offset_of!(Table, _is_menu_open) as u32, _minor: 0, ..table() };
         let (_, missing) = unsafe { put_up(&old, &Settings::default()) }.unwrap();
         let up = UP.take();
-        assert_eq!((up.len(), missing), (1 + keys().count() - 14, 14)); // no headings, numbers or lists
+        assert_eq!((up.len(), missing), (1 + keys().count() - 15, 15)); // no headings, numbers or lists
         assert!(up.iter().all(|row| row.range.is_none()));
         let refused = |table: *const Table| unsafe { put_up(table, &Settings::default()) }.is_none();
         assert!(refused(std::ptr::null()));

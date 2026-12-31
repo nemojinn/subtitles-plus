@@ -59,6 +59,9 @@ pub struct Line {
     /// Index into the clip's cast.
     pub who: Option<u8>,
     pub text: String,
+    /// The words themselves, if they aren't in the language of the rest and
+    /// the text is what they mean.
+    pub spoken: Option<String>,
 }
 
 #[derive(Clone, Debug)]
@@ -206,6 +209,11 @@ impl Library {
             match ours.get_mut(&clip.number) {
                 Some(our) if our.packets == clip.packets => {
                     if !clip.lines.is_empty() {
+                        let mut clip = clip;
+                        for line in &mut clip.lines {
+                            let same = our.lines.iter_mut().find(|l| l.start == line.start && l.spoken.is_some());
+                            line.spoken = same.and_then(|l| l.spoken.take());
+                        }
                         (our.cast, our.lines) = (clip.cast, clip.lines);
                     }
                 }
@@ -228,6 +236,37 @@ impl Library {
         self.clips.extend(clips);
         self.videos = videos;
         Ok(())
+    }
+
+    /// Adds what is said in Spanish, from `spoken.txt`. Lines that aren't ours
+    /// are left out.
+    pub fn add_spoken(&mut self, input: &str) -> Result<(), BadFile> {
+        let mut ours: HashMap<(bool, u32), &mut Clip> =
+            self.clips.iter_mut().map(|c| ((c.kind.is_video(), c.number), c)).collect();
+        let (mut now, mut strange) = (None, 0);
+        for raw in input.trim_start_matches('\u{feff}').lines() {
+            if raw.trim().is_empty() || raw.starts_with('#') {
+                continue;
+            }
+            if let Some(head) = raw.strip_prefix('@') {
+                let (number, kind) = head.split_once('\t').unwrap_or((head, "radio"));
+                let video = kind.trim() == "video";
+                now =
+                    u32::from_str_radix(number.trim(), if video { 16 } else { 10 }).ok().map(|number| (video, number));
+                continue;
+            }
+            let line = raw.split_once('\t').and_then(|(start, text)| {
+                let start: u32 = start.trim().parse().ok()?;
+                let line = ours.get_mut(&now?)?.lines.iter_mut().find(|l| l.start == start)?;
+                line.spoken = Some(plain(text)).filter(|text| !text.is_empty());
+                Some(())
+            });
+            strange += u32::from(line.is_none());
+        }
+        match strange {
+            0 => Ok(()),
+            _ => Err(BadFile(format!("spoken.txt has {strange} lines that aren't ours; those are left out"))),
+        }
     }
 
     /// The clip of the video at this path, or else of the only one with these
@@ -377,7 +416,7 @@ fn read_clips(
                 clip.cast.len() - 1
             }) as u8
         });
-        clip.lines.push(Line { start, end, who, text });
+        clip.lines.push(Line { start, end, who, text, spoken: None });
     }
     if clips.is_empty() {
         return Err(BadFile(format!("{file} has no clips")));

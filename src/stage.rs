@@ -17,6 +17,8 @@ pub struct Want {
     pub name: Option<String>,
     /// Index into the palette; `None` leaves the name white.
     pub color: Option<u8>,
+    /// In grey, on a line of its own above the text.
+    pub above: Option<String>,
     pub text: String,
     /// When its time came, and when that's over.
     pub since: Instant,
@@ -45,6 +47,7 @@ pub struct Stage {
     shown: Vec<Shown>,
     /// The game's colors for the names; empty leaves them white.
     pub palette: Vec<Named>,
+    pub grey: Option<Named>,
     /// Names or their colors have been switched on or off, so the lines that
     /// are up have to go up again.
     pub renamed: bool,
@@ -66,11 +69,18 @@ pub struct Stage {
 
 /// The line the way the game writes its own: the name in its color, the text
 /// in the default one.
-fn markup(w: &Want, color: Option<u32>) -> CString {
+fn markup(w: &Want, color: Option<u32>, grey: Option<u32>) -> CString {
+    let above = match (&w.above, grey) {
+        (Some(above), Some(grey)) => format!("~HC_0x{grey:08x}~{above}~s~"),
+        (Some(above), None) => above.clone(),
+        (None, _) => String::new(),
+    };
+    let between = if above.is_empty() || w.text.is_empty() { "" } else { "~n~" };
+    let text = above + between + &w.text;
     let line = match (&w.name, color) {
-        (Some(name), Some(color)) => format!("~HC_0x{color:08x}~{name}:~s~ {}", w.text),
-        (Some(name), None) => format!("{name}: {}", w.text),
-        (None, _) => w.text.clone(),
+        (Some(name), Some(color)) => format!("~HC_0x{color:08x}~{name}:~s~ {text}"),
+        (Some(name), None) => format!("{name}: {text}"),
+        (None, _) => text,
     };
     CString::new(line).unwrap_or_default()
 }
@@ -81,6 +91,7 @@ impl Stage {
             want: Vec::new(),
             shown: Vec::new(),
             palette: Vec::new(),
+            grey: None,
             renamed: false,
             window: false,
             runs: false,
@@ -158,7 +169,7 @@ impl Stage {
                 break;
             }
             let color = w.color.and_then(|i| self.palette.get(usize::from(i)));
-            let line = markup(w, color.map(|c| c.hash));
+            let line = markup(w, color.map(|c| c.hash), self.grey.map(|c| c.hash));
             match screen.show(&line, (left + SPARE_MS).min(30_000) as i32) {
                 0 => {
                     self.refused += 1;
@@ -226,7 +237,7 @@ mod tests {
 
     fn want(line: u32, name: &str, color: u8, text: &str, until: Instant) -> Want {
         let name = (!name.is_empty()).then(|| name.into());
-        Want { key: (1, line), name, color: Some(color), text: text.into(), since: until, until }
+        Want { key: (1, line), name, color: Some(color), above: None, text: text.into(), since: until, until }
     }
     const MS: Duration = Duration::from_millis(1);
 
@@ -238,6 +249,20 @@ mod tests {
         s.turn(t, &mut b);
         assert_eq!(b.texts(), ["~HC_0x0000abc1~Robyn:~s~ Hey.", "Alex: Yo."]);
         assert_eq!(b.lines[0].2, 1300);
+    }
+
+    #[test]
+    fn puts_what_is_spoken_above_what_it_means() {
+        let (t, mut s, mut b) = (Instant::now(), Stage::new(), Box3::default());
+        let line = |n, name, text| Want { above: Some("Hola.".into()), ..want(n, name, 9, text, t + 900 * MS) };
+        s.set(vec![line(0, "Dolores", "Hello."), line(1, "", "")]);
+        s.turn(t, &mut b);
+        assert_eq!(b.texts(), ["Dolores: Hola.~n~Hello.", "Hola."]);
+        s.grey = Some(Named { hash: 0x99, rgb: [0; 3] });
+        s.renamed = true;
+        s.turn(t + 20 * MS, &mut b);
+        s.turn(t + 40 * MS, &mut b);
+        assert_eq!(b.texts(), ["Dolores: ~HC_0x00000099~Hola.~s~~n~Hello.", "~HC_0x00000099~Hola.~s~"]);
     }
 
     #[test]

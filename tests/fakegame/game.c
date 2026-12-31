@@ -253,8 +253,8 @@ int main(int argc, char **argv) { // game.exe <mod.asi> <lines|videos|street|cha
     float *waits = (float *)(img + WAITS); waits[0] = 10; waits[1] = HELD_BACK; waits[2] = 3000; img[WAITS + 12] = 1; if (argc > 6) borrow_code(argv[6]);
     uint64_t *q = calloc(1, 0x2000), *p = calloc(1, 64); p[1] = (uint64_t)q; q[0] = (uint64_t)(img + 0x06194cc0); uint8_t *o = (uint8_t *)q + 0x848;
     *(int *)(o + 0x2f8) = 1; *(int *)(o + 0x360) = 2; *(int *)(o + 0x368) = 3; o[0x370] = 1; G64(0x0aad3ce0) = (uint64_t)p;
-    uint8_t *cm = calloc(1, 0x80); static uint32_t colors[][5] = {{0x111, 0xffffffff, 0, 0, 0}, {0x222, 0xff5db3fe, 0, 0, 0}, {0x333, 0xffc2f57f, 0, 0, 0}, {0x444, 0xffffc37a, 0, 0, 0}, {0x555, 0xffb88fff, 0, 0, 0}};
-    *(void **)(cm + 0x28) = colors; *(uint16_t *)(cm + 0x30) = 5; G64(0x09e24db8) = (uint64_t)cm;
+    uint8_t *cm = calloc(1, 0x80); static uint32_t colors[][5] = {{0x111, 0xffffffff, 0, 0, 0}, {0x222, 0xff5db3fe, 0, 0, 0}, {0x333, 0xffc2f57f, 0, 0, 0}, {0x444, 0xffffc37a, 0, 0, 0}, {0x555, 0xffb88fff, 0, 0, 0}, {0x666, 0xff9b9b9b, 0, 0, 0}};
+    *(void **)(cm + 0x28) = colors; *(uint16_t *)(cm + 0x30) = 6; G64(0x09e24db8) = (uint64_t)cm;
 #define SAY(...) (printf("%7.2f == ", now() - t0), printf(__VA_ARGS__), puts(""))
     if (!strcmp(argv[2], "load")) return wait(2), puts("END"), 0;
     if (pictures || late) { // no box to use: give the mod time to notice, then take pictures
@@ -368,6 +368,15 @@ int main(int argc, char **argv) { // game.exe <mod.asi> <lines|videos|street|cha
             if (tongue[i]) speaks(tongue[i]);
             if (i == 2 || i == 3) press("Subtitle language", i == 2 ? 1 : -1);
             wait(3); says(0, 2006); wait(2.6); call(0, 3001, IN_EARS); wait(2.6); quiet(0); }
+        speaks(0); play(0, 0, 0); wait(1); // a phone video of a show in Spanish, with each way to show it
+        const char *way[] = {"Spanish in grey, and what it means", "only what they say", "only what it means", "both again", "both, and the game is in Russian, which has no text for it", "in our own window"};
+        for (int i = 0; i < 6; i++) { SAY("%s", way[i]);
+            open_video("movies:/", "x/spanish", 5182, 1920, 1080, 0); volume(0x10000); video.from = now() - 9.5;
+            if (i == 1 || i == 2) press("When they speak Spanish", 1);
+            if (i == 3) press("When they speak Spanish", -1), press("When they speak Spanish", -1);
+            if (i == 4) speaks(0xcf079985);
+            if (i == 5) press("Background", 1), press("Background", 1);
+            wait(3); SAY("SHOT spanish%d", i); wait(1); close_video(); wait(.6); }
         puts("END"); return 0; }
     if (!strcmp(argv[2], "lost")) { // the list of people isn't where it should be
         G64(0x099fb640) = 0; for (int i = 0; i < 12; i++) { SAY("line %d", i + 1); play(i % 4, i % 2 ? 2001 : 2002, 0); wait(.6); } wait(1.5);

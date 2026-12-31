@@ -188,19 +188,19 @@
 @69b8e350	tv	1406	1920x1080		Esperanza Insurance ad
 1560	3560		Rico.
 3560	4060		Buenas.
-3980	5180		Hola.
+3980	5180		Hello.
 4060	5340		Good morning.
 5340	8440		Puppies were expensive, pero you get what you pay for.
-8440	12180		Entonces fue un dineron porque estos puppies están más grandes que un pit bull.
-12180	15544		Bueno, por la plata que me gané con Esperanza Insurance,
+8440	12180		So it was a ton of money, because these puppies are bigger than a pit bull.
+12180	15544		Well, with the cash I made from Esperanza Insurance,
 15544	19160		I went full Great Dane, mija. Nada de little chihuahuas here.
 19160	22960		Y cuéntame, are they well-behaved?
 22960	26500		Ay, no. Chuchi and Puchi misbehave a lot.
 26500	28000		Are they friendly?
 28000	29680		Por qué? You wanna play with them?
 29680	32300		Can I?
-32300	33520		Claro que sí, mija.
-33520	36500		¿Pa' qué son los puppies si no es pa' compartir?
+32300	33520		Of course, girl.
+33520	36500		What are the puppies for, if not for sharing?
 37180	40600		Oh, they are so soft and fluffy.
 @09d443d5	tv	2132	1920x1080		Euroform tuner garage ad: "Your car is the problem"
 240	2000		Nobody knows you exist.
@@ -410,7 +410,7 @@
 74500	77900		Justice is pain with payback.
 77900	82580		And if you want payback for your pain, dame una llamada at
 82580	86040		1-999-REVENGE.
-86040	87580		También hablo español.
+86040	87580		I also speak Spanish.
 87580	93060		Because your pain is my purpose.
 93060	94700		Dial 1-999-REVENGE
 @965dedea	tv	1322	1920x1080		Sands of Time assisted living ad
@@ -529,7 +529,7 @@
 4020	10364		Oye mi gente, it's El Gallo, telling you to come down to the Tishawaka flea market,
 10364	12720		the place where suenos come true.
 12720	16800		That is, if your dreams involve getting a mammogram at the back of an iguana store.
-16800	18720		Vamos.
+16800	18720		Let's go.
 18720	21260		Tishawaka got everything.
 21260	23220		Necesita mita spa? Bing.
 23220	24900		New hair extensions? Bang.
@@ -542,7 +542,7 @@
 42720	44900		Designer knockoffs like Trimmers and Verdon?
 44900	46760		Used toilet sold by a dentist?
 46760	49260		An illegal pet turtle? Ay, coño.
-49820	52460		Ay. Aqui hay tremenda jama, sere.
+49820	52460		Oh. There's some great food here, man.
 52460	55880		We got Mexican food so inauthentic, white people like it.
 55880	60660		Yeah. Croquetas bigger than your head y cafe so strong, you might end up dead.
 60660	62300		We do funeral services, too.
@@ -915,7 +915,7 @@
 42640	44360		Ah, the fuck? Ah.
 44360	45760		Macca, it's me.
 45760	46920		Get over here.
-46920	48220		Oye, oye, oye, oye.
+46920	48220		Hey, hey, hey, hey.
 48220	49780		Oh, oh.
 49780	51840		Macca, it's me, Pinche.
 51840	52720		Ah.
@@ -1583,7 +1583,7 @@
 94460	98220		Like human confetti bombs.
 99400	101900		Tragic. One more question.
 102420	104460		Is that how you paid your way through med school?
-104460	108600		Estúpido.
+104460	108600		Stupid.
 109900	111100		Hmm.
 110060	111640		Goodbye.
 111640	115440		Dr.
@@ -1894,7 +1894,7 @@
 11500	13260		You could have waited two seconds.
 13260	15180		You know my uncle's in parking enforcement?
 15180	16460		I could have you arrested.
-16460	18220		La concha de tu madre!
+16460	18220		Motherfucker!
 18220	19980		Just learn to park, bitch!
 21660	22620		Fucker!
 22620	23566		Stop!
@@ -1958,7 +1958,7 @@
 11420	13420		Oh my god!
 @c9183f7e	phone	343	720x1280		Phone video: man crawling in the road
 2060	3260		I'm gonna throw up.
-2780	4780		Ay, ay, ay, maldito mamagüevo!
+2780	4780		Oh, oh, oh, you damn cocksucker!
 4780	6380		You're too fucked up.
 6380	8780		Next time, drink Pißwasser Nein.
 9740	11433		No alcohol, no problem.
@@ -3468,7 +3468,7 @@
 107420	108620		Mm-hmm.
 110120	112560		Wow, I'm such a dumbass.
 112560	115820		How the hell am I gonna clean up este reguero?
-115820	124980		Como dice el viejo dicho, uh, uh, quien, quien no agarra trapo se resbala en su charco de sopa.
+115820	124980		As the old saying goes, uh, uh, he who, he who doesn't grab a rag slips in his puddle of soup.
 134320	138620		Well, I'll admit it, your resume looks better than I thought.
 138620	140340		So here's a question, Ms.
 140340	141460		Yarelis.
@@ -3477,7 +3477,7 @@
 147160	148760		Opción Hospital?
 148760	152020		Well, Doctor, I am so passion- If it ain't my bitch, Yarelis.
 152020	152820		Ah.
-152820	154200		Ven aquí.
+152820	154200		Come here.
 154200	155220		You know it, bitch.
 155220	157480		No one says that. Uh, uh, ay, ay, ay, ay, ay.
 157480	160520		Nurse Laurel, this is a formal interview.
@@ -3527,8 +3527,8 @@
 69660	72560		Came as fast as I could. How's the patient?
 72560	74660		Is she intubated at three over 80?
 74660	80080		Yes, and I gave her 50 cc's of prisuprololamine, pero it's not working.
-80080	82520		Perdón.
-82520	84320		Creo que me estoy resfriando.
+80080	82520		Excuse me.
+82520	84320		I think I'm catching a cold.
 84920	86120		Resfriando.
 86800	89040		Frío? Wait a second.
 90060	93340		Did you say Suzette got bitten by an iguana?
@@ -3550,7 +3550,7 @@
 149380	152380		She's the love of my life.
 152380	154860		Come on.
 158360	160780		I only know how to do bedpans.
-160780	161980		Espérate.
+160780	161980		Wait.
 162700	166920		Does your cafeteria have a walk-in freezer?
 166920	169340		Yes. Why?
 170840	176360		Why? Amphibious therapeutic hypothermia.
@@ -3573,12 +3573,12 @@
 226140	228140		Heaven is super weird, by the way.
 228140	231200		The angels are all naked, like full frontal.
 232600	235760		You sound like you're back to your old self.
-237100	238860		Sí.
+237100	238860		Yes.
 239940	242680		I don't want you to see anybody naked but me, okay?
 251280	254620		I don't care that you almost killed your cousin.
 254620	259540		We need more doctors like you at La Última Opción Hospital.
 259540	261020		Can you start tomorrow?
-261679	263900		Claro que sí, Jefe.
+261679	263900		Of course, boss.
 264540	267120		You can call me Dr.
 267120	268960		Domingo Dominguez.
 268960	269800		Oh.
@@ -3608,7 +3608,7 @@
 335800	340000		Congrats on joining La Última Opción Hospital, Yarelis,
 340660	342400		and welcome back to Vice City.
 342400	349980		I guess night shift's just a party where the shots come in syringes.
-350580	356060		Camarón que se duerme se lo lleva la corriente.
+350580	356060		The shrimp that falls asleep gets swept away by the current.
 @32416ff5	tv	5437	1920x1080		Weazel News: highway heist
 9500	14740		It's official. Robberies are now completely out of control in Vice City.
 14740	20560		Following raids on Sin Frontera and multiple Fleeca outlets, there's been a new criminal outrage.
@@ -3701,7 +3701,7 @@
 132940	134680		That lady fine, though.
 134680	137140		I'd park my boat in her harbor, if you know what I mean.
 137140	138100		Like hell you would.
-138100	140280		En tus sueños, coñazo.
+138100	140280		In your dreams, asshole.
 141660	147480		Whatever you think of these fugitives, be they dangerous lunatics or folk heroes,
 147480	152280		we at Weazel News hope they catch these dangerous lunatics.
 152280	154120		I'm Marissa Tercio.
@@ -4452,10 +4452,10 @@
 50970	53170		You'll be the one who knows.
 53170	54670		The hell is that?
 60310	61670		Oh my god!
-61670	63750		¡Hola, mi gente!
-63750	65750		¡Vámonos!
+61670	63750		Hello, my people!
+63750	65750		Let's go!
 65750	68150		America!
-69190	71430		¡Ay, caramba!
+69190	71430		Oh, wow!
 72390	74390		Like what you see?
 74390	75830		Your ass.
 75830	77270		It's befuddling.
@@ -4467,10 +4467,10 @@
 87800	89500		Uh, yeah, totally.
 89500	90920		So do you have a Snapmatic?
 90920	93340		Ugh, leave me to my work, gringo.
-93340	95260		¡Teledeportación!
+93340	95260		Teleportation!
 95260	96620		Tele-what now?
 104670	106670		Sir, where are we?
-106670	107670		No inglés.
+106670	107670		No English.
 107670	112670		Did that sneaky goddess with the gorgeous ass teledeport me to Mexico?
 112670	115070		Well, motherfucker.
 115670	118670		I thought we had a real connection there.
@@ -4700,7 +4700,7 @@
 177380	178360		All right.
 178360	180280		But I'm not doing anything with a donkey.
 182550	187250		These oysters a la Krostenburg are to die for.
-187250	189250		Gracias.
+187250	189250		Thank you.
 189250	192950		You see, the key is in the basting process.
 195550	197550		Alright, who's ready to f***?
 197550	198550		Oh, yeah.

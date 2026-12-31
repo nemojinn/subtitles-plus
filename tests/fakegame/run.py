@@ -90,6 +90,12 @@ def speech(path, clips):
     path.write_bytes(prints(b"OVS2", heads, rows))
 
 
+def keep_video(number):
+    """The lines of one of our videos."""
+    text = (shipped / "tv.txt").read_text(encoding="utf-8")
+    return text.split(f"@{number}\t")[1].split("\n@")[0].splitlines()[1:]
+
+
 def data(out):
     """The real subtitles of a few clips and some people of our own, with fingerprints of made-up packets."""
     keep, on, clips = [], False, []
@@ -125,6 +131,10 @@ def data(out):
         ini = ini.replace("tv_distance = 4", "tv_distance = 12").replace("street_distance = 4", "street_distance = 15")
         (out / "SubtitlesPlus.ini").write_text(ini, encoding="utf-8")
     shutil.copy(shipped / "tv.txt", out)
+    # What is said in Spanish, and as if one line of a trailer was, too: the game has its own line for that.
+    spoken = (shipped / "spoken.txt").read_text(encoding="utf-8")
+    line = next(l.split("\t")[0] for l in keep_video("e15f0d91") if "challenging role" in l)
+    (out / "spoken.txt").write_text(f"{spoken}@e15f0d91\tvideo\n{line}\tEl papel más difícil de su vida.\n", encoding="utf-8")
 
 
 shutil.rmtree(work, ignore_errors=True)

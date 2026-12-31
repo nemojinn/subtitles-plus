@@ -12,14 +12,14 @@ use windows_sys::Win32::System::Threading::CreateMutexW;
 use windows_sys::core::w;
 
 use crate::clips::{Clip, Kind, Library};
-use crate::director::{AT_ONCE, Director, Nearby, Radio, SETTLED_MS, THEIRS, Track, View, Why};
+use crate::director::{AT_ONCE, Director, Nearby, ONLY_SPOKEN, Radio, SETTLED_MS, THEIRS, Track, View, Why};
 use crate::ears::{Ears, Heard};
 use crate::game::{Game, Options};
 use crate::language::{self, Words};
 use crate::log::{self, log};
 use crate::menu::{self, Menu, Search};
 use crate::screens::Playing;
-use crate::settings::{self, Draw, Settings};
+use crate::settings::{self, Draw, Settings, spanish};
 use crate::stage::Want;
 use crate::street::{Screen, Street, bare};
 use crate::talk::{Book, Talk};
@@ -128,6 +128,12 @@ fn load(dir: &Path) -> Result<(Library, Talk), String> {
     let videos = text("tv.txt").and_then(|t| library.add_videos(&t).map_err(|e| e.to_string()));
     if let Err(e) = videos {
         log!("{e}. So there are no subtitles for TV and phone videos");
+    }
+    // Without it, the lines are there all the same.
+    match text("spoken.txt").map(|t| library.add_spoken(&t)) {
+        Ok(Ok(())) => {}
+        Ok(Err(e)) => log!("{e}"),
+        Err(e) => log!("{e}. So what is said in Spanish shows only in translation"),
     }
     let book = |name: &str, what: &str| {
         let read = || {
@@ -339,7 +345,7 @@ impl Worker {
         }
         let changed = self.menu.as_ref().map(|menu| menu.changes(&mut self.settings));
         for key in changed.unwrap_or_default() {
-            stage().renamed |= matches!(key, "names" | "name_colors");
+            stage().renamed |= matches!(key, "names" | "name_colors" | "spanish");
             if !self.unsaved.contains(&key) {
                 self.unsaved.push(key);
             }
@@ -529,19 +535,29 @@ impl Worker {
         let mut want: Vec<Want> = captions
             .iter()
             .filter_map(|c| {
-                let (who, text) = if c.clip == THEIRS {
-                    let wishes = playing.as_ref()?.wishes.as_ref()?;
-                    (None, &wishes.iter().find(|wish| wish.number == c.line)?.text)
+                let (who, spoken, text) = if c.clip == THEIRS {
+                    let playing = playing.as_ref()?;
+                    let wish = playing.wishes.as_ref()?.iter().find(|wish| wish.number == c.line)?;
+                    (None, Director::spoken_with(library, playing, wish), wish.text.clone())
                 } else {
                     let clip = &library.clips[c.clip as usize];
-                    let line = &clip.lines[c.line as usize];
-                    (line.who.filter(|_| names).map(|i| &clip.cast[usize::from(i)]), &line.text)
+                    let line = &clip.lines[(c.line & !ONLY_SPOKEN) as usize];
+                    // The game's own line says who it is.
+                    let theirs = c.line & ONLY_SPOKEN != 0;
+                    let who = line.who.filter(|_| names && !theirs).map(|i| &clip.cast[usize::from(i)]);
+                    (who, line.spoken.clone(), if theirs { String::new() } else { line.text.clone() })
+                };
+                let (above, text) = match (self.settings.spanish, spoken) {
+                    (spanish::BOTH, Some(spoken)) if spoken != text => (Some(spoken), text),
+                    (spanish::SPOKEN, Some(spoken)) => (None, spoken),
+                    _ => (None, text),
                 };
                 Some(Want {
                     key: (c.clip, c.line),
                     name: who.map(|(name, _)| name.clone()),
                     color: who.filter(|_| colors).map(|(_, color)| *color),
-                    text: text.clone(),
+                    above,
+                    text,
                     since: now.checked_sub(Duration::from_millis(c.age_ms.into())).unwrap_or(now),
                     until: now + Duration::from_millis(c.left_ms.into()),
                 })
@@ -623,6 +639,7 @@ impl Worker {
                 key: (NOTICE, line),
                 name: None,
                 color: None,
+                above: None,
                 text: text.clone(),
                 since: *until - NOTE,
                 until: *until,
@@ -658,6 +675,7 @@ impl Worker {
             key: (STREET | s.key.0, s.key.1),
             name: s.name.filter(|_| names).map(|name| words.name(name)),
             color: self.settings.name_colors.then_some(s.color),
+            above: None,
             text: s.text,
             since: s.since,
             until: s.until,
@@ -938,12 +956,17 @@ impl Diary {
             return;
         }
         self.colored = true;
-        let chosen = paint::choose(&table);
+        let (chosen, grey) = paint::choose(&table);
         let used: Vec<_> = chosen.iter().map(|c| format!("{:08x} {:02x?}", c.hash, c.rgb)).collect();
         log!("{} text colors in the game, using {}", table.len(), used.join(", "));
         if chosen.is_empty() {
             log!("None of them look like the game's own speaker colors, so names stay white");
         }
-        stage().palette = chosen;
+        match grey {
+            Some(c) => log!("What is said in Spanish is in {:08x} {:02x?}", c.hash, c.rgb),
+            None => log!("None of them is grey, so what is said in Spanish is white"),
+        }
+        let mut stage = stage();
+        (stage.palette, stage.grey) = (chosen, grey);
     }
 }

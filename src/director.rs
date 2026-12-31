@@ -14,8 +14,8 @@ use std::time::{Duration, Instant};
 
 use crate::clips::{Clip, Kind, Library, Line, PACKET_MS, joaat};
 use crate::ears::Heard;
-use crate::screens::Playing;
-use crate::settings::Settings;
+use crate::screens::{Playing, Wish};
+use crate::settings::{Settings, spanish};
 
 /// The station that plays podcasts and other things picked by hand.
 const ON_DEMAND: &str = "radio_media_player";
@@ -40,6 +40,9 @@ pub const SETTLED_MS: u32 = 80;
 const NO_SHOW_MS: [u32; 2] = [200, 600];
 /// Stands for the clip of a line that isn't one of ours, but the game's.
 pub const THEIRS: u32 = u32::MAX;
+/// Added to the number of a line that the game shows itself, translated, when
+/// all that is up to us is what is spoken.
+pub const ONLY_SPOKEN: u32 = 1 << 30;
 
 /// Something the tuned station has loaded, as the game describes it.
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -306,6 +309,31 @@ impl Director {
             (at >= SETTLED_MS).then(|| self.caption(THEIRS, wish.number, [0, at, end])).flatten()
         });
         lines.extend(left_out);
+        // What it shows itself is only what they mean.
+        let shows = match &playing.wishes {
+            Some(wishes) => wishes.iter().any(|wish| wish.up),
+            None => self.game_line == Some(now),
+        };
+        if shows && settings.spanish == spanish::BOTH {
+            let up = library.clips[playing.clip as usize].at(at);
+            let up = up.filter(|(_, line)| line.spoken.is_some() && self.is_theirs(now, playing, line));
+            lines.extend(up.filter_map(|(i, line)| {
+                self.caption(playing.clip, i as u32 | ONLY_SPOKEN, [line.start, at, line.end])
+            }));
+        }
+    }
+
+    /// What is spoken while one of the game's own lines for a video is up, if
+    /// that isn't what the line says.
+    pub fn spoken_with(library: &Library, playing: &Playing, wish: &Wish) -> Option<String> {
+        let (from, to) = (playing.ms.saturating_sub(wish.ms), playing.ms.saturating_add(wish.left_ms));
+        let mostly = |line: &&Line| {
+            let both = line.end.min(to).saturating_sub(line.start.max(from));
+            both > 0 && both * 2 >= (line.end - line.start).min(to - from)
+        };
+        let lines = library.clips[playing.clip as usize].lines.iter().filter(mostly);
+        let spoken: Vec<_> = lines.filter_map(|line| line.spoken.as_deref()).collect();
+        (!spoken.is_empty()).then(|| spoken.join(" "))
     }
 
     /// Whether the game has its own idea of this line of a video, and either
@@ -349,7 +377,6 @@ impl Director {
 mod tests {
     use super::*;
     use crate::clips::tests::fingerprints;
-    use crate::screens::Wish;
 
     #[test]
     fn follows_the_nearest_radio_and_keeps_to_it() {

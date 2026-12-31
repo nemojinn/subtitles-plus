@@ -4,7 +4,7 @@
 
 Adds the subtitles GTA VI is missing: radio, podcasts, TV, phone videos, police radio and street talk. Same look as the game's own.
 
-**Supported languages:** English, Spanish, Russian, French
+**Supported languages:** English, Spanish, Russian, French, Portuguese (Brazil)
 
 ## What's new in 1.2
 
@@ -29,22 +29,21 @@ The full list is in the [changelog](CHANGELOG.md).
 
 ## Supported languages
 
-| | English | Spanish | Russian | French |
-| --- | :---: | :---: | :---: | :---: |
-| Radio and podcasts | 100% | 100% | 100% | 99% |
-| TV and phone | 100% | 100% | 100% | 70% |
-| Police radio | 100% | 100% | 100% | 94% |
-| [Street](#street-talk) | 100% | 12% | 0% | 0% |
+| | English | Spanish | Russian | French | Portuguese (Brazil) |
+| --- | :---: | :---: | :---: | :---: | :---: |
+| Radio and podcasts | 100% | 100% | 100% | 99% | 99% |
+| TV and phone | 100% | 100% | 100% | 70% | 99% |
+| Police radio | 100% | 100% | 100% | 94% | 99% |
+| [Street](#street-talk) | 100% | 12% | 0% | 0% | 24% |
 
 That's how much of the text is translated. What isn't shows in English.
 
-The mod follows the game's language. You can also pick one in the menu. In Spanish, shows and people who speak Spanish keep their original words.
+The mod follows the game's language. You can also pick one in the menu. When somebody on the radio or TV speaks Spanish, you see the Spanish in grey and what it means underneath. [The menu](#settings) can show only one of the two. In the Spanish version they keep their original words.
 
-Song lyrics aren't included. Most of the street lines were transcribed by a machine, so expect a wrong word now and then. The Spanish was translated by an AI, the French is a first version with some rough lines, and [corrections are welcome](#help-improve-the-mod).
+Song lyrics aren't included. Most of the street lines were transcribed by a machine, so expect a wrong word now and then. The Spanish was translated by an AI, the French is a first version with some rough lines, most of the Portuguese was made with the help of an AI, and [corrections are welcome](#help-improve-the-mod).
 
 ### Future languages
 
-- **Portuguese (Brazil):**
 - **Italian**
 
 Missing yours? [Help translate it](#help-improve-the-mod).
@@ -61,7 +60,7 @@ Found another one? Fan-made subtitles are welcome: open an [issue](https://githu
 
 ### Street talk
 
-In Spanish, the short things people say most are translated, about 51,000 lines. The rest of the street talk is still in English, and in Russian and French all of it is. It's by far the biggest part of the mod: about 418,000 lines, against 31,000 for all of the radio and podcasts. Translating it well takes a long time.
+In Spanish, the short things people say most are translated, about 51,000 lines. In Portuguese it's about 101,000 lines so far. The rest of the street talk is still in English, and in Russian and French all of it is. It's by far the biggest part of the mod: about 418,000 lines, against 31,000 for all of the radio and podcasts. Translating it well takes a long time.
 
 **Want to help?** Translate [`data/street.txt`](data/street.txt) into your language and send it in, and it goes into the next version with your name in the credits. It doesn't have to be complete: lines you leave out stay in English, so even a few thousand are useful.
 
@@ -97,6 +96,8 @@ The mod has its own page in VISE's menu, where you can switch each kind of subti
 
 ![The way to the Subtitles Plus page in VISE's menu](images/menu.png)
 
+**When they speak Spanish** decides what you see for Spanish on the radio and TV, like Cocoteo FM or the shows on Megamundo: both languages, only what they say, or only the translation. Lines that mix both languages stay as they are said.
+
 Under **Look of these subtitles** you can choose the size, background, edge and position. Auto, the default, puts them in the game's own subtitle box, so they have the size and background from the game's settings. With anything else the mod draws its subtitles itself, which needs the game borderless or in a window. The game's own subtitles stay the way they are.
 
 When you start to play, a note says that the mod runs, and another one if there's a newer version. For that the mod asks GitHub once per start. It never downloads or installs anything, and both notes can be switched off. With **Say when there's a new version** off, the mod doesn't go online at all.
@@ -120,10 +121,10 @@ sh package.sh target/x86_64-pc-windows-gnu/release/subtitles_plus.dll
 
 You don't need to know how to code.
 
-**Translations.** The Spanish was written by an AI, and the Russian and French each come from one person, so a native speaker will find things to fix. If you speak one of them, corrections are very welcome, even for a single line:
+**Translations.** The Spanish was written by an AI, and the Russian, French and Portuguese each come from one or two people, so a native speaker will find things to fix. If you speak one of them, corrections are very welcome, even for a single line:
 
 - **The easy way:** open a [translation fix](https://github.com/nemojinn/subtitles-plus/issues/new?template=translation.yml) and write how the line should read.
-- **With a pull request:** edit the files in [`data/es`](data/es), [`data/ru`](data/ru) or [`data/fr`](data/fr). Change only the text, and leave the numbers, times and tabs as they are.
+- **With a pull request:** edit the files in [`data/es`](data/es), [`data/ru`](data/ru), [`data/fr`](data/fr) or [`data/pt`](data/pt). Change only the text, and leave the numbers, times and tabs as they are.
 - **A new language:** open an issue first, so two people don't translate the same thing. Each language is a folder in `data/` with the same files as the English.
 
 **Bugs.** Open a [bug report](https://github.com/nemojinn/subtitles-plus/issues/new?template=bug.md), say where in the game it happened, and attach `SubtitlesPlus\SubtitlesPlus.log`. The log says what the mod heard, and why a line came up or didn't.

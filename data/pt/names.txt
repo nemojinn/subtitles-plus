@@ -1,0 +1,12 @@
+# Subtitles Plus: the names it gives people itself, in Brazilian Portuguese.
+#
+# Each line is a name in English, a tab and the name to show. Change the second one as you like.
+Dispatch	Central
+Helicopter	Helicóptero
+Police	Polícia
+Tower	Torre
+Officer	Policial
+Woman	Mulher
+Man	Homem
+Jason	Jason
+Lucia	Lucia

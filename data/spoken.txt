@@ -1,0 +1,1965 @@
+# Subtitles Plus: what is said in Spanish on GTA VI's radio and TV, in the very words.
+#
+# Shown in grey above what it means, which is in subtitles.txt and tv.txt. A clip starts with an @ line, with the same
+# number as there, and "video" behind it for those of tv.txt. Its lines follow: start ms, tab, text.
+@271
+500	¿Qué onda, Vice City? Nosotros somos Latin Mafia.
+2940	Hola, Vice City, soy Judeline.
+4660	Hola, Vice City, soy Feid, estás escuchando Cocoteo FM.
+@272
+3150	Hey, Vice City, ¿qué lo que es?
+4310	Soy Beéle, Tainy. Somos CA7RIEL, Paco Amoroso.
+@273
+5800	Ey, ¿qué está pasando, Vice City? ¿Quiénes andan por ahí sin dormir? Esta canción es pa' ustedes.
+@274
+7100	¿Qué es lo que hay, corillo? Es Young Miko.
+@275
+1000	Hola, Vice City. Dímelo, Vice City.
+5700	Es Tainy, y aquí estamos con La Gata y El Martillo.
+8600	Cocoteo FM. Así que súbelo y no lo cambies.
+@276
+460	Estás escuchando Cocoteo FM con la gata y el martillo,
+5180	el mejor reggaetón y música latina en Vice City.
+@278
+540	En vivo con la gata y el martillo cocoteo. FM
+@279
+3420	música para calentarse, él es el martillo y ella es la gata.
+@280
+1460	Más flow, más hits, Cocoteo FM, con la gata y el martillo.
+7900	Chacho este flow está... ¡Fuego!
+@282
+6140	Dale.
+@283
+620	Vice City En camino tenemos más Latin Hits.
+7380	Somos Cocoteo FM. Súbelo
+@284
+1220	La casa de música latina urbana en Leonida.
+8620	Con la gata y el martillo.
+@285
+1180	Llegó la hora del perreo con la gata y el martillo.
+@287
+660	Sube el volumen, estás en vivo con la gata y el martillo.
+@288
+660	Desde nuestros estudios en Vice City,
+3260	el jangueo con la gata y el martillo en Cocoteo FM.
+@290
+7540	Aquí en Cocotéo FM, los culos se mueven.
+@291
+4940	Aquí, en nuestra estación.
+@293
+860	El tío controla el pernil.
+@294
+940	Si Titi te pregunta, esta es la lección español del día.
+@296
+980	Todos los éxitos de la isla.
+@297
+3380	Ay, Dios mío.
+@298
+1400	Más hits.
+2580	Baila con un desconocido al ritmo de Cocoteo FM.
+@301
+1780	Música latina en Vice City, a todo fuerte en Cocoteo FM.
+@302
+460	Cocoteando todo el día en VC.
+@304
+4540	Perfección, papi.
+@306
+540	Con la gata y el guapo el martillo ay papi qué rico estás nene.
+@312
+0	Oye, gata, eso es verdad que tú estudiaste saxofón.
+2900	Sí, mano, era o eso o cirujano y escogí el sax.
+7460	Wow, elegiste bien, saxo y sexy.
+20700	Le meto con el saxofón.
+22500	Y ahí quien se... que se... que se consigue un cirujano.
+24500	¿Quién se consigue el cirujano?
+@313
+20	Mira, maldito, ¿y tú? ¿Tú alguna vez pones música muy fuerte en tu carro?
+4620	Yo, por supuesto.
+6180	Diablos, una vez yo sin querer le di play a un sex tape mío por toda Vice City.
+11940	Ajá, yo lo oí en bombazo.
+14300	Wow, ellos quieren la parte 2 ahora.
+@314
+0	Mira, ¿tú sabes o te acuerdas cómo es que probaban las canciones de reggaetón antes?
+4340	Claro, se ponía una canción y si temblaba la tablilla, era un palo.
+8260	Ajá, si temblaba la tablilla y temblaba la baby, congratulations,
+14140	era una estrella.
+@315
+0	Bueno, y es momento de jugar cocoteo o no coteo.
+3900	Zumba. Y esto es fácil.
+5300	Coger una borrachera bien puerca en el bautismo de tu primito.
+10700	Cocoteo. Lo que claro, en mi bautizo hasta el cura se jodió y...
+18380	Ok, no, tú le das todo lo que tú quieras, está todo.
+@316
+5660	O sea, no hay una fucking esquina en el mundo donde no sonemos.
+9100	Sí, mano, yo fui una vez, yo estaba en un bunker en North Korea.
+19060	Estuvo cabrón, fue una experiencia muy bonita.
+@317
+9300	Gente, yo no sé si ustedes saben, pero los venezolanos en las bodas
+12700	le dan duro a la hora loca. Eso es fireworks, glow stick.
+16340	Ahí habían payasos y en una el novio, en la hora loca el novio se lo metió al bizcocho.
+21580	Bendito. Nadie le avisó al pai de la novia.
+25060	Se jampeó como tres pedazos.
+@318
+20	Para nosotros los boricuas, nosotros somos bien orgullosos de la bandera.
+3940	Nosotros la ponemos donde sea, ponemos la bandera en las camisas, en las banderas,
+9700	Es más, yo creo que la llevamos hasta en la cara porque en todos lados nos reconocen.
+12420	Bueno, mi primer tatuaje en la cara fue el de la bandera.
+15420	Míralo, te gusta, me gusta con cojones.
+@319
+0	Tú sabes, a mí me gusta el reggaetón, pero a mí me encanta más el perreo.
+4940	Eh, yo no creo que todo el mundo que nos está escuchando conozca la diferencia.
+9460	Yo la conozco, pero para los que no conocen, ¿tú puedes explicarle un poquito?
+19380	el perreo es una orgía.
+22380	Y se nota, pero de lejos, se nota cuando cuando un virgen es el que escribe la la lírica.
+@320
+5980	Me la acerqué para ver si quería bailar.
+7860	Le pregunté, ¿quieres bailar conmigo? Pero no paraba de llorar.
+13500	Maldición, no.
+21060	Wow, estaba bien rica. Si era la llorona, estaba bien rica, bien rica.
+25660	Tenía unas tetotas, un culote... no, no sé si era la Llorona, no sé.
+@321
+20	¡Au! Viene, llegó el momento.
+2700	Esta próxima es para todos los strippers hombres de Vice City.
+5860	Quiero verlos, quiero verlos menear ese culo.
+@322
+60	¿Qué? ¿Los dos se robaron una orca? Cabrón, ¿una... cómo?
+@323
+0	Oye, les tengo un chisme de última hora.
+2220	¿Oíste que los dodos se robaron un huevo de dodo de verdad?
+6300	Sí, lo vi. Qué inspirador.
+9060	En verdad me está dando hambre.
+10780	Creo que me voy a hacer un omelette.
+12140	Hazme a mí también, por favor, yo quiero.
+@324
+20	Bueno, yo espero que esas cervecitas estén frías y ready para el party.
+@325
+11700	De todo un poco, pero siempre con lo mejor de la música latina.
+@326
+0	Bueno quizás estás peleando o quizás estás chingando,
+6180	esto es Cocoteo FM de Vice City para el mundo.
+@327
+140	Empezó el party en Cocoteo FM.
+3420	Vengan para acá que aquí cabe todo el mundo.
+9980	Ay, los del Polo Norte también, para que cojan calorcito.
+@328
+20	Si Cocoteo FM está sonando, tú tienes que moverte.
+7980	Ella es la gata y yo soy el martillo.
+10740	Reggaetón, bachata, salsa, dembow, merengue, rockcito, baladita, lo que tú quieras,
+16740	lo tenemos. Tuma, tuma.
+@329
+0	Mira, tú puedes estar ahora mismo en la playita jugando dominó con los viejitos
+@330
+60	En el mundo hay ocho billones de personas,
+2260	y yo estoy seguro que a las ocho billones de personas les encanta a Cocoteo FM.
+6260	Bueno, menos a los feos.
+7820	Yo soy el martillo y ella es la gata.
+14940	baladita y todo lo que tú quieras viene por ahí.
+@331
+5500	Hey, hey, hey, pero no toda la vez.
+7580	Cocoteo FM, el party está aquí.
+@332
+6020	Yo soy la gata y él es el Martillo.
+8180	Música cabrona pa'l mundo entero.
+@334
+60	Estás escuchando Cocoteo FM con La Gata y El Martillo.
+4220	La mejor música de toda Latinoamérica.
+7180	La mejor música del mundo. Punto. Se acabó.
+9060	No hay más nada. Cocoteo FM.
+@335
+3340	Les traemos dembow, salsa, bachata, reggaetón, rock.
+6900	Si es en español y es un palo, te lo ponemos aquí mismo.
+@910
+3980	Ahora temo que vas a tener que dejar tus bolígrafos y
+8058	entregarme tus papeles porque el examen ha terminado.
+12060	Espero que hayas aprendido algo y si no, el profesor Liquid ofrece clases privadas,
+18180	pero solo para estudiantes destacados.
+20380	Nos vemos en la próxima clase.
+23260	Manténganse mojados.
+@913
+2130	Bueno, mira la hora, ya es la hora del orgasmo,
+6290	lo que significa que mi trabajo ha terminado.
+@1130
+48340	El actor Andrés de León dice que es el momento adecuado para un remake en inglés de la
+57180	la conmovedora historia de una prostituta huérfana.
+60180	Han pasado 20 años desde que De León interpretó a José Luis,
+63540	el irresistible chico malo que se transforma en un chico bueno antes de volver a ser malo.
+69660	Desde entonces, De León ha estado principalmente en clubes y bares de Vice City
+74260	haciendo lo que él llama investigación para este remake.
+77420	¡Alerta de pandillas! Fue violencia en el corazón de Vice City hoy.
+81580	Miembros del sindicato del crimen, los hermanos Guardia,
+83940	mataron a tiros a un dueño de tienda en la calle Northwest
+86582	3rd en lo que se cree fue un intento de extorsión fallido.
+@1233
+37180	Cardiaque! Dale que tú puedes!
+534460	Dale que tú puedes!
+@1234
+429205	Bákata!
+@1236
+139040	Dale!
+@1237
+83080	Dale que tú puedes!
+84160	Dale, cabrón!
+@1251
+226480	pero los odiadores van a odiar y los odiadores deben de morir.
+297620	Ay, pero no.
+322100	Ay, Dios mío.
+@1261
+16220	Oye, la única violencia que pasa aquí es
+18780	cuando no tomo mi cafecito cubano primera hora en la mañana.
+@1262
+60	Estamos de vuelta en la ola en vivo desde la mejor ciudad del mundo, Vice City.
+6460	Ay, caballero, aquí hay de todo, playa, deportes y los mejores clubs.
+11780	Oye, pero este promo gratis, Vice City lo que tiene que hacer es una estatua de Gloria.
+@1263
+13740	Tremendo paquete, qué exageración.
+@1266
+5340	Oye, presta atención, tú estás manejando.
+@1268
+19900	Esto no es fácil. No, no, no.
+@1271
+140	Esto no fue fácil.
+1260	Nosotros los cubanos tuvimos que trabajar más duro para llegar donde estamos hoy.
+5100	Eso es verdad.
+18780	No estás exagerando, le dimos hormona para crecer el pelo.
+24140	Sí, pero a mí no me trabajó.
+@1272
+180	Sigue la fiesta en tu emisora favorita la ola, pero no todo es la vida fiesta.
+5900	También damos buenos consejos, por ejemplo Usa protector solar, las calorías son imaginarias,
+12500	no la cuentes y siempre, siempre,
+15180	siempre ten cuidado con los cocodrilos porque están en todos lados.
+20460	Yo tengo tremendo par de cocorralchus música ahora dale.
+@1273
+6220	mi amor, ok, imagínate una ciudad sin pan con bistec, sin pastelitos de guayaba,
+11740	sin la gritería de la gente jugando dominó, ay no, terrible, Ponme música, anda.
+@1276
+140	Tú sabes que he vivido mucho tiempo en este país, todavía los meseros no me entienden.
+27140	Sí, babe.
+@1277
+12140	Ay, Emilio, deja de leer ese guión.
+@1278
+12540	Oh, te pregunto porque le tengo un poco de miedo a los fantasmas.
+@1285
+220	Oye compadre.
+@1287
+220	Ay, Dios.
+@1289
+2980	Con un lado de arroz y habichuelas.
+@1290
+9900	Venga pa' acá.
+@1292
+3820	Cuando estás escuchando Radio La Ola.
+@1293
+2967	Están en vivo con Gloria y Emilio en Radio La Ola.
+@1294
+1000	Es hora de echar un vacilón con Gloria y Emilio
+@1297
+300	¡Dale!
+@1305
+820	Coño, pero están listos.
+2660	Sigue la fiesta en tu emisora favorita.
+@1310
+420	Cafecito, chisme y clásicos latino.
+@1312
+780	Lo tenemos todo: salsa, bachata, merengue,
+@1313
+3460	Radio La Ola. Lo cura todo.
+@1336
+180	Allá en Ocean Beach todo el mundo quiere vivir de açaí y kombucha para estar flaquito,
+4860	pero aquí en el corazón de Little Cuba nos gusta con carnita.
+8700	Ven pa' Aleja's Cafe y ponle sabor al cuerpo con nuestro famoso lechón asado con arroz,
+16260	Mientras las blanquitas se operan para tener nalguitas,
+19060	nosotros las hacemos naturalitas con un bistec empanizado y unas yuquitas fritas bien
+25140	ricas. Oye mami, ¿ese culito de dónde salió?
+28580	De Aleja's Cafe, papi.
+31500	Aleja's Cafe, encuéntranos en Northwest 4th Ave en Little Cuba, abierto hasta tarde.
+@1337
+740	Este verano,
+3420	felicitaciones, señora Villalobo.
+7380	Ay, Dios mío, los bebés se están cacheteando.
+11140	La guerra comenzó desde la cuna y nunca cesó.
+14940	Seremos dos gotas de la misma sangre.
+17060	Pero tú eres una asquerosa. Cállate, maldita.
+19420	La cochina eres tú.
+21180	Dos hermanas, el mismo rostro, almas opuestas.
+26380	Yo parí dos hijas, pero crié dos perras.
+32740	Con la superestrella Arca interpretando los papeles de la mamá, la hermana de la mamá,
+37700	la mamá de la hermana y de las dos hermanas.
+40300	Ah, que te has robado mis tacones, hermana.
+42500	Mañana te robo la vida. Almas opuestas.
+45160	Perras gemelas después de lágrimas de monja embarazada,
+@1338
+60	En un juicio, ganar un caso no se trata de probar la inocencia, se trata de seducir la ley.
+5820	Y con este cuerpazo,
+7140	nadie se ve mejor ganando un caso que yo, Álvaro Gómez.
+10780	Infracciones de tránsito, desnudez en público, DUI, por favor.
+15140	No hay una jueza que no haya conquistado.
+17980	Su cliente mató a tres oficiales de tránsito y destruyó la estación de peaje.
+22420	Pero su señoría, mire este abdomen de hierro.
+26060	Oh, por el amor de esos, esos oblicuos son, son inconstitucionales.
+32500	No me importa si es un juez o una jueza.
+35100	¡Basta! Para ya, Álvaro.
+36700	Ya no puedo más.
+38660	Su señoría, eso no es lo que estaba gritando anoche.
+41700	Ayer me pedía que no parara.
+44160	Un caso candente necesita a un abogado aún más candente.
+47760	Llama al uno nueve nueve nueve.
+49800	Oh Lord, para la defensa más caliente de tu vida.
+@1343
+140	Como el todopoderoso emperador Azteca
+2940	sacrifico muchas cosas, cabras, vírgenes, mis enemigos,
+7100	pero una cosa que nunca jamás voy a sacrificar es mi sed.
+11260	Azteca Gold, la deliciosa gaseosa amarilla con un toque indígena.
+16820	¡Qué rica! Ahora sacrifico este humano para los dioses.
+22620	¡No! ¡Espera!
+24740	Necesito saborear el gusto único y afrutado de Azteca Gold una última vez.
+31780	Ok, estoy listo.
+@1345
+13300	La revolución se está calentando!
+19620	Viva la revolución! Viva Baracoa!
+@1346
+180	La segunda revolución cubana está por llegar.
+2580	¿Y quién iba a pensar que podía ser tan sexy?
+5900	¡Viva Baracoa!
+7900	Empezamos un movimiento de caderas, culitos y lengua.
+11460	Se puede sentir bien fuerte en los pantalones.
+14420	¡La revolución se está calentando!
+17260	Con Baracoa, haz el amor y la revolución.
+20260	¡Viva la revolución! ¡Viva Baracoa!
+23900	Ron cubano Baracoa. Esta noche que empiece la revolución.
+@1349
+100	Voy a apostarle veinte dólares a los manatíes,
+2740	ay no, mi cuenta está vacía en Bet Junkie,
+5860	sabemos que fondos insuficientes significa diversión inexistente,
+9820	por eso nos aliamos con pico para que apuestes tu activo más valioso, tu cuerpo,
+15700	pon tus nalgas en la línea, apuesta tu concha en la cancha,
+19940	Un pelotazo por tus pelotas.
+22420	¡Mierda! Aposté dos mamadas y mi culo en ese juego.
+25820	Bet Junkie, donde tu apuesta se mete bien duro.
+@1365
+1020	Dime mamá, ¿por qué me pediste que te llamara de una?
+3580	Es que no quería decírtelo por mensaje, pero tu tía nunca llegó a la playa.
+8460	¿Cómo que nunca llegó? Pensaba que estaba en un crucero.
+11260	No, es que se iba, pero tu tío, él tomó...
+13940	Crédito insuficiente. ¿Aló? ¿Mamá?
+16300	¿Tío tomó qué? Se... ...agar horrible!
+19540	¡Mamá, no te escucho! ¡Que fue horrible!
+21940	No te quedes sin habladuría.
+23540	Usa Buzz Calls. Es el servicio de llamadas prepagadas de Vice City.
+27020	Precios bajos y cobertura telefónica en todas partes.
+29980	No te pierdas la llamada ni el chisme.
+@1366
+900	La cagué, no voy a llegar. Oye, caballero, despierta.
+3740	Ya sea que llegues tarde a la oficina o que los agentes federales te caigan atrás,
+8220	necesitas ese kick para sobrevivir un día más.
+10740	Tómate un café caballo, rápido.
+13940	Uf, que ando volado. Es café cubano puro, caballero.
+18260	Empaquetado con el mismo cuidado y la velocidad con la que los bichotes mueven su mercancía.
+23660	Nuestro café desaparece en la frontera y reaparece fresco en el supermercado todos los días.
+28940	Lo que tomabas antes era un castigo.
+31220	Súbete al caballo y vuélvete un verdadero caballero con el sabor de café caballo.
+@1370
+1020	Prepárate: tu cantante, bailarina y artista latina favorita se presenta para la reelección.
+8180	Ven a ver la senadora Camila Fuentes interpretar sus mayores éxitos
+12740	mientras expone su plan para revitalizar la economía de
+22380	Una presentación que roba el show, cargada de fuegos artificiales y pirotecnia,
+27820	en la que podrás ver cómo Camila sale disparada de un cañón
+32340	mientras habla del costo de vida, la crisis de la frontera y la deuda nacional.
+37460	Esta sí es una agenda política que no te querrás perder.
+41120	¡Hola mis amores!
+43360	¡Llegó su senadorita favorita!
+48280	Concierto de reelección de Camila Fuentes en el Sahara Arena.
+52280	Las entradas ya están a la venta.
+@1371
+100	Desde mis humildes comienzos como superestrella latina del baile,
+4140	yo Camila Fuentes estaba decidida a llegar cada vez más lejos:
+11180	De perrear por todo el mundo,
+14340	a estrechar manos en todo el estado.
+16740	Soy la prueba de que el sueño americano es real,
+20140	pero soy más que una latina con un gran trasero.
+22980	Soy su latina con un gran trasero.
+25180	Cuando el huracán Roxy azotó la ciudad,
+27420	convertí nuestras penas en un éxito de pop latino.
+32900	¿Por qué lo hiciste?
+34740	Cuando los liberales dejaron nuestro estado maltrecho,
+37700	doné el punto cero uno por ciento de las ganancias de mis conciertos a pequeñas empresas
+43500	para reactivar la economía de Leonida y sigo luchando.
+46980	Por mantener nuestras fronteras seguras,
+49380	porque los Estados Unidos ya tiene todo lo latino que necesita conmigo.
+54100	Mantengan vivo mi sueño americano, vuelvan a elegirme a mí, Camila Fuentes,
+59140	para senadora de Leonida.
+61220	Soy Camila Fuentes y aprobé este mensaje.
+@1373
+260	El hombre más tóxico del mundo tiene mil haters
+3740	y no me importa ni dos hectáreas de verga y me
+6540	vale dos madres. Sus hijos vienen de cuatro mamás y nunca aparece.
+11460	¿Cómo voy a aparecer si ya tiene nuevo vato?
+14260	El hombre más tóxico del mundo tiene cinco novias de tres familias.
+18900	Es que entre familia no te da pena comer de más, la neta.
+22700	Pero el hombre más tóxico del mundo solo tiene un tequila.
+26500	Cazafortunas, baby, manténganse tóxicos.
+@1390
+260	Ven al Dorado Pawn Shop y descubre la ciudad de oro.
+3860	Tenemos los mejores precios en todo Leonida.
+6420	¿Cómo puede ser tan barata esta tele de sesenta pulgadas?
+9340	No te vamos a decir. ¿Y qué es esa mancha roja en ese reloj?
+13700	Pero este anillo de oro todavía tiene un dedo pegado.
+16220	Un repuesto por si acaso pierdes el tuyo.
+18260	Compramos lo que sea, de quien sea, sin hacer preguntas.
+21460	¿Y estos tenis que encontré en los pies de un tipo muerto? Lo compramos.
+24540	¿Un congelador lleno de muestras de semen? Lo compramos.
+27260	¿Las tangas usadas de mi ex?
+28700	¿Las guardaste bien para que se mantengan frescas y húmedas?
+32420	Sí, lo compramos.
+34140	La leyenda es verdad, hay una ciudad de oro en el Dorado Pawn Shop.
+@1399
+100	Aquí pasa de todo, hacer juegos de dominó por la mañana,
+3220	un cafecito a medianoche antes de seguir de rumba, un par de pugnas de bandas rivales,
+7860	sea lo que sea, si quieres andar una nota loca, empiezas en el rincón notorio.
+11980	¡Quitemos esa come-mierda de en medio!
+15820	No se hace nada bien sin la barriguita llena y un cafecito en el rincón notorio.
+19180	¡Dale!
+22420	Nuestra comida es el combustible que le da energía al Little Cuba,
+26180	ya sea que comas una empanada caliente antes de doblar el turno,
+29580	o que tomes una auténtica colada antes de pegarle una paliza al nuevo novio de tu ex.
+33980	Todos saben que todo empieza en el rincón notorio.
+37180	El rincón notorio está abierto 7 días a la semana en Northwest 3rd Street,
+@1403
+340	Estás en el club, la botella va por la mitad y te sientes el rey de la pista,
+4380	pero de pronto: «Oye, papi, ¿quieres ser mi amigo?».
+9140	esa amistad te puede salir carísima, pero no te preocupes:
+11940	en Esperanza Insurance te tenemos cubierto con la póliza «Aventura de una noche»,
+16140	porque un error de cinco minutos no debería dejarte marca de por vida.
+19540	Dime qué cubre, la necesito ya.
+21100	Cubre cirugía plástica de emergencia
+22820	si la amiguita resultó tener un novio que entrena MMA. Y si mañana sientes que algo quema
+27500	o ves algo que no estaba ahí anoche, nosotros pagamos los medicamentos
+30820	para que lo dejes en el pasado, a no ser que sea algo permanente.
+34540	Ven a Esperanza Insurance, porque si vas a pecar, mejor que sea con seguro.
+@1408
+740	¡Ay, ay, Dios!
+4220	Estuviste maravillosa. Gracias, David.
+7380	¿Puedo ser honesto contigo? Fue mi primera
+10260	vez. —¿Puedo ser honesta también?
+12620	Soy una escort que me contrataron tus papás. Estaban
+16580	preocupados por ti. —¡Qué dolor!
+18980	Vieron todo desde la habitación de al lado.
+21283	¿Cómo es posible?
+22255	Ese es un espejo unidireccional.
+24380	Estamos orgullosos de ti, mijo.
+26660	Te luciste, campeón.
+28060	Ay, Dios mío, siento que me se funde el cerebro.
+31020	David, eso que le hiciste con el dedo igual lo pruebo con
+33900	tu madre. —Ay, sí, esta noche.
+36340	Nunca volveré a ser el mismo. Nunca.
+38571	Lo siento, fue una mala idea. —¿Qué fue una mala idea?
+42680	Uff, estos Flaming-Os sí que pican.
+45000	¿De qué estábamos hablando?
+@1416
+49220	También hablo español.
+@1417
+660	Soy Geraldo García. ¿Alguien te ha hecho daño?
+4180	¿Un doctor pirata? ¿Un landlord sinvergüenza?
+7900	¿Tu ex?
+9060	Yo los hago pagar porque tu dolor es mi razón.
+13460	Ayúdame.
+15460	Escucha lo que dicen mis clientes satisfechos.
+19060	Me quemé la lengua con el café de la oficina y ahora soy la dueña del edificio.
+25100	Gracias, señor García. Mi mujer se llevó todo en el divorcio:
+29460	la casa, los niños, hasta el cripto.
+32660	Pero llamé a Geraldo y ahora ella me manda la pensión a mí.
+37780	¿Y los niños? No sé. Le sacaron los billetes a mi doctor para arreglarme
+42650	fue un lío y hasta me dieron carro nuevo
+45050	pa' que las vecinas se mueran de la envidia.
+48080	La justicia es dolor con venganza
+53360	Llámame al 1-999-REVENGE.
+@1442
+60	¡Coño, chica! Quiero un bollo ahora mismo.
+3300	¿Y si me das el que tienes ahí?
+4980	Oye, papi, si quieres este bollo, vas a tener que ganártelo.
+8420	Vamos, mami, déjame darle solo una mordidita, te lo ruego. ¿Tú
+13020	le hablas así a tu novia?
+14580	¿Novia? No, estoy hablando de ese sándwich que tienes, de Los Bollos
+21300	Ven a Los Bollos Deli y prueba los sándwiches cubanos más
+27820	Mi bollo está relleno de pura carne.
+29860	Rellénalo, cómetelo y compártelo.
+32260	Ponte loco con tu bollo.
+34740	¡Soy un bollo loco! Este bollo está
+37380	chorreando. El mío está que no da más.
+40740	¡Bollos, bollos, bollos! Los Bollos Deli.
+43940	Ahora en Tequesta y Peacock Bay. Abierto todos los días hasta tarde.
+@1448
+300	Hola, soy Manuel de la farmacia de Manuel y estoy aquí para recordarle a mi comunidad que
+4700	los cráneos humanos, la sangre de lagarto y las santerías no son necesarias para sentirse
+9420	saludable, porque trabajamos con pastillas y medicamentos con receta.
+13660	En mi país, cuando mi familia tenía pulmonía, les decía que olieran vinagre.
+18340	Ahora, para soluciones modernas, recurro a Manuel's. Nuestra farmacia ofrece la mayor variedad de
+24020	fármacos de venta libre y con receta de Vice City.
+26860	Ay, y si no tienen mi medicamento...
+29980	¡Tonterías, abuelita!
+31780	Casi nunca nos asaltan los drogadictos o traficantes, así que su medicamento está seguro.
+36900	¡Ay, sí! Casi me olvido.
+39300	Estoy en la farmacia de Manuel.
+43580	La farmacia de Manuel, en el corazón de Little Cuba, en Northwest 4th Avenue.
+@1456
+980	Padre Francisco, detrás de esta puerta
+3180	está la puerta donde la malvada Anita mató a su hermanastra con el candelabro.
+8900	Hay sangre en las paredes, las cortinas están en todas partes.
+12780	Madre mía, abre la puerta, muéstramelo.
+15620	¡Ay, Dios mío! Pero este cuarto... me esperaba sangre,
+18500	pero solo veo brillo sin manchas.
+20380	¡Pero lo vi, padre Francisco!
+22140	Vi a Anita metérselo hasta la—
+24178	¿Hasta la qué? Anita, ¿qué has hecho?
+26580	Usé Ojo. —¿Ojo?!
+29260	Eso es el potente limpiador multiusos
+31820	que elimina derrames, manchas
+33580	y hasta el último rastro de mi hermanastra.
+37340	Es una bestia, lo cual significa que la fortuna familiar es mía.
+42320	Sea cual sea el desastre, con ojo es como si nunca hubiera pasado nada.
+@1465
+20	Hay quienes siguen las reglas y quienes viven sin temor ni vergüenza.
+3660	Algunos los llaman pendejos, pero para cada pendejo existe una cerveza que lo acepta como es.
+9180	Pindayho, la cerveza para quienes vivan cada día como si fuera el último
+17660	Se dice que eres lo que tomas y tienen razón.
+20380	Pindayho no es solo una cerveza, es tu identidad.
+23460	Toma con responsabilidad.
+@1468
+100	Mi gente, este es el Apocalipsis.
+1980	Todo el mundo está loco por probar la ricura latina auténtica de Poco.
+5460	Los melocotones de Poco se acabaron ayer.
+8180	Ay papi, no es el fin del mundo.
+10380	¿Cómo que no?
+11340	Los frijoles negros, las habichuelas, el arroz y los melocotones están volando.
+15740	Todos están obsesionados con Poco.
+17660	Suelta ya la última lata de frijoles negros de Poco.
+20580	Tendrás que matarme para quitármela.
+22460	Por favor, mis chamacos me los llevan pidiendo toda la semana.
+25740	Los míos también, puta. Es el Pococalipsis.
+28620	Todos están abasteciendo de las ricuras de Poco.
+31220	Corre al almacén más cercano ahora mismo, antes de que se acaben.
+34740	Todo el mundo está loco por Poco.
+@1478
+260	Padre, venga rápido, mi abuela, creo que está poseída.
+3380	No, no, no, no, no, no. No te preocupes, mija, ¿qué ha comido hoy?
+6980	¡Pollo al diablo! Ay, ay, ay, no me gusta nada de esto.
+10180	¡Dios! Se está comiendo todo.
+11980	El sandwich cubano derretido, las tiras del pollo al coco,
+15300	se está comiendo hasta el envoltorio.
+18300	Necesitamos agua bendita. ¿Y si usamos salsa spicy diablo?
+21340	No sé, probemos. El poder de spicy diablo te obliga.
+26740	Tu madre, tu papá, Dios, en el infierno.
+29580	Mierda, no hicimos más que empeorarlo.
+31580	Invoca tu apetito con el combo de los favoritos de la familia de Pollo Diablo.
+35740	Repleto de pollo crujiente y condimentado a la perfección
+38613	con nuestra exclusiva mezcla de especias caribeñas.
+41140	Hará que tu lengua esté poseída.
+42860	Ay, no, los chicharrones claman mi nombre. Padre, no.
+47060	Usted no
+@1493
+380	Cuando salí de prisión, pensé que nunca encontraría trabajo,
+4020	hasta que me enteré del servicio de reparto de Sahara.
+8300	En prisión vivía en una pequeña celda de metal, nunca veía a mis hijos,
+12900	llevaba un estúpido uniforme naranja y me vigilaban cuando iba al baño.
+16980	Trabajar para Sahara es muy distinto.
+19460	Bueno, tampoco puedo ver a mis hijos y tengo que avisar cada vez que voy al baño,
+23820	pero ¿qué crees?
+25060	Ahora mi uniforme es gris con amarillo y no naranja.
+29580	Eso es libertad. En prisión sentía que mi vida no tenía sentido.
+34340	Ahora entrego cajas de cualquier cosa que pida la gente porque les da flojera ir a la tienda.
+39570	En prisión me vigilaban en monitores en blanco y negro con una pésima resolución.
+45000	Pero en Sahara me graban con cámaras HD a todo color.
+49480	Soy una estrella del cine.
+51280	Si acabas de salir de prisión, ¿por qué no pruebas trabajar para Sahara?
+55640	Es como un centro de reinserción social sobre ruedas.
+@1509
+35900	Más.
+@1510
+100	Ir al club, hecho. Bailar como poseídos, hecho.
+3660	Y ahora le suena el estómago, ir al
+5980	Taco Bomb. Taco Bomb está de huevos.
+9100	Por fin voy a probar el Gusto Eruption.
+11780	Taco Bomb es perfecto para esos antojos nocturnos,
+14900	como el Bean Blast Burrito y la Beefish Bazooka que tienen un buen de...
+19260	Ca-ca-carne. Me pedí el número dos.
+21940	Necesitarás servilletas de más.
+25660	Un taco de cerdo bien jugoso, con tortilla de Flaming O's picante.
+30060	Oye, me tengo que ir. No te puedes ir todavía, tenemos que repetir.
+33900	No, me tengo que ir al baño.
+35660	Ah. Venga a pasar un mal de puerco inolvidable.
+39980	Taco Bomb. Come más.
+@1522
+0	Y ven dulce tentación, la noche apenas comienza.
+3900	Te presentamos El destino extiende sus alas.
+7340	Una lucha por un amor prohibido, revuelve el avispero para vivir secretos mortales.
+13260	Eres un peligro, José Luis Antonio, hijo de Don Antonio.
+17300	¿Por qué me resultas tan atractivo?
+23380	Estoy deseando cuidarte y también deshacerme de ti, padre.
+28380	Estos son los momentos cuando... ¡Usted, doctorcito! ¡Ay!
+32740	Envenenando a mi abuelita Tomasa con sus aguas inmundas.
+37180	El destino extiende sus alas solo en Megamundo.
+@1541
+140	El año pasado el huracán Carlitos devastó casas por toda Leonida,
+7540	y para Whirlwind Insurance fue nuestra temporada más exitosa,
+11500	porque cuando ocurre un desastre nos toca a nosotros reevaluar tu cobertura y primas
+16780	y volver una catástrofe en una oportunidad,
+20460	oportunidades para actualizar tu póliza, oportunidades para arreglar tus tarifas,
+25580	oportunidades para que pagues más,
+28980	entonces cuando pase la tormenta y estás en lo que antes era tu sala de estar,
+33340	puedes estar tranquilo sabiendo que te tenemos cubierto,
+37180	Whirlwind Insurance llama ya para una cotización,
+40300	la cobertura está sujeta a exclusiones, deducibles, reclasificación de tormentas,
+43580	volatilidad del mercado, actualizaciones de póliza post y pre desastre,
+46420	las coberturas de inundación y viento se venden por separado.
+@1734
+460	Su juego mental es fuerte, pero su juego cerebral es más fuerte.
+5140	Escuchen, porque Tish está a punto de mostrarles cómo meterles el machismo en la garganta.
+10460	¡Ah! Cuando ella tiene activos, van a querer tomar nota.
+@1758
+111280	Qué barbaridad.
+112800	Bueno, mira, te voy a decir algo pa' que lo sepas.
+245860	Mira, 'toy vieja, pero todavía estoy buena.
+258500	pero yo no quiero morir arrepentida.
+260740	¿Tú sabes?
+@1762
+33380	Hola, Dr. Nita. ¿Cómo le vas?
+133820	¿Qué tal? ¿De qué tú hablas?
+@1765
+124160	¡Ey, oye, macho!
+125680	Creo que la llamada se cortó el otro día antes de que pudiera hacer mi pregunta.
+129240	Ese tipo, Nicolás, comenzó a hablar de la bestialidad, pero le colgaste y tengo que saberlo.
+134920	¿Es la bestialidad ilegal en el más allá?
+137560	¿Y puedo...
+139000	¡Oye, coño, hijueputa! Okay, bye!
+@1766
+1220	...dijo que solo tengo tres días para pagarlo todo o algo malo me va a pasar, asere.
+6620	¿Qué dicen los guías espirituales que debo hacer?
+9200	Mira, socio...
+11100	los seres celestiales de Alfa Centauri me están diciendo
+14335	que debes empezar solicitando un préstamo en el banco.
+17400	¿Tú me comprendes, Méndez?
+19620	Es que le debo más de lo que cualquier banco me daría.
+22460	¿Puedes decirme lo que va a hacer el tipo para poder prepararme?
+25200	Por supuesto, mi semilla estelar.
+27023	Por favor. Bueno, estoy viendo...
+29316	Ajá.
+29720	Estoy viendo... ¿Ambas rodillas?
+32000	Dígame, dígame. Okay, en serio te deja cojo.
+34800	¡No! ¡Por el amor de Dios! ¡Por favor!
+38100	Hombre, por favor, dígame otra cosa... ¡Hola! ¿Enrique, estás ahí?
+42100	No, no, espérate, mano, espérate, hay más.
+44700	Hay... hay... hay una batería de carro pegada a tus huevos.
+49400	¡No! ¡Por Dios, asere! Okay, me voy echando. Gracias, Enrique.
+54360	Bueno, adiós, socio, y gracias mil por contribuir a otra lectura exitosa en El Otro Lado.
+87280	¡Estamos de vuelta, familia!
+232400	Yo, Enrique, ¿qué bolá, asere?
+252540	Ay, lo siento mucho de verdad.
+370623	¡Por Dios!
+383620	Gracias por llamar, Carlos! Yo, ¡vete de aquí!
+@1767
+54524	¡Eres tan malo!
+106330	Ay, sí!
+@1768
+40010	¡Ño, wow! ¡Jo, de verdad entró la llamada!
+42610	Oye, Enrique, eh, me encanta el show. Eh, me llamo Pedro y vivo en Hamlet.
+46530	Un placer de conocerte, mi semilla estelar.
+49633	Bueno, ¿y tu pregunta?
+51133	Okay, mira, es que mientras estaba descargando uno de los cajones en el puerto de Port VC el otro día,
+56233	mira men, maté a un amigo por accidente.
+59133	Oye, y no fue mi culpa, y la policía me desligó,
+61933	pero si te soy honesto, podría haber prestado más atención al contenedor cuando se cayó, mi hermano.
+67133	Enrique, ¿tú me podrías decir si está encabronado conmigo en el más allá?
+70933	Quiero aclarar las cosas y me siento muy culpable, ¿okay?
+75033	Además es que, mira, te voy a ser honesto: tengo un miedo que el espíritu de este se me aparezca.
+79100	Mira, me estoy cagando—no, no, no, yo no puedo con eso, porque no me quiero cagar dos veces.
+82933	Mira, tengo una cabaña ahí en Hamlet que parece sacada de una película de terror.
+86933	Así que por favor, si podemos evitarlo, Enrique, porque hace dos
+89629	semanas que no puedo dormir y tengo un sueño que le ronca los cojones.
+94220	Lamentablemente, presiento mucha rabia de parte de tu amigo.
+98680	Este contenedor me llega en el color... rojo.
+102720	¡Coño, Enrique! El contenedor era verde, asere...
+106160	¡Pero la sangre sí era roja!
+108440	¡Oye, y hubo un montón de sangre, asere!
+111080	¡Coño, Enrique, eres un genio, un bárbaro, te la comiste!
+114920	Sí lo sé, Pedro, sí lo sé. Tu amigo está muy enojado contigo.
+118720	Y unas fuentes espirituales me dicen que está en plena preparación de rodarte.
+124240	Tienes que adelantarte a esto ahora, acho.
+127400	¡No, no, no, no, no, por Dios! ¿Qué hago?
+129720	Afortunadamente, tramito órdenes de restricción para cualquier fan que la necesite,
+135400	así que te la organizo con mi equipo legal espiritual.
+138920	Mientras tanto, vendo cristales imbuidos del espíritu de la paz y el perdón,
+144133	y ellos te van a proteger de tu amigo.
+146433	Date la vuelta para mi sitio de merch y te dejaremos listo.
+150620	¡Coño, gracias, Enriquito!
+152589	¡Eres un bárbaro, asere!
+197840	Hey man, longtime fan, yo te quiero mucho desde chiquito, mira.
+205520	Ah, bueno, pues esta es una emergencia, mano.
+216871	¡No me lo creo, bro!
+239600	Pero no lo sé.
+240476	¿Cómo no?
+247304	No, man, yo soy como tu hermano!
+253587	¡Viste!
+269760	¿Viste? ¡No jodas!
+292475	"gonorrea" a la gente también: "¡Eres una gonorrea!"
+311780	¡Eh, lo que sea! ¡Que arda, macho!
+320820	¡Eso está loco pal carajo! Wow, mil gracias, chao, bye-bye!
+@1769
+351640	¡Por favor, por favor, cálmense ya!
+421520	Ay, que revolú.
+445460	¡Llame ahora!
+@1770
+13460	Ay, aquí estamos.
+137300	Manuelito, bienvenido al otro lado.
+139900	¿Estás al aire? Wow, gracias, Enrique.
+142820	Soy un gran fan de toda la vida, asere.
+145100	Gracias, manito, pero ¿por qué no nos cuenta un poquitico más sobre...
+148260	tu situación primo
+149340	sí sí ok eso hace una semana me casé con mi mujer Daniela es la dura
+154540	sabe es muy dulce le encanta mi familia y estoy súper contento la verdad
+159740	suena mucho mejor que mi ex sofía así que vamos en camino manito
+165220	bueno nuestra noche de boda es cuando
+167340	las cosas se pusieron bien rara
+169300	y por qué Manuel ella sabe lo que hace en el tubo si me entiendes
+174300	pues claro que sí
+175540	honestamente fue como si yo fuera en un porno sabe o
+179780	sea cómo puede una virgen hacer las cosas que hizo ella
+184420	fue como como ver a una maestra escultora dándole los toques
+189132	estudiados y magistrales al pene de su obra final, pero
+193460	La escultura fui yo, Enrique.
+196380	Uf, qué duro, acho. ¿Qué hago, Enrique?
+200020	Ya hice un background check para ver si fue una estrella porno.
+203460	Y no la es. Pero maybe la fue en una vida pasada.
+206940	Pues la reencarnación es muy real y común, Manuel.
+209900	Podría haber sido una estrella porno en su vida pasada o que yo sepa,
+215060	un patrón de un club gay.
+216780	Pero no importa porque vamos a llegar hasta el fondo de este asunto.
+220620	¿Por qué? Es hora de que crucemos a...
+224180	el otro lado. Ok, veo que la vela se está derritiendo.
+229020	¡Dios! Ya lo sabía. ¿Sobre quién la está derritiendo?
+232420	No, no, no, Manuel, no te adelantes.
+234340	Las visiones no han empezado aún.
+236420	Solo estoy encendiendo mis velas rituales
+242260	Voy a contemplar las llamas y buscar las vidas pasadas de tu esposa.
+249900	Me está llegando, me está llegando quizás algo colonial.
+253180	No, no, no, perdón, perdón, perdón.
+254740	Estoy viendo jiu-jitsu brasileño, no, tampoco, tampoco.
+258500	Un chef, no, no, no es eso.
+260820	Es que suelo practicar la ceromancia de personas y
+264395	necesito recoger más aura y buscarla aún más profundo.
+268180	Quizás podamos llamar a tu esposa para que yo pueda canalizar su aura personalmente.
+273460	Bueno, pongámosla al aire.
+275820	Hola, Daniela. Está en el otro lado.
+281140	Pero tu marido Manuel está preocupadísimo de que tú fueras una estrella Porno
+286780	en una vida pasada, sí, es que lo sigue diciendo,
+289660	pero yo creo que el sexo está tan bueno porque estamos perdidamente enamorados.
+295500	Perdón, perdón, perdón, me quedé en la nube.
+297900	¿Puede repetirlo?
+299100	Dije que el sexo está tan bueno porque estamos perdidamente enamorados.
+304540	Ok, ok, bueno, me gustaría destapar tu vida pasada, Daniela,
+308940	pero para hacerlo necesito que me informe un poco sobre tu vida.
+312740	Bueno, escucha, Daniela, voy a minar tu aura y usarlo para una identificación multidimensional.
+319820	Después del colegio fui a la universidad y ahí conseguí una licenciatura en educación infantil
+325060	y de ahí decidí... Déjame pararte ahí mismo, Daniela, por favor.
+329740	Me está llegando alguito, alguito.
+333060	¿Qué pasa, Enrique? ¿Qué es lo que estás viendo?
+335260	Se trata más de lo que estoy oyendo, Manuel.
+337980	¿Puede repetirle esta frase para mí, Daniela?
+340780	Claro.
+354180	Ajá, lo sabía. Toma. ¿Qué es lo que sabía, Enrique?
+359580	pero uno no tiene que ser un medium psíquico para entender lo que está pasando aquí.
+364180	Porque tu esposa es la estrella porno Bunny Booberella.
+369660	Espera, ¿qué? Así que tengo razón. No, Manuel.
+372780	Tú pensabas que fui una estrella porno en una vida pasada.
+376020	Mi amor, yo soy una estrella porno en esta vida.
+378820	Pero me dijiste... que eras una virgen
+381320	si una virgen renacida
+383240	me cago en la pinga me quedé corto en la investigación
+386960	Pues ahora puedes investigar a Daniela por las horas que quieras sin restricción en
+@1771
+96780	Cuando abres tu corazón y tu mente a otro lado.
+@3449
+180	Tremendo temazo para dejarte, Elvis Crespo con nuestra canción.
+@3450
+20	Bueno, esta que viene ahora es para poner a todo el mundazo a sudar.
+3940	El que no suda no está bailando como se debe, te lo dice el martillo.
+@3451
+4740	que diga Otra noche en Miami.
+@3452
+100	Ea, rayo, qué calor está haciendo aquí, el sol en Vice City no perdona, gente.
+5100	Así que no olvides tu sunscreen, tu sombrero, tu gorra, tu sombrilla.
+@3453
+0	Mera, hay algunas canciones que me ponen como traviesa,
+@3454
+2060	Oye, dónde están los carritos de helado aquí en Vice City.
+4900	Necesito uno de coco, parcha, mango y de piña para la niña.
+@3455
+60	Yo quería salir a comerme unas croquetas de Antoinette,
+2780	pero con esta lluvia no hay quien salga.
+4620	Me quedo aquí en Cocoteo FM.
+@3456
+4380	No me digas, bueno, pues vas a tener que tirarte a los de Cruda y Así.
+@3457
+0	Mira, Martillo, muchos de nuestros fans están diciendo que no entienden lo que estamos diciendo.
+5500	Switchamos para el inglés.
+@3458
+100	Buena canción para cualquier edad.
+@3459
+0	Mira, llevo bailado tanto aquí que necesito cambiarme los pantalones.
+@3460
+20	Yo te voy a decir algo, la bachata es la prueba de que
+2301	los latinos somos los mejores guitarristas del mundo.
+4500	Y eso pasa cuando te crías con padres divorciados.
+@3462
+0	Miren, en Cocoteo FM, la música está cabrona, pero el party de verdad son los anuncios.
+@3464
+20	Buenas noches, yo estoy aquí tomándome una cervecita Pindayho con seis limones,
+5860	ahora son siete, vamos a ver dónde nos lleva la noche.
+@3465
+140	Ey, abróchate ese cinturón.
+3620	O sabes qué, mejor no, porque con esta canción nadie se va a quedar sentado.
+9060	Esto es Farruko con Pepas.
+@3466
+0	Bueno, es hora de escuchar lo más al garete que está pasando en Vice City ahora mismo.
+@3467
+6620	Esto es sin dormir, de Slow Jamz.
+@3468
+0	Yo no sé si ustedes sabían, pero en Latinoamérica, en algún momento de la historia,
+3540	el reggaetón, la bachata y hasta el rock fueron ilegales.
+7460	¿Qué? — Mhm.
+@3469
+3660	Yo tú le texteó a tu ex.
+5420	¿Estás despierto? Solo pa confundirlo.
+7780	Tírale, tírale, tírale.
+@3470
+60	Bueno, bueno, tú puedes estar empezando tu mañana, mi amor,
+4540	como tú puedes estar dándole duro a la noche.
+8580	Anyway, aquí en Cocoteo te tenemos.
+@3471
+60	Si Vice City quiere perreo, le vamos a dar perreo ahora otra vez.
+@3472
+4980	pero pegate a nosotros para que te calientes.
+@3473
+20	Bienvenidos al party que la rompe en Leonida.
+@3474
+0	Oye, pero qué lindo se ha puesto el día aquí.
+2500	Ay, sí, está pa' todas las Vice City whores.
+6020	Mami, para eso es que tú entrenas, para tener ese culazo.
+9180	Dale para la playa. Enséñese culo.
+@3475
+540	Ay, ay, ay, de verdad que yo nunca pensé
+2900	que algo tan tóxico pudiera sonar tan rico.
+8660	Eso fue Celos, de Tokischa y Bulín cuarenta y siete.
+@3476
+100	Ok, última canción. Mera, embuste.
+@3477
+4700	Vámonos pal Whistle News.
+@3478
+20	Bueno, buenas tardes para todos los que están saliendo del trabajito, tranquilito,
+5220	para quienes están cenando y buenos días para ti, para ti, mi amorcito,
+11260	que te fuiste pa' hasta abajo anoche, lo sé.
+13380	Y se está levantando ahora. — Ajá.
+@3480
+4780	acuérdate de no dejar los pantalones.
+@3481
+20	Demasiado pegajoso ese tema.
+@3482
+60	Ea, qué aguacero está cayendo en Vice City,
+2500	está lloviendo tanto que podríamos llenar otro mar Caribe.
+5460	Mira, pero no te mojes allá afuera, que en Cocoteo no para el jangueo.
+@3485
+3660	van a sentir que pueden hacer lo que les da la gana.
+9660	Es verdad, los verdaderos hijos de puta.
+@3487
+20	Que ya es mediodía. Wow, el tiempo se va volando, cabrón.
+4340	Esta ciudad va muy rápido.
+@3488
+2980	Esto me recuerda a la playa de Puerto Nuevo.
+@3491
+140	Chill, mami chula, tranquila, que todavía queda buena música.
+4660	Y esto es Macacoa 2000 de Rauw Alejandro.
+@3492
+3700	¿Qué tú dices, gata? ¿Pedimos Pollo Piñata otra vez?
+6860	¡Uy, no! ¡Dios mío! Ya, basta con el pollo.
+10060	Estoy encontrando pollo en todas las esquinas todavía de la última vez.
+12780	Pues no más pollo.
+@3493
+20	Dímelo, querido, esto es Cocoteo FM con el martillo y la gata.
+5860	Como un shot de ron para tus oídos.
+@3494
+0	Y la próxima que viene ahora es un clásico,
+2340	mira, del amor prohibido con Anuel y Haze en Amanece.
+@3495
+0	Bueno, esta que viene ahora yo la subí a Snapmatic, la primera vez que la escuché.
+9940	Si es trucho, es trucho.
+@3496
+5260	Así es, hoy hasta los caimanes son latinos.
+@3497
+5860	Esta canción es para ti.
+@3498
+7060	¿Así de temprano? Mira, yo te voy a decir algo.
+9820	Ningún feto mío va a ser un loser, ¿ok? Ok.
+@3499
+2660	Diablo, ¿por qué es tan difícil conseguir un buen quesito aquí en Vice City?
+6740	¿Qué está ¿Qué está pasando con con con con con Vice City?
+@3500
+20	Oye, story time, mira,
+3740	una vez yo cogí un vuelo de Adios Airlines y después que pusieron esta canción,
+9220	hubo que hacer un aterrizaje de emergencia, mijo, porque todo el mundo quería unirse al Mile High Club.
+@3501
+60	Y esto fue un cocoteo exclusive con X de Jhayco.
+@3502
+0	Anoche yo tuve un sueño bien raro.
+6260	Yo grité, nadie contestó.
+@3503
+0	Llegó tu momento, perrea de un extraño con esta próxima, pero consensually,
+@3504
+0	Y era imposible no ponerme salvaje, no irme pal' dos mil cinco con eso, ¿oíste?
+4580	Acaban de escuchar Suave de René Calle trece con DJ Blass.
+@3505
+0	Bueno, y con esta nos vamos a teletransportar a un jangueo en RD bien rico.
+@3506
+140	Es la mamá de la mamá de la mamá de la mamá de la mamá.
+@3507
+100	Damn, ya es lunch time. Ay, sí, estoy ready, qué hambre.
+4180	¿Sabes qué me acordó esta hambre?
+5940	Cuéntanos.
+7220	Un sex dream súper loco que tuve con la estatua del pollito gigante de Yuma's Restaurant,
+12380	¿lo puedes creer? Uf, sensual.
+@3509
+0	Y esto es Cocoteo FM.
+2260	Donde puede, puede que en otras vidas, en otras ciudades,
+6540	sea muy tempranito para estar agresiva, baby, pero tú sabes qué, estamos en Vice City.
+12900	El musicón por la mañana va a ser lo menos agresivo de tu día aquí en Vice City.
+17220	Trust me. Confía.
+@3510
+60	Un calorcito bien light, noventa y cinco grados nada más.
+3940	Wow, qué calor.
+5460	Yo me imagino que ahora mismo está una abuela de alguien
+8735	haciendo una sopa caliente, hirviendo con mucho humo.
+@3511
+0	Mira, mis amigas ya están empezando a postear baby photos en Snapmatic.
+5580	Muy cool y todo, baby, pero sabes qué, yo prefiero los thirst traps.
+@3512
+2700	Cada vez que tomo Baracoa Vértigo me da por ponérsela a todo el mundo.
+7620	¿Qué fue? ¿Qué es eso?
+@3514
+20	Muy buenas tardes, Vice City.
+1980	No nos dejen, no nos dejen.
+4220	Mi amor, que les juro que aquí sin ustedes no hay party.
+@3515
+3260	Eso fue Candy, de Rosalía.
+@3516
+6140	Deja que ella venga a ti, confía.
+@3517
+0	Estoy aquí perreando y zumbando puño al mismo tiempo.
+@3518
+0	Y si estás en el baño buscando el mejor ángulo para una foto bien sexy,
+@3519
+60	Ok, dile a tu prima que esta canción que está sonando ahora te recuerda a ella.
+3860	Nah, mejor díselo a tu suegra, a ver qué pasa.
+@3520
+180	Uf, coño, estoy que desbloqueó a mi ex ahora mismo y nos fuimos al garete.
+@3521
+540	Y eso fue Judeline.
+@3522
+500	Bueno y alerta roja
+2180	que a continuación tenemos una exclusiva de la mismísima veneca Arca. Esto es Sandunguea.
+@3523
+60	Y ahora desde España te presentamos a Judeline.
+@3525
+0	Mera, yo te voy a decir algo, en Puerto Rico
+1580	el sonido del barrio es el carro con la música prendía hasta donde más se pueda.
+6900	Diablo, aquí en Bayamón el sonido del barrio son los tiros.
+10660	Pues no, vamos a cambiar eso y sube el volumen a la radio.
+@3526
+0	Bueno, ¿qué tal si le damos un breakecito al party?
+2940	Viene Weazel News con las noticias.
+@3527
+0	¡Damn, cabrón! Y esta lluvia y este aguacero, ¿qué está pasando?
+3940	No entiendo. Gracias a Dios que mi convertible es mitad carro, mitad bote.
+@3528
+60	Wow, me sentí en un trance ahí con esa,
+3540	esa fue la mamá de la mamá del Alfa, CJ y el Cherry Scom.
+@3529
+0	Mira, Martillo, una pregunta, ¿cuál tú crees que es
+3328	la diferencia más grande entre Puerto Rico y Leonida?
+6740	Eso es fácil. En Leonida, eh, los lagartos se comen a
+10392	la gente y en Puerto Rico la gente se come los lagartos.
+14180	Fácil.
+@3531
+220	Qué loquera, qué raro esa voz a mí me suena como como familiar.
+7780	Anyway, déjame por loca, eso fue RaiNao con mariposas en el estómago.
+@3532
+5980	Y espero que te acuerdes de su nombre.
+@3533
+5740	¿Qué hago? ¿Me lo tomo o me preparo un mojito?
+@3534
+140	Uf, yo de verdad que este tipo de música no sé dónde encajonarla, pero eso no hay que hacerlo,
+4580	yo sé que pega y que está riquísima.
+7220	Eso era CA7RIEL y Paco Amoroso con DUMBAI.
+@3535
+0	Estás escuchando Cocoteo FM con El Martillo y La Gata,
+3738	donde único puedes escuchar todos los DJs del mundo a la vez.
+@3536
+60	Se hizo de noche en Cocoteo FM.
+3100	Wow, ya, de noche.
+6380	Yo creo que es hora, ¿tú sabes de qué?
+8500	De ir a arruinarle la vida a tu ex, mami.
+@3537
+3780	Elvis Crespo con nuestra canción.
+@3538
+60	Hay gente que trata y trata,
+2860	pero hay gente que simplemente la tiene naturalito baby.
+7540	Esto es X por Jhayco.
+@3540
+0	Si esta próxima canción no te pone a moverte, chécate ese pulso, mi amor,
+4540	porque estás muerto.
+6780	Esto es Girl de Myke Towers.
+@3541
+60	Eso fue si es trucho, es trucho, de Axel Rulay, el alfa y Farruko.
+6340	Y te aseguro que ahora, posiblemente, es más seguramente, la tienes pegada en la mente.
+@3543
+0	Bueno, esta es la parte menos sexy de Cocoteo FM, las noticias con Whistle News.
+@3544
+0	Mientras todo el mundo está vacilando con el tema que viene, acuérdense, respect always.
+5020	Deja de estar mirando tanto y sacala a bailar, pero baby, si no quiere, no joda.
+@3545
+0	Mera con la canción que viene ahora yo quiero que todo el mundo la baile
+2540	pero con gana pegao pa que a tu ex le den celo
+5084	Diablo, qué tóxico.
+@3546
+140	Wow yo no sé qué tiene esta canción que me pone mal, me pone, me pone makes me crazy.
+5380	Ey, martillo, cuidado, no te pongas muy loco que te voy a dar un bombazo.
+9900	No por favor, bombazo no, bombazo no.
+@3547
+0	Amo esta canción.
+940	Esta canción es como un cafecito hecho por la mamá
+3369	de tu enemigo después de una noche romántica con ella.
+@3548
+180	Bueno, con esta con esta me puse sentimental. Ando como que de lloripari.
+6340	Esto fue hecho para ti, de Latin Mafia y Omar Apollo.
+@3549
+140	Yo sé, yo sé que hasta tu bisabuelo se paró a bailar con este track.
+5620	Que Dios me lo bendiga. Ese fue Farruko con Pepas.
+@3551
+20	Pero qué bella canción, Dios mío, qué bella canción.
+@3552
+60	Le voy a confesar algo, me encanta el bochinche y me encanta el drama,
+5820	así que aquí va una canción llenita de drama.
+9220	Esto es Canalla de Romeo Santos y el chaval de la bachata.
+@3553
+20	Bueno, estamos aquí ya en la mitad del día en Vice City,
+2740	llegó el momento de la pregunta del día.
+5460	¿Te estás portando bien?
+8140	Mmm, ni pal carajo.
+@3554
+0	Cocoteo FM es la casa de toda la música latina.
+8900	Tú vas a escuchar hasta el chupacabra chupando sangre por ahí.
+11900	¿Qué? Chupacabra. Chupacabra no.
+@3555
+0	Bueno, noticia personal, anoche me fui sin pagar del Shello Crab Restaurant.
+@3556
+60	Mira, y cuéntame, ¿tú alguna vez has sentido celo de alguien que ni te interesa?
+5620	Ajá, shit happens. Pichemos eso por ahora, mi amor.
+9180	Mejor vamos a escuchar Celos, de Tokischa y Bulín cuarenta y siete.
+@3557
+540	¡Auuu! Felicidades, felicidades, mi vida.
+4660	Está vivo, está viva.
+7020	Eso fue Myke Towers con Girl.
+@3558
+140	Uf, el nombre le hace justicia.
+@3559
+60	Uf, el perreo como me gusta, sucio.
+4820	Ese fue EOO de Bad Bunny.
+@3560
+4540	pero estos perros satos tienen que cogerlo suave, chill.
+7380	Chico, pero déjalos que vacilen.
+@3561
+100	Nighttime aquí en Vice City.
+2380	La noche está ready para que hagas algo loco, para que hagas algo hot,
+6140	para que hagas lo que tú quieras, que la vida es corta.
+@3562
+100	Y eso fue un cocoteo exclusive de Rauw Alejandro con Macacoa dos mil.
+@3563
+8700	La gata martillo. Me gusta. A mí me gustó. A mí me gusta. A mí me gustó.
+@3564
+0	Bueno, y esta viene directito de las discotecas de Venezuela.
+@3565
+0	Y esta que viene ahora se la dedico, mira, a Marisela de Paraíso de los Jugos,
+4620	que esa mujer prepara las mejores completas.
+7580	Y recuerda que el Paraíso de los Jugos es tu paraíso.
+@3566
+0	Bueno, hay que decirlo, Colombia rompió con ese perreíto del Ferxxo,
+3260	eso fue Feid con Chorrito Pa Las Ánimas.
+@3567
+20	Mira, si tú eres de los que dicen que toda la música latina suena igual, baby,
+4140	por eso fue que ella te dejó.
+5660	Actually, tu novia ya está aquí con nosotros bailando, con la gata, con el martillo,
+@3568
+6020	Con eso voy a estar spitiado toda la noche.
+@3569
+260	Alright, vamos a coger un breakecito de la música un ratito nada más
+@3570
+0	Bueno, y el party de hoy está patrocinado por las siguientes marcas y productos.
+5060	Vámonos a comerciales.
+@3571
+0	Esta canción es perfecta pa cantarla en la ducha, especialmente si es un dúo,
+@3572
+0	Buenos días, buenos días, qué es la que hay, martillo, qué hiciste esta mañana, dime,
+5060	pues esta mañana fui a desayunar a Aleja's Café y
+7860	vi un hombre choguearse el café más caliente que he visto en mi vida, 400 grados era eso,
+21460	yo me lo tomo más caliente.
+@3573
+0	Cocoteo FM y yo tengo una pregunta para ti, Gata.
+2820	Dime. Cuando tú estás sola en tu casa, ¿tú perreas?
+5940	Eh, en casa, mijo, y en to's la'os, si ya nadie saca a uno a bailar, ¿eh?
+9980	No, eso está malo, eso está malo.
+@3574
+140	So ahora tenemos a CA7RIEL y Paco Amoroso con DUMBAI.
+@3575
+20	Yo estoy cien por ciento seguro que esa la bailaron todo el mundo en los carros,
+4300	en los trabajos, donde quiera que estén, esa la van a bailar
+@3576
+180	Ok ya el weather está medio falta de respeto cabrón que es la que hay
+4020	cómo se supone que yo me vea bien en un raincoat
+@3577
+4900	paz y amor, Vice City, por favor,
+7260	para que se joda, yo voy a ponerlo aquí, intocable de Don Omar.
+@3578
+4660	Si casi te preñaron bailando, baby,
+7940	ahora es tu chance de preguntarle por lo menos el nombre.
+@3579
+180	Qué lindo es saber que alguien por ahí te entiende,
+3980	aunque sea por dos minutos y treinta segundos.
+6900	Esto es hecho para ti de Latin Mafia y Omar Apollo.
+@3581
+0	Yo te voy a decir una cosa, una buena canción de bachata te pone a textearle a todas tus ex.
+8860	No, deja, deja, deja, deja eso.
+@3582
+0	Diablo, pero que aguacero más cabrón se está rajando el cielo, mi pana.
+5300	Es más, ¿qué es eso? Yo creo que yo vi un delfín en la ventana.
+@3583
+60	Good morning, Vice City, ¿qué es la que hay? Ponte Cocoteo de camino pa' Chicas,
+6340	pues tú sabes que esa es la que hay.
+8540	Pero ey, ey, ey, ey, ey, no seas pillín, no le robes el truck, te estoy velando.
+@3584
+140	Buenos días, mi hermosa gente de Vice City, ¿qué es la que hay, mi amor? Hoy tengo que decirte algo.
+6359	A medias no. Te pones tu outfit favorito, le sonríes al vecino, hazte par de squats, pero métale.
+@3586
+4540	Wow, eso está eso está brutal.
+6660	Sí, hasta que un carro lo atropelló.
+13216	Te queremos.
+@3587
+4540	que se rompa todo en Vice City.
+@3588
+4580	Gente que sabe pasarla cabrón.
+@3589
+0	Yo no sé ustedes, pero a mí me encantan los dulces.
+2660	Y para la próxima canción tenemos a Rosalía con Candy.
+@3590
+0	Bueno, este próximo ritmo te va a llevar a la maldad sí o sí.
+3620	Esto es suave de calle trece, el mix de DJ Blass.
+@3591
+5060	Mano, ojalá no te haya jodido la garganta cuando te sacaron el tentáculo.
+9020	Se veía, se veía, se veía feo.
+12580	Oremos por él.
+@3592
+2780	Bueno, pues yo voy a ir abriendo la botella de... Agua Club.
+@5156
+0	¿Tú te imaginas que te llamen yesterday's newspaper?
+@5160
+60	Y ahora aquí está Wilfrido Vargas desde la República Dominicana con su canción
+5780	Abusadora del 1981.
+@5163
+60	Ustedes saben bien que a los latinos nos encanta el chisme.
+4780	Hasta hacemos canciones sobre lo que pasa en el barrio.
+7980	Ahora viene Charlie Palmieri con el chisme de la hija de Lola.
+@5165
+10620	Bueno, me antojé, alguien quiere café.
+@5172
+8580	Sí, compra, compra, compra. Please.
+@5176
+4780	Vice City, aquí tenemos coco, canela y anís,
+8260	la receta de la próxima canción besito de coco.
+@5177
+220	Ok ahora una canción increíble, esta canción pega tremenda vuelta cuando entra en el violín,
+6340	ahora orquesta harlow con la cartera.
+@5180
+6060	¿Qué va? ¿Otro promo? Lo tuyo es mucho con demasiado.
+10980	No, mi amor.
+@5181
+13020	Muchas cosas malas están pasando.
+@5184
+14340	No, yo lo inventé ahora mismo.
+16180	Eso es una papa rellena, riquísimo.
+@5185
+6340	cantante, compositor y líder de banda.
+@5189
+0	Esta próxima canción viene de Cachao,
+3180	el contrabajista de La Habana que fue el creador del mambo.
+@5191
+3020	¿Cómo es que dicen los muchachones?
+@5192
+60	Nacido en puerto rico, cheo feliciano tuvo que empezar su carrera de música tocando latas de aluminio.
+7460	En su defensa solo tenía ocho años, pero tremenda ambición.
+12340	Bueno, así empecé yo cuando era niño, a los ocho años.
+14580	Fíjate, hemos tenido más o menos la misma idea.
+17540	Exactamente, pero aquí está cheo feliciano ya crecido
+22020	y con instrumentos de verdad, con Anacaona.
+@5193
+140	Mi gente, la próxima canción se le puede dedicar a esa novia loca
+5060	que te ha rayado el carro tres veces con su llaves.
+@5195
+180	Baby, tú sabías que el takeout de Taco Bomb sabe casero, como la comida de mi abuela.
+@5197
+7860	Como yo, cuando me acuesto a ver mis novelas.
+10860	Sí, como el destino extiende sus alas.
+@5202
+6460	Wow, una lavadora que hace todo eso.
+9340	¿Tú crees que pueda lavar dinero también?
+@5203
+100	Mi gente, ustedes han escuchado la frase lo barato sale caro.
+5420	Bueno, esta emisora es buena, buena, pero cara, cara.
+9540	Por eso vamos a comerciales, tenemos que facturar.
+@5206
+1500	Ya almorzaron. ¿Dónde está mi croquetica de jamón?
+13740	Pero la música suena mejor con croqueta.
+@5211
+0	Oye no hay nada como la tarde para ponerte tranquilo y escuchar salsa un ratico, verdad?
+5980	Bueno la tarde, la noche, la madrugada...
+10140	ay mi madre, llevamos veinticuatro horas aquí, ayuda, auxilio.
+@5212
+100	Esto es el año setenta y seis y el genio Pete, el Conde Rodríguez,
+5260	está cocinando esta canción.
+10260	Oye, verdad que tenemos una playlist de alto nivel.
+14500	Esta canción es pura elegancia, piano y violín.
+@5213
+60	Verdad que el día está espectacular, pero el sol de Vice City se pone bien intenso.
+@5215
+20	Mi gente se han dado cuenta que a veces nos enamoramos demasiado rápido,
+6220	sospechosamente rápido.
+9100	Bueno dice el gran combo que eso no es amor, que es brujería.
+15540	Así que tengan cuidado, familia.
+18460	Sí, oh, ya me has contado esa historia
+21900	sobre tu ex dejándote ese tarro de miel frente a tu puerta.
+26180	Sí, me la comí, estaba riquísima.
+29860	Aquí hay una deliciosa canción sobre ese mismo tema, el gran combo.
+@5216
+20	Ya amaneció, Vice City, y a la edad de nosotros hay que aprovechar la energía de la mañana.
+@5219
+20	Para mí en Vice City no puede faltar Celia Cruz y su Bemba Colorá.
+9140	Azúcar.
+@5221
+4980	Un poquito de aquí y un poquito de allá.
+@5225
+20	La próxima canción es tan pegajosa que cuando se te mete en la cabeza nunca te sale y
+6380	claro que tenía que ser el bárbaro del ritmo, Benny Moré.
+11260	Aquí está, qué bueno baila usted, pero no mejor que yo.
+@5227
+5140	Yo lo conocí. ¿Rubén Blades?
+@5230
+60	¿Sabías que Changó es dios de la guerra de la religión yoruba?
+@5235
+140	Babe, ¿qué? Nada.
+2500	Ay, amigo, Gloria tiene hambre.
+5180	Seguimos con la música en lo que voy a comprarle croquetas.
+@5236
+180	Seguimos la cumbancha con nuestra reina Celia Cruz, la cubana con más talento,
+5900	alegría y pelucas azúcar.
+@5237
+0	Llegó la tarde mi gente dónde están
+2940	en la playa en un barbecue o en un tranque en el flamingo expressway
+7980	no se estresen mi gente seguimos el party.
+@5239
+13820	Ese perro sabe quien es el macho alfa de la casa.
+@5240
+140	¿Cómo sería nuestras vidas si no nos hubiéramos conocido, eh?
+5300	¿Y la música? En medio de la terapia
+8540	yo le cantaría al paciente: te da miedo volar
+12260	porque tienes problemas con tu papá. ¡Wow!
+@5241
+5180	Niña, no quiero ni imaginarme eso, ni lo pienses.
+@5244
+4900	Ah, sí, ¿un papagayo? No, babe, a peacock.
+8300	Sí, pero papagayo es una palabra divertida de decir.
+11400	¡Papagayo!
+@5254
+8900	Dale!
+@5256
+100	Ahora imagínate esto, tremenda fiesta en tu casa y leyendas Latinas vienen y
+6540	acaban con todo. ¿Qué haces?
+9500	Ahora aquí está El Gran Combo con No Hay Cama Pa Tanta Gente.
+14340	Quizás tengan algunos consejos para cómo sacar mojito de la alfombra.
+@5257
+100	Ustedes van a escuchar los comerciales mientras yo miro con amor a mi esposa.
+13660	Too late, ya me lo comí.
+@5258
+60	Amigo, verdad que a ustedes les gusta el chisme?
+2620	Bueno, pues es hora de enterarnos de todo lo que pasa en VC con Weazel News.
+@5264
+20	Mi gente no hay nada mejor que mezclar la música con la comida,
+4700	“Watanegui consu” — Sopa de Caracol, ¿te acuerdas de esa canción, babe?
+9660	Seguro si yo hice una versión de esa canción que fue un hit también, anda,
+13020	pero esta vez es con banda blanca.
+@5267
+100	No sé por qué esa canción me recordó a tu abuela.
+@5271
+7140	Y ahora, mi gente, el maestro del mambo, Cachao.
+@5273
+15100	Pónganse lo que les haga felices.
+@5279
+18260	El museo? Ay, que aburrido.
+@5282
+20300	Sí, me la comí, estaba riquísima.
+@5287
+6060	Sí, ya yo estoy preparado.
+22180	Ay, mi espalda. Llama al doctor Beat.
+@5289
+8900	Ay, ¿quién te dijo eso, eh?
+@5294
+20	Después de esta lluvia, si encuentran un cocodrilito en su piscina,
+5060	déjenlo descansar,
+6860	que seguro estuvo de fiesta escuchando salsa con nosotros toda la noche.
+@5296
+20060	Es posible. Hmm.
+@5297
+5220	Para cubanos eso es Santa Bárbara.
+@5298
+12420	Besito pa' ti, mi negra, besito pa' ti.
+16900	Besito de coco, negra, canela y anís.
+21660	Aquí en La Ola.
+@5300
+20	Oye, qué buenas están las canciones hoy.
+2300	Sí, buenísima. Se nota que las escogí yo.
+8180	Bueno, la que viene ahora es mía.
+@5306
+15900	Unimos a muchos de nuestros más grandes músicos para producir este disco,
+20860	que para nosotros es una de nuestras cosas favoritas que hemos hecho.
+25060	Sentimos que mi tierra es un álbum de fotos musical de la música de nuestro país, cuba,
+31380	que ha inspirado muchos géneros alrededor del mundo.
+@69b8e350	video
+3980	Hola.
+8440	Entonces fue un dineron porque estos puppies están más grandes que un pit bull.
+12180	Bueno, por la plata que me gané con Esperanza Insurance,
+32300	Claro que sí, mija.
+33520	¿Pa' qué son los puppies si no es pa' compartir?
+@6d885a6e	video
+86040	También hablo español.
+@9e557b74	video
+16800	Vamos.
+49820	Ay. Aqui hay tremenda jama, sere.
+@7116ac9b	video
+46920	Oye, oye, oye, oye.
+@4d38cc7f	video
+104460	Estúpido.
+@f4b9ad22	video
+16460	La concha de tu madre!
+@c9183f7e	video
+2780	Ay, ay, ay, maldito mamagüevo!
+@0adaad4f	video
+115820	Como dice el viejo dicho, uh, uh, quien, quien no agarra trapo se resbala en su charco de sopa.
+152820	Ven aquí.
+@83d39a8e	video
+80080	Perdón.
+82520	Creo que me estoy resfriando.
+160780	Espérate.
+237100	Sí.
+261679	Claro que sí, Jefe.
+350580	Camarón que se duerme se lo lleva la corriente.
+@736d0cca	video
+138100	En tus sueños, coñazo.
+@64f07d5c	video
+61670	¡Hola, mi gente!
+63750	¡Vámonos!
+69190	¡Ay, caramba!
+93340	¡Teledeportación!
+106670	No inglés.
+@b6ab1453	video
+187250	Gracias.
+@147051f0	video
+0	Hola.
+3000	¿Por qué andan tan flojos hoy?
+17100	¿Qué diablos crees que haces?
+18500	¿Acaso no te resulta evidente, madre, que busco deshacerme de mi padre?
+23600	Ya lo intenté una vez, pero la flecha erró en su destino.
+30360	Nunca heredarás nada si parece que mataste a tu padre.
+35580	¿Ya olvidaste que él y el jefe de policía son grandes amigos?
+41940	Ese hombre nunca te soportó.
+43520	Dice que tienes ojos de serpiente.
+48380	Ya deja de ser un mocoso impetuoso.
+50740	Él no es mi verdadero padre.
+52400	¿Y qué importa? Si los gemelos son copias al carbón, malditos hasta en la manera de respirar.
+58580	Al menos déjame matar a Marisol, así yo seré el único heredero.
+63380	Ya oíste a tu padre.
+66420	Si Marisol muere, lo donará todo al orfanato de vacas.
+70560	Burros, madre, ¡dijo burros!
+72760	Escúchame bien. No habrán asesinatos hoy.
+76900	Deja que yo, la reina de las arañas, con el poder de la sugestión y la manipulación.
+87100	Está bien, lo haremos a tu modo, por ahora.
+95880	Pero comienzo a odiar a Marisol.
+99040	Hace que hierva la sangre y despierte fuegos impuros en mis entrañas.
+107500	No te exaltes tanto.
+109200	Tengo un plan.
+110780	Un plan que involucra este misterioso polvo y este vestido infantil.
+126400	Señora doña Lucrecia, gracias por permitirme quedarme en esta casa.
+131540	Nunca pensé tener un techo, o un vestido que no oliera a establo.
+137140	Veo que construyes tu nido muy rápido, pajarita.
+141800	Esta foto de este ferrocarril
+150620	me recuerda algo que no puedo evocar del todo.
+153980	Debe vendernos sus tierras para abrir camino al ferrocarril.
+158500	Jamás. No puedo.
+161040	Vivimos de estas tierras.
+163340	No, por favor, mi esposa no.
+165380	No, por favor, mi hermano no.
+171800	Mi primo tampoco.
+173400	Ni yo.
+178340	Silencio, silencio, mi periquillo, silencio.
+181820	¿De dónde viene ese sonido?
+185000	¿Será del desván?
+193740	Quizás debo ir
+195560	a ver que nadie más se va a resistir el nuevo ferrocarril.
+205820	Habrá sido el viento.
+207900	Jamás te olvidaré, mi periquillo, ni a tu hermosa canción.
+214840	Y que la tía Pancha guíe también a mi Sumisu y a Nacho.
+219320	Me voy de aquí.
+221300	Esta gente no se va a interponer en el camino del nuevo ferrocarril.
+226000	Ferrocarril, ferrocarril.
+228620	Ferrocarril,
+234740	ferrocarril.
+236060	¿Qué viste?
+237360	Nada. Ah, es solo que siento que he sido muy desafortunada en el pasado, pero al fin mi suerte está cambiando.
+246660	Hablando de cambios, eh, ¿podrías ponerte este vestido para el banquete de bienvenida de esta noche?
+253020	Ay, ¿no es un poco pequeño?
+256840	Tonterías. Sí, era de la hija de don Antonio, que desapareció misteriosamente.
+263760	Pero como les dije a mis amigos, yo no me encontraba cerca de ahí.
+270320	Ponte el vestido para don Antonio.
+272860	Le encantará.
+273840	Ay, está bien.
+276000	Si este es mi destino, extenderé mis alas.
+279160	Ay, gracias por ser tan amable, doña Lucrecia.
+@07633452	video
+7920	¡José Luis! Basta.
+10760	Tu pecho sudado me está causando una migraña insoportable.
+15820	Padre, ¿acaso no te agrada mi paso?
+21900	Las muchachas del pueblo pierden la razón con solo mirarme sin camisa.
+25400	Uf.
+31340	Tengo listos los papeles para cambiar su testamento.
+34120	Espléndido.
+38800	debo ver de inmediato a la persona que heredará mi fortuna.
+44900	¡José Luis!
+47320	Padre.
+47980	Ve a buscar a Marisol.
+50720	Enseguida.
+53480	Mantén la compostura, hijo.
+56320	Pronto lo tendrás todo.
+58340	Sigue el plan. Entretén a Marisol mientras yo le sirvo esto a tu padre.
+73160	Tranquilo, mi amor.
+74540	Toma, bebe otro trago.
+82240	¿Dónde está Marisol?
+94480	¡Ah, Marisol!
+98140	Semejas una concha recién salida del horno,
+101580	tibia y fragante.
+104240	Acércate...
+105560	Que tu hermano desea probar el primer bocado.
+108800	Ay, José Luis, basta.
+114840	Tu fuerza me consume.
+117160	Tu pasión me arrastra como un río desbordado y yo no sé si podré contenerme.
+129900	Ay, qué delicia, Marisol.
+132880	Tus labios parecen una gelatina de fresa.
+136700	Tiemblan y me llaman.
+138700	Tu maldad me enciende y me destruye.
+143360	¡Aléjate! Mi alma no podrá contener otra tentación tan impura.
+160180	Bueno,
+161580	ya le di a mi madre el tiempo que ocupa para que teja sus telarañas venenosas.
+169120	Don Antonio, me he puesto el vestido de su hija.
+172480	¿Le gusta?
+173560	¿Qué demonios es esto?
+178460	Padre, yo digo que se está burlando de su hija perdida.
+183400	Yo jamás haría cochinadas así.
+186000	No como otros.
+187060	¿Cómo te atreves?
+191700	Pagarás por esto, ramera campesina.
+235940	Marisol, me das asco.
+239300	Estás bailando sobre la tumba de mi hija, pero no con respeto.
+244280	Considérate desheredada.
+254460	Ven acá,
+256380	pa que te reviente la cara de un bofetón.
+261760	Ay, padre, te lo dije.
+276680	Ven, hermanita, toma mi mano.
+294480	Parece que le cortamos las alas a la pajarita.
+321800	¿Sobrevivirá Marisol a la traición de su nueva familia?
+328680	Don Antonio, ¿recordará dónde puso sus llaves?
+336500	¿Descubrirá José Luis que su verdadero padre no es un gemelo, sino un trillizo?
+344116	¿Logrará doña Lucrecia esconder sus oscuros secretos y sus cuentas en Suiza?
+353220	Y prepárense para la revelación más impactante de todas: el regreso del primo perdido,
+362300	El destino extiende sus alas.
+364780	Solo por Megamundo.
+@864949f8	video
+1420	¿Qué hiciste?
+7000	Abusadora. ¿Qué hiciste?
+15200	Abusadora.
+16900	¿Qué hiciste? Abusadora.
+19980	¿Qué hiciste?
+22960	Abusadora. Abusadora, abusadora, abusadora, abusadora, abusadora.
+25960	Abusadora. ¿Qué hiciste? Abusadora. Abusadora, abusadora, abusadora, abusadora, abusadora.
+28640	La mujer que quise me dejó y se fue.
+32019	La mujer que quise me dejó y se fue.
+34780	¿Qué hiciste?
+37960	Abusadora. ¿Qué hiciste? Abusadora. ¿Qué hiciste?
+39540	Abusadora. ¿Qué hiciste? Abusadora.
+55940	Marisol, una mujer que reparte tantos placeres como tú,
+61600	merece solo lo mejor.
+65480	El elixir de la tía Patria de la Salvación cura la fiebre, espanta la tos, fortalece el alma y con fe
+75160	resucita esperanzas.
+76540	La última vez trajo el ungüento del tío Roberto Ángel de la Sanación,
+80383	y no era más que té de hojas viejas.
+84840	Mi abuelita Tomasa no necesita oraciones enfrascadas, ¡necesita medicina!
+91160	Tiene sello del boticario y firma del alcalde.
+94060	La ciencia avanza, pajarita.
+96760	Ingredientes.
+99700	Agua pura,
+101400	espíritu de sanación y...
+103540	¿el secreto del doctor?
+107340	¡Esto es agua del arroyo!
+109420	Agua dinamizada.
+112260	El río es generoso con los enfermos y con quien sabe embotellarlo.
+119620	Cuatro reales.
+121160	Pagaría el cielo por curar a mi abuelita Tomasa, pero no daré de mi pan a un cuervo.
+129000	Hay
+130599	arreglos para los pobres infortun... En esta casa se agradece
+136221	con oración y agradecimiento a la tía Paula de los Milagros, no con deshonra.
+145460	La moral no quita la fiebre.
+158560	Terquedad enterrará a la vieja.
+162260	Y a ti, pajarita...
+173020	Tía Pancha de la Misericordia,
+176460	ampárame, por favor.
+179800	Soy una pobre alma atrapada en este pueblo maldito.
+185340	Dame fuerzas para proteger a mi abuelita Tomasa.
+190460	Ayúdame a salvarla de los engaños de estos hombres sin corazón.
+195780	Tía Pancha, ¿es verdad que mi destino es sufrir?
+204760	Si esa es la verdad, dame alas.
+207580	Dame alas para sobrevolar este dolor aunque me cueste la vida.
+212220	Y si la tía
+219060	Cuca de la Luz Eterna está ya contigo, hazle llegar este mensaje también.
+225340	Abuelita, ¿ya puedes salir?
+234020	¿Más vino?
+239600	Por favor.
+242240	Ah,
+243560	perdón, Teresa.
+245560	Parece que el vino me obliga a tocarte.
+248480	José Luis, las cosas que dice.
+251080	Ay, Teresita,
+256359	algún día
+258679	todo esto, ¡todo esto será mío!
+263560	Enteramente todo.
+270160	Y tú, Teresa, ¿serás parte de mis dominios también?
+275560	Eres un peligro, José Luis Antonio, hijo de don Antonio.
+282120	¿Por qué me resultas tan atractivo?
+286080	¿Será porque soy muy guapo?
+288500	¿O será porque algún día
+291680	todo esto será mío?
+293600	Tu risa, Teresa, es la de una cotorra borracha. ¿Te atreves a burlarte de José Luis?
+303880	Vamos.
+304400	Ay, José Luis, faltan todavía muchas lunas hasta que esta hacienda sea tuya.
+311440	Eres... qué ingenuo eres, creer que ya puedes llamarte amo y señor de esta casa.
+322060	¡Basta de risas! ¿No entiendes?
+324340	No bromeo.
+325900	Me río del mismo destino porque cree que puede encadenarme.
+330680	Pero yo arrancaré sus grilletes con el fuego
+336120	¡que arde en mis venas!
+340300	Y tú, ¿te atreverías a desafiar el destino a mi lado?
+348760	Creo que me resultarías aún más irresistible si fueras patrón
+354700	de esta hacienda.
+362560	Esta charla me ha dado mucho en qué pensar.
+369740	Ahora ven, déjame hacerte mía.
+371760	José Luis, qué atrevido eres.
+375020	Atrevido.
+378140	En Viejo Viento, tu querido pueblo natal, abundan muchos hombres mucho más atrevidos que yo.
+@18257e9d	video
+1460	¿Qué hiciste?
+7020	Abusadora. ¿Qué hiciste?
+8480	Abusadora. ¿Qué hiciste? Abusadora. ¿Qué hiciste?
+10600	Abusadora. Abusadora, abusadora, abusadora, abusadora, abusadora.
+16940	¿Qué hiciste? Abusadora.
+20000	¿Qué hiciste? Abusadora. ¿Qué hiciste? Abusadora.
+21560	¿Qué hiciste? Abusadora.
+24540	Abusadora, abusadora, abusadora, abusadora, abusadora.
+28680	La mujer que quise me dejó y se fue.
+32019	La mujer que quise me dejó y se fue.
+35020	¿Qué hiciste?
+38020	Abusadora. ¿Qué hiciste?
+39560	Abusadora. ¿Qué hiciste? Abusadora. ¿Qué hiciste?
+40840	Abusadora.
+68700	Dejemos atrás la flecha que mi propio hijo te clavó en el pecho.
+74440	En esta casa, hasta las heridas sangran con honor.
+78580	Eh, sí, Marisol, me disculpo una vez más.
+82000	Creí que eras un lobo de la sierra.
+84300	Un lobo con un cuerpo tan tentador que hasta un sacerdote perdería la sotana.
+89180	José Luis Eduardo, respeta a tu hermana.
+93140	Bueno, hermanastra.
+95780	No comparten la sangre, pero comparten mi apellido y eso basta.
+99320	¡Así que compórtate, cabrón!
+105120	bienvenida a tu nuevo hogar.
+107860	Gracias, don Antonio, gracias.
+113240	Mami.
+115140	Usted debe ser doña Lucrecia, su segunda esposa tras la misteriosa muerte de la primera.
+122500	Ya conocía a José Luis, su hijo, eh,
+126152	que es medio hermano de la hija que desapareció cuando tenía cinco años.
+132500	He escuchado muchísimo acerca de ustedes en el camino hacia acá.
+137020	Escúchenme todos.
+139680	Adopté a Marisol Destino en el mercado.
+143140	Una simple pordiosera que me miró con los ojos de un ángel caído.
+148860	Desde hoy es mi nueva hija, un alma pura que canta como un pajarito que anuncia la aurora.
+157100	¿Adoptaste a una extraña?
+158740	Eh...
+159320	¿Aquí?
+159980	Eh...
+160780	¿En mi casa?
+161540	Eh...
+161580	¿Bajo mi techo?
+162520	Mmm-hmm.
+162760	¿Acaso crees que tu pajarito aparenta ser más que una pordiosera?
+169140	Una escuincla babosa.
+174400	Una mocosa insolente.
+177800	Una paloma sucia que se atrevió a colarse en mi nido.
+189520	Me avergüenza confesarlo.
+192440	Sí,
+193720	fui ramera.
+196540	Pero era solamente para pagar la medicina de mi abuela Tomasa.
+201220	Perdóname, Diosito.
+203460	Perdóname, Diosito.
+205860	Esto es una locura, padre.
+207580	¿Una hermana nueva traída de la nada como si fuera mercancía barata del mercado?
+213580	¿Qué sigue?
+214900	¿Que me cases con una cabra del rancho?
+218320	¡No! Mírenla.
+220880	Hecha un trapo, oliendo a cuadra, vestida con un saco de papas.
+225700	Y aun así la deseo en mi cama.
+229300	Cállate, degenerado.
+232280	Te dije que respetaras a tu hermana.
+237160	Siempre supe que algo estaría mal contigo.
+241980	Desde que tu madre cayó dramáticamente por las escaleras embarazada de ti.
+247740	No lo culpes a él, Antonio.
+250260	José Luis salió torcido porque tú lo metiste a ese internado de puros varones.
+255860	Y después de años sin ver a una mujer,
+259991	salió loco por cualquiera que se le cruce. Y ahora, traes a esta
+269920	zarapastrosa
+272740	rebañasandías y desgarracasas a vivir bajo nuestro techo.
+278960	Estás tentando al destino.
+283020	Bueno, mi nombre sí es Destino.
+285080	Cállate, escuincla babosa.
+288960	Eres una maldición con patas.
+294040	Una plaga con dientes.
+296900	Juro que no volveré a ponerle las manos encima.
+300480	Hasta la próxima vez que lo haga.
+301860	¿Sabes qué?
+308780	Siempre supe que no eras mi hijo.
+312000	Tu madre...
+314200	tu madre se revolcó con mi hermano gemelo.
+318240	Eh, el mismo que todos creíamos muerto en aquel trágico accidente a caballo.
+324700	Sí,
+326060	aquel día, cuando un coyote se cruzó en el camino y él
+330593	giró el volante y cayó por la montaña en una bola de fuego.
+336160	Pero sobrevivió.
+338020	Y tú, José Luis,
+341040	no eres mío,
+342660	sino suyo.
+345160	Y por eso declaro que M-Marisol será la heredera de mis tierras y de toda mi fortuna.
+353760	Traigan de inmediato a mi abogado para cambiar el testamento.
+361500	No puedo creer
+364240	que casi te pierdo
+366740	cuando apenas te encontré, Marisol.
+372880	Si te perdiera,
+375440	sabré que estoy maldito.
+379680	No puedo perder
+381900	a otra hija.
+384380	Y donaré todas mis posesiones al orfanato de burros.
+390600	Y luego iré a las montañas a fabricar cerveza con mi propia orina.
+@6c76c7a3	video
+30120	Los bandidos nunca aprenden.
+44900	Maldita bestia.
+75880	Al final, no es más que un gatito juguetón.
+90540	¿Tomamos el camino equivocado?
+92880	No, es un atajo.
+96360	Mi hacienda está cerca.
+98380	Solo temo que aparezcan los perros lobo.
+101180	Inquietan demasiado a mis caballos.
+113380	¡Ja! Fuiste veloz, bestia salvaje, ¡pero José Luis es más veloz!
+119540	Ah, he jugado bastante con fieras de cuatro piernas,
+128840	pero ahora ansío el calor de una fiera de dos piernas
+134040	y labios ardientes.
+145980	Qué noche llena de presagios.
+150440	Un momento, ¿qué es aquello?
+155040	¿Es mi padre?
+161400	No alcanzo a ver si cabalga solo o tiene compañía,
+165160	pero qué importa. Madre, me llamaste mocoso impetuoso.
+171920	Y tú, Teresa, ingenuo soñador.
+174560	¡Ja! Pues miren lo que ocurre cuando un mocoso impetuoso e ingenuo soñador
+181700	se atreve a desafiar al mismísimo destino y reclama el título de patrón.
+198040	Este es
+200300	tu nuevo hogar.
+201720	Ah, no alcanzo a verlo todo.
+204000	¿Eh? Discúlpame, hija mía.
+210100	Déjame ayudarte.
+211040	¡Guau!
+214440	Qué casa tan hermosa.
+217380	Por fin mi suerte empieza...
+232980	Fuiste como un padre para mí.
+240400	Tenía tanto aún por mostrarte,
+244140	tanto por vivir juntos.
+248640	Vengaré tu muerte.
+252560	Pero primero
+254040	debo recuperar mi rifle del maldito caballo.
+256799	¿A dónde diablos se habrá ido?
+259220	Ya no eres tan listo, vejestorio.
+265780	Ahora bailaré sobre tu tumba, padre.
+271000	Bailarás sobre mi tumba.
+276140	Padre.
+278720	Sigues con vida. ¡Sigues con vida, padre!
+281640	No gracias a ti. ¿Y qué haces con ese arco?
+286260	Eh, estaba cazando perros lobo.
+289420	Creí que era uno, que eras uno de ellos.
+292100	El... me engañó la luz.
+294740	Y cuando vi tu caballo, pensé que te había herido y me alteré muchísimo, comprenderás.
+299520	¿Y lo de bailar sobre mi tumba?
+303180	Era un baile solemne, muy respetuoso, entre lágrimas.
+307620	Eh, tal vez una polca fúnebre.
+311760	Te creo.
+313340	Pero lamento informarte que lo que heriste no fue un perro lobo, sino mi
+319100	Le has robado al mundo su criatura más hermosa.
+324200	Ven,
+325360	hagamos juntos ese baile fúnebre junto a su cadáver.
+336220	Estoy bien.
+341140	La flecha dio contra el brazalete de mi abuelita Tomasa.
+344380	Me cuida incluso desde la tumba.
+350360	¡Marisol vive!
+354800	Es un milagro.
+360620	José Luis, saluda a tu nueva hermana.
+363840	Un milagro, sí, y de gran belleza.
+369460	Bienvenida, hermana.
+373420	Estoy deseando cuidarte.
+375060	Y también deshacerme de ti, padre.
+382640	Ven, hermanita.
+394620	Veo que mi esposo encontró un pajarito nuevo,
+399280	pero no sabe que yo soy la reina de las arañas.
+403640	Bienvenida a mi telaraña, avecilla.
+418640	¿Podrá Marisol huir de la maldición de su linaje?
+422740	No quemé los frijoles, abuelita,
+426140	así como te lo prometí.
+427880	¿Se atreverá José Luis a desafiar su propio destino y a su padre?
+433440	¿Revelará doña Lucrecia el secreto que esconde bajo el suelo de la hacienda?
+441340	Y prepárense para una sorpresa inesperada.
+446700	Abusadora, abusadora.
+449820	El destino extiende sus alas, solo por Megamundo.
+@a839e866	video
+980	Ya puede salir, abuelita.
+2480	Pensé que me quedaría en los huesos en ese cofre, como reliquias del tío Daniel de los Tormentos.
+20480	Siéntate.
+22420	El mundo es menos pesado cuando se comparte.
+28780	Toma. Aunque es mentira embotellada, mi cariño lo endulza un poco.
+34120	Ay, Marisol, ese médico
+41540	es un charlatán de carnaval.
+44760	Me temo que abusa de tu caridad.
+47360	No temas, abuelita.
+50920	Estoy ahorrando cada real y muy pronto nos podremos ir de este maldito pueblo y comenzar de nuevo.
+59280	Ese es mi sueño, abuelita.
+61600	Entonces prométame algo.
+68360	Prométame algo.
+72500	Cuando te entierren en la tierra,
+77060	canta al cielo como cuando era niña.
+93760	Abuelita, abuelita Tomasa, no.
+97160	Yo misma te di la medicina.
+99500	Si el río no pudo salvarte, que mi canto te lleve en volandas.
+115840	Todavía no me he ido, niña.
+118980	Milagro.
+120860	Milagro. La tía Pancha me la devuelve.
+135160	Y no olvides que no se te quemen los frijoles.
+156260	José Luis, ¿te he complacido?
+165280	He conocido caricias más ardientes.
+168620	Pero no temas. La tuya, aunque torpe,
+172080	tiene el encanto de la inocencia.
+173820	Rápido, escóndete.
+177280	Mi madre, doña Lucrecia, no soporta verme con mujeres del pueblo.
+180520	Sé que guardas aquí a una de tus campesinas apestosas.
+191920	¿Dónde está? ¿Debajo de la cama?
+194980	¿En el armario?
+199060	Ya he perdido la cuenta de cuántas son esta semana.
+202680	Qué dicha tener tu visita, madre.
+206480	Creo que van diecisiete conquistas en estos días, sin contar a las sirvientas.
+211280	¡Basta! Eres hijo de don Antonio.
+216200	Algún día esta hacienda y estas tierras serán tuyas.
+221720	Pero hasta entonces
+223780	no debes traer vergüenza a nuestra familia.
+227360	Y ese día se acerca, ¿no es verdad, madre?
+229440	Muchacho impetuoso.
+231840	¿Qué insinúas?
+234200	Las cosas grandes requieren tiempo.
+236880	¿Y si José Luis de Ramos está cansado de esperar?
+240720	¡Eres un muchacho impetuoso!
+244720	Haz algo útil mientras tu padre no está.
+247300	Una manada de perros lobo ronda los establos.
+253120	¡No soy un niño!
+255860	Cazaré a esas bestias y demostraré que soy un digno heredero.
+265060	Pero primero
+266620	debo atender una fiera que me aguarda en el armario.
+269720	Ven, mi dulce tentación.
+272940	La noche apenas comienza.
+292700	Jamás había contemplado tal hermosura.
+297880	Sin embargo,
+299640	siento como si la conociera desde siempre.
+310420	Yo le digo a la pajarita que es medicina,
+312844	pero en verdad es solamente agua del arroyo donde los caballos vacían su vejiga.
+319240	Y yo le cuento que debe pagar impuestos por el aire que respira.
+324280	A menos que se acueste conmigo.
+327340	Y yo le hago creer que soy un rey desterrado, cuando en realidad no soy más que un miserable pastor de cabras.
+334740	Ay, su alteza.
+335620	¡Debería darles vergüenza!
+340400	Y usted,
+342180	doctorcito.
+344820	Envenenando a mi abuelita Tomasa con sus aguas inmundas.
+349380	Ay, le he erizado las plumas a la pajarita.
+353980	Pajarita sucia.
+355760	Pajarita sucia, pajarita sucia, pajarita sucia.
+369750	¡Me pudre! ¡Me agarraron!
+413590	¿Quién es usted?
+416130	Soy
+417490	Don Antonio de Ramos, señor de estas tierras.
+422170	He oído de tu belleza y de tu canto, capaz de embrujar hasta a los hombres más duros.
+429290	Y confieso que he venido a escuchar ese canto con mis propios oídos.
+439690	Tu risa
+441670	es un eco del pasado.
+444430	Es... así reía mi hija antes de desvanecerse en la niebla de la infancia perdida.
+452950	Mi esposa, doña Lucrecia, siempre me decía que olvidara esos sueños imposibles,
+458244	pero al mirarte siento que el cielo me habla.
+463210	Nunca olvide sus sueños, don Antonio.
+466430	A veces, hasta las alas más rotas tienen el poder de volver a volar.
+471750	Entonces,
+473370	ven conmigo. Serás mi hija.
+476430	¡Papá!
+481990	Ay, José Luis, ya me tengo que ir.
+485610	Muy bien.
+489210	Ahí tienes un recuerdo marcado en tu piel, Teresa.
+492090	Un pequeño moratón que llevará mi nombre.
+493950	¿Me volverás a buscar?
+502730	Oh, me verás.
+505110	Desde tu casucha en el pueblo,
+508370	me verás.
+509910	Seré la sombra en el balcón, poseyendo a otra joven ingenua,
+516110	tal vez más diestra que tú.
+518490	Ahora vete. Los lobos me esperan.
+522590	Y la próxima vez que me veas, Teresa, esta hacienda y sus tierras serán mías.
+528750	Todas,
+530110	todas mías.
+@df7b128e	video
+9210	Televidentes, se acerca un día histórico.
+11910	No exageramos al decir que podría ser el momento más emocionante para los hispanos
+17443	en los Estados Unidos desde que Taco Tuesday fue reconocido como un día sagrado.
+23850	¿Cómo? ¿Que no es así? Pues debería serlo.
+27580	Bueno, ahora hablando en serio, el día histórico que se aproxima es la inauguración
+33583	de la nueva sede multimillonaria del canal que están viendo en este momento, Megamundo.
+40800	Para mostrarnos un adelanto exclusivo de este edificio tan ilustre, un verdadero monumento
+46488	a la genialidad de la comunidad latina, está con nosotros nuestra querida Julia Peña.
+52380	Estoy en el lobby del nuevo edificio de Megamundo,
+55280	el nuevo hogar de grandes éxitos como La ruleta de los millones,
+59360	Where Does It Hurt y mi show favorito, El Destino Extiende Sus Alas. ¡Vamos, Marisol!
+65470	Sin duda, este lugar es una fábrica de imaginación para
+68550	aquellos que quieren llenar sus cabezas con mega sueños.
+71850	Y los equipos de producción están a punto de arrancar con una nueva tanda de sueños.
+77470	Todo se lo debemos al trabajo del gerente de proyectos de Megamundo,
+81766	Pablo Rodríguez, que me acompaña hoy.
+84650	Pablo, estoy boquiabierta por todo lo que veo.
+87740	Y la sede de Megamundo tampoco está nada mal.
+91200	Muchas gracias, Julia.
+94640	Pero no soy el único que participó en este proyecto.
+98240	Cientos de obreros colaboraron.
+100540	Como hormiguitas, poniendo ladrillo tras ladrillo, ¿eh?
+104400	No, ven, dame una vuelta.
+106700	Ay, Pablo, me halagas, pero no puedo aceptar sobornos. ¿No es adorable? Es un casco.
+114783	Pablo me dio un tour fascinante por la nueva sede de Megamundo y me compartió datos sorprendentes sobre
+122746	la construcción. Por ejemplo, me explicó que el agua y la electricidad no se deberían mezclar nunca.
+129820	¿Quién lo diría?
+131720	Durante la visita, conversamos sobre lo importante que es la llegada de Megamundo a los Estados Unidos.
+138160	Y le hice a Pablo algunas preguntas, como, por ejemplo, si prefería los pisos o las paredes.
+144900	Si hay un tobogán por el que los ejecutivos puedan llegar a la
+149940	planta baja y si el vidrio es verdaderamente un material seguro.
+154410	O sea, es invisible.
+156690	A mí no me convence.
+158630	Pablo tuvo que interrumpir la entrevista para revisar algo que,
+161870	según él, quedaba muy lejos de donde estábamos.
+164530	Pero qué edificio y qué hombre tan fascinante.
+168050	La emoción por la gran apertura es incontenible.
+171710	Pronto el país conocerá la gloria de Megamundo.
+174330	Les habla Julia Peña desde Vice City.
+179190	Julia Peña nos acaba de demostrar por qué Megamundo es el líder en periodismo de investigación.
+184790	Soy Alejandro Modero. Sigan en sintonía con Megamundo Noticias.
+@6aa9fef2	video
+9750	A veces uno presencia algo que va más allá de la incredulidad, de la comprensión de las palabras.
+15390	Recibimos en Megamundo imágenes de la superestrella de novelas y eterno rompecorazones,
+20135	Andrés de León, en un impactante enfrentamiento sobre los rascacielos de Vice City.
+27450	¡Oh, Dios mío! ¿Estás en serio con esto, hombre?
+50870	No todos los días le toca a uno cubrir una noticia desde su propio patio,
+54703	pero aquí me encuentro frente a la sede de Megamundo en Vice City, mi lugar de trabajo.
+59470	Fue aquí donde una banda de matones disfrazados de obreros intentó arruinar
+63573	un evento que celebraba la llegada de este canal latino a los Estados Unidos.
+68540	Pero esos infelices vestidos con chalecos fosforescentes no contaban con Andrés de León, el galán
+74330	que interpretó a nuestro chico malo favorito, José Luis de Ramos, en El Destino Extiende Sus Alas.
+80160	Claro, ha pasado mucho tiempo desde que Andrés apareció en un programa de televisión,
+84360	pero este amado actor parece haber asumido sin esfuerzo su nuevo papel de yerno vengativo,
+89760	guerrero volador y héroe de la vida real.
+92700	Aunque no tengamos pruebas, creemos que Andrés saltó enfurecido al helicóptero,
+97240	decidido a atrapar al gángster que acababa de amenazar con una pistola a su suegro,
+101211	César Navarro, quien es director ejecutivo de Megamundo.
+104880	Siempre tan encantador.
+106720	Andrés quiere asegurarles a sus fans que se encuentra bien.
+110300	Y como uno de sus grandes fans, me siento profundamente aliviado.
+114620	Ante los rumores de que el ataque podría ser obra de las Fuerzas Armadas Populares, el grupo
+119053	extremista colombiano, espero que Andrés no baje la guardia por el bien de toda la familia Megamundo.
+125860	Les saluda Sebastián Núñez.
+128460	Gracias, Sebastián. Me estremece pensar en César, nuestro amado líder,
+134075	con una pistola apuntada a su hermosa cabellera plateada.
+138820	Le doy las gracias a las estrellas que Andrés estuvo ahí.
+142580	De alguna manera, hoy el destino extendió sus alas bajo un helicóptero.
+148000	Soy Alejandro Modero y esto es Megamundo News.
+@bcaf2630	video
+9820	Seguimos muy conmocionados por el perturbador ataque contra la nueva sede estadounidense de Megamundo.
+15780	Asaltantes armados que no respetaron el código de vestir, interrumpieron la
+19870	inauguración del edificio presidida por nuestro querido director ejecutivo César Navarro.
+24660	Por suerte, la superestrella Andrés de León se encontraba allí y logró ahuyentar a estos
+29376	asaltantes vestidos de obreros en una deslumbrante demostración de fuerza y valentía.
+33980	Todo mientras colgaba de un helicóptero.
+36380	Pero aún quedan preguntas sin respuesta. ¿Quiénes son estos hombres?
+39961	¿Y por qué atacaron a este canal latino tan querido?
+42940	Se especula que el ataque fue obra de nada más y nada menos que las Fuerzas
+46596	Armadas Populares conocidas como las FAP, una guerrilla comunista colombiana.
+50560	Las FAP se autoproclaman defensoras de los trabajadores explotados por un
+54394	régimen corrupto que está siendo manipulado por el gobierno estadounidense.
+58550	¿Pero por qué venir hasta Vice City?
+60681	Estamos muy lejos de la calurosa selva que las FAP consideran su hogar.
+65130	Este video propagandístico que Megamundo acaba de descubrir podría darnos algunas pistas.
+70990	Nosotros, las Fuerzas Armadas Populares,
+73054	no vamos a parar hasta que los perros gringos dejen de meterse en nuestro país.
+77530	Colombia no es un patio trasero. No vamos a permitir que levanten la pata,
+81318	se meen sobre nuestra gente y regresen a su imperio de mierda.
+84630	Y no vamos a tolerar a nadie que duerma en la jaula de esos perros gringos,
+88957	porque los que lo hacen son peores.
+91590	Son traidores que le dan la espalda a Colombia y a su pueblo.
+95270	Muerte a cualquiera que trabaje con esos animales codiciosos.
+100890	¡Perro malo!
+101890	Queden advertidos, traidores de Colombia, las Fuerzas Armadas Populares ven más allá de las granjas,
+107907	los bosques y las fábricas de nuestra maravillosa tierra.
+110890	Donde sea que estén, los vamos a encontrar y les vamos
+114033	a enseñar a no jugar con el gran lobo capitalista.
+116890	Miren a este perro gringo asqueroso.
+120890	No deja de lamerse las huevas.
+122890	¡Es hora de sacarlo de su miseria!
+132470	Y ahí lo tienen. Si el ataque a Megamundo realmente fue obra de estos extremistas,
+138065	es por miedo al progreso.
+140090	Temen que un canal de televisión valiente y comprometido
+142930	con la comunidad latina haya ganado terreno en un nuevo país.
+146110	O quizás las FAP solo están molestas porque se dieron cuenta que ya es hora
+149797	de superar la vieja batalla contra sus eternos enemigos estadounidenses.
+153310	Ya nadie planea una revolución desde la selva.
+156510	Yo también estaría de mal humor si tuviera que derrocar
+159055	a un gobierno sin aire acondicionado ni agua caliente.
+161510	Soy Liliana Saavedra.
+163990	Y yo soy Alejandro Modero.
+165750	Que tengan un buen día.
