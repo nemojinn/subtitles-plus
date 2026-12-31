@@ -15,11 +15,11 @@
         <choice value="fr" label="French" />
         <choice value="pt" label="Portuguese" />
       </row>
-      <row label="When they speak Spanish" help="On the radio and TV. Both has the Spanish in grey, and what it means underneath."
-           mode="restart" file="SubtitlesPlus.ini" key="spanish" kind="choice" default="both">
-        <choice value="both" label="Both languages" />
-        <choice value="spoken" label="Only what's spoken" />
-        <choice value="translation" label="Only the translation" />
+      <row label="Foreign languages" help="Both has the original in grey and the translation underneath. For now: Spanish on the radio and TV."
+           mode="restart" file="SubtitlesPlus.ini" key="foreign_languages" kind="choice" default="both">
+        <choice value="both" label="Both" />
+        <choice value="original" label="Original only" />
+        <choice value="translation" label="Translation only" />
       </row>
       <row label="Podcasts" help="All 20 podcast episodes."
            mode="restart" file="SubtitlesPlus.ini" key="podcasts" kind="choice" default="yes">

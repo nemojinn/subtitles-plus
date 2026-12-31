@@ -15,7 +15,7 @@ use std::time::{Duration, Instant};
 use crate::clips::{Clip, Kind, Library, Line, PACKET_MS, joaat};
 use crate::ears::Heard;
 use crate::screens::{Playing, Wish};
-use crate::settings::{Settings, spanish};
+use crate::settings::{Settings, foreign};
 
 /// The station that plays podcasts and other things picked by hand.
 const ON_DEMAND: &str = "radio_media_player";
@@ -314,7 +314,7 @@ impl Director {
             Some(wishes) => wishes.iter().any(|wish| wish.up),
             None => self.game_line == Some(now),
         };
-        if shows && settings.spanish == spanish::BOTH {
+        if shows && settings.foreign_languages == foreign::BOTH {
             let up = library.clips[playing.clip as usize].at(at);
             let up = up.filter(|(_, line)| line.spoken.is_some() && self.is_theirs(now, playing, line));
             lines.extend(up.filter_map(|(i, line)| {

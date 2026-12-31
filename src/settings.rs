@@ -58,13 +58,13 @@ const SIZES: Choices = &[("auto", c"Auto"), ("small", c"Small"), ("medium", c"Me
 const BACKGROUNDS: Choices = &[("auto", c"Auto"), ("none", c"None"), ("light", c"Light"), ("dark", c"Dark")];
 const EDGES: Choices =
     &[("auto", c"Auto"), ("none", c"None"), ("thin", c"Thin"), ("thick", c"Thick"), ("shadow", c"Shadow")];
-/// What shows when somebody speaks Spanish, and the subtitles aren't in Spanish.
-const SPANISH: Choices =
-    &[("both", c"Both languages"), ("spoken", c"Only what's spoken"), ("translation", c"Only the translation")];
+/// What shows when somebody speaks another language than the subtitles have. So
+/// far that is known for Spanish.
+const FOREIGN: Choices = &[("both", c"Both"), ("original", c"Original only"), ("translation", c"Translation only")];
 /// The numbers of those.
-pub mod spanish {
+pub mod foreign {
     pub const BOTH: i32 = 0;
-    pub const SPOKEN: i32 = 1;
+    pub const ORIGINAL: i32 = 1;
 }
 const POSITIONS: Choices = &[("auto", c"Auto"), ("higher", c"Higher"), ("top", c"Top")];
 
@@ -83,8 +83,8 @@ pub enum Draw {
 pub struct Settings {
     /// Which of `language::CHOICES`.
     pub language: i32,
-    /// Which of `SPANISH`.
-    pub spanish: i32,
+    /// Which of `FOREIGN`.
+    pub foreign_languages: i32,
     pub podcasts: bool,
     pub talk_shows: bool,
     pub djs: bool,
@@ -132,7 +132,7 @@ pub struct Settings {
 impl Settings {
     const NEW: Self = Self {
         language: 0,
-        spanish: spanish::BOTH,
+        foreign_languages: foreign::BOTH,
         podcasts: true,
         talk_shows: true,
         djs: true,
@@ -193,7 +193,7 @@ impl Settings {
         const DELAY: RangeInclusive<i32> = -5000..=5000;
         Some(match key {
             "language" => Field::Choice(&mut self.language, &language::CHOICES),
-            "spanish" => Field::Choice(&mut self.spanish, SPANISH),
+            "foreign_languages" => Field::Choice(&mut self.foreign_languages, FOREIGN),
             "podcasts" => Field::Switch(&mut self.podcasts),
             "talk_shows" => Field::Switch(&mut self.talk_shows),
             "djs" => Field::Switch(&mut self.djs),
@@ -411,7 +411,7 @@ pub const FOR_SCENES: Settings = {
 #[cfg(test)]
 pub const KEYS: [&str; 34] = [
     "language",
-    "spanish",
+    "foreign_languages",
     "podcasts",
     "talk_shows",
     "djs",

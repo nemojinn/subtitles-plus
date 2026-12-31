@@ -372,8 +372,8 @@ int main(int argc, char **argv) { // game.exe <mod.asi> <lines|videos|street|cha
         const char *way[] = {"Spanish in grey, and what it means", "only what they say", "only what it means", "both again", "both, and the game is in Russian, which has no text for it", "in our own window"};
         for (int i = 0; i < 6; i++) { SAY("%s", way[i]);
             open_video("movies:/", "x/spanish", 5182, 1920, 1080, 0); volume(0x10000); video.from = now() - 9.5;
-            if (i == 1 || i == 2) press("When they speak Spanish", 1);
-            if (i == 3) press("When they speak Spanish", -1), press("When they speak Spanish", -1);
+            if (i == 1 || i == 2) press("Foreign languages", 1);
+            if (i == 3) press("Foreign languages", -1), press("Foreign languages", -1);
             if (i == 4) speaks(0xcf079985);
             if (i == 5) press("Background", 1), press("Background", 1);
             wait(3); SAY("SHOT spanish%d", i); wait(1); close_video(); wait(.6); }

@@ -59,8 +59,8 @@ Some videos have no subtitles: those with only music or no speech, four phone
 videos that the mod can't tell from others yet, and three cartoon episodes on TV.
 
 When somebody on the radio or TV speaks Spanish, the Spanish is in grey, with
-what it means underneath. "When they speak Spanish" in the menu can show only
-one of the two.
+what it means underneath. "Foreign languages" in the menu can show only one
+of the two.
 
 What the game shows itself doesn't come up twice, and the radio and TV step
 aside while the game shows a line of its own.

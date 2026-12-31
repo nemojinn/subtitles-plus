@@ -96,11 +96,11 @@ The mod has its own page in VISE's menu, where you can switch each kind of subti
 
 ![The way to the Subtitles Plus page in VISE's menu](images/menu.png)
 
-**When they speak Spanish** decides what you see for Spanish on the radio and TV, like Cocoteo FM or the shows on Megamundo: both languages, only what they say, or only the translation. Lines that mix both languages stay as they are said.
+**Foreign languages** decides what you see when somebody speaks another language: both (the original in grey, the translation underneath), the original only, or the translation only. For now it works for Spanish on the radio and TV, like Cocoteo FM or the shows on Megamundo. Lines that mix both languages stay as they are said.
 
 Under **Look of these subtitles** you can choose the size, background, edge and position. Auto, the default, puts them in the game's own subtitle box, so they have the size and background from the game's settings. With anything else the mod draws its subtitles itself, which needs the game borderless or in a window. The game's own subtitles stay the way they are.
 
-When you start to play, a note says that the mod runs, and another one if there's a newer version. For that the mod asks GitHub once per start. It never downloads or installs anything, and both notes can be switched off. With **Say when there's a new version** off, the mod doesn't go online at all.
+When you start to play, a note says that the mod runs, and another one if there's a newer version. For that the mod asks GitHub once per start. It never downloads or installs anything, and both notes can be switched off. With **Update notification** off, the mod doesn't go online at all.
 
 Changes work right away. The same settings are in `SubtitlesPlus\SubtitlesPlus.ini`, which the mod makes at its first start. What you change in the file works while the game runs, too, except for the check for a new version.
 

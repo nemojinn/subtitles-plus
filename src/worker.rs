@@ -19,7 +19,7 @@ use crate::language::{self, Words};
 use crate::log::{self, log};
 use crate::menu::{self, Menu, Search};
 use crate::screens::Playing;
-use crate::settings::{self, Draw, Settings, Watch, spanish};
+use crate::settings::{self, Draw, Settings, Watch, foreign};
 use crate::stage::Want;
 use crate::street::{Screen, Street, bare};
 use crate::talk::{Book, Talk};
@@ -356,7 +356,7 @@ impl Worker {
         }
         let changed = self.menu.as_ref().map(|menu| menu.changes(&mut self.settings));
         for key in changed.unwrap_or_default() {
-            stage().renamed |= matches!(key, "names" | "name_colors" | "spanish");
+            stage().renamed |= matches!(key, "names" | "name_colors" | "foreign_languages");
             if !self.unsaved.contains(&key) {
                 self.unsaved.push(key);
             }
@@ -398,7 +398,7 @@ impl Worker {
         }
         let changed: Vec<_> = menu::keys().filter(|key| settings.get(key) != before.get(key)).collect();
         if !changed.is_empty() {
-            stage().renamed |= changed.iter().any(|key| matches!(*key, "names" | "name_colors" | "spanish"));
+            stage().renamed |= changed.iter().any(|key| matches!(*key, "names" | "name_colors" | "foreign_languages"));
             log!("From SubtitlesPlus.ini: {}", settings.list(&changed));
         }
     }
@@ -583,9 +583,9 @@ impl Worker {
                     let who = line.who.filter(|_| names && !theirs).map(|i| &clip.cast[usize::from(i)]);
                     (who, line.spoken.clone(), if theirs { String::new() } else { line.text.clone() })
                 };
-                let (above, text) = match (self.settings.spanish, spoken) {
-                    (spanish::BOTH, Some(spoken)) if spoken != text => (Some(spoken), text),
-                    (spanish::SPOKEN, Some(spoken)) => (None, spoken),
+                let (above, text) = match (self.settings.foreign_languages, spoken) {
+                    (foreign::BOTH, Some(spoken)) if spoken != text => (Some(spoken), text),
+                    (foreign::ORIGINAL, Some(spoken)) => (None, spoken),
                     _ => (None, text),
                 };
                 Some(Want {

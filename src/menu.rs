@@ -69,10 +69,10 @@ const PAGE: &[(&CStr, &[Row])] = &[
         &[
             ("language", c"Subtitle language", c"What isn't translated yet stays in English, like most of the street talk."),
             (
-                "spanish",
-                c"When they speak Spanish",
-                c"On the radio and TV. Both has the Spanish in grey, and what it means in your language underneath. \
-                  Sentences that mix languages stay as they are.",
+                "foreign_languages",
+                c"Foreign languages",
+                c"What to show when somebody speaks another language. Both has the original in grey and the translation \
+                  underneath. For now this works for Spanish on the radio and TV.",
             ),
         ],
     ),
@@ -202,17 +202,17 @@ const PAGE: &[(&CStr, &[Row])] = &[
         ],
     ),
     (
-        c"Notes",
+        c"Notifications",
         &[(
             "warn_if_off",
-            c"Say when subtitles are off",
+            c"Subtitles off warning",
             c"Nothing shows while Subtitles are off or mission-only in the game's settings. The mod says so when you \
               start to play. Normal is on.",
         ),
-            ("note_at_start", c"Say when the mod starts", c"A note that the mod runs, when you start to play. Normal is on."),
+            ("note_at_start", c"Startup notification", c"A note that the mod runs, when you start to play. Normal is on."),
             (
                 "check_for_updates",
-                c"Say when there's a new version",
+                c"Update notification",
                 c"Asks GitHub once per start, and never downloads anything. When this is off, the mod doesn't go \
                   online. Counts from the next start. Normal is on.",
             ),
@@ -441,7 +441,7 @@ mod tests {
         p: Text, l: Text, _: Text, all: *const Text, n: u32, v: i32, f: OnChange, u: *mut c_void, o: *mut Handle,
     ) -> i32 {
         let last = unsafe { CStr::from_ptr(*all.add(n as usize - 1)) };
-        assert!([c"Portuguese", c"Only the translation", c"Large", c"Dark", c"Shadow", c"Top"].contains(&last));
+        assert!([c"Portuguese", c"Translation only", c"Large", c"Dark", c"Shadow", c"Top"].contains(&last));
         put(p, l, v, Some((0, n as i32 - 1, 1)), Some((f, u as usize)), o)
     }
 
