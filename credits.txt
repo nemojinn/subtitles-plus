@@ -72,10 +72,14 @@ https://github.com/nemojinn/subtitles-plus/issues/7
     What the radio, TV, phone videos and police radio say, in French. With
     corrections to the police radio.
 
+agl0503 - the street talk in Spanish
+https://github.com/nemojinn/subtitles-plus/issues/13
+    What people in the street say, in Spanish.
+
 gugutab - the Brazilian Portuguese translation
 https://github.com/nemojinn/subtitles-plus/issues/3
-    What the radio, TV, phone videos, police radio and a part of the street
-    say, in Portuguese.
+    What the radio, TV, phone videos, police radio and the street say, in
+    Portuguese.
 
 phillipeque
 https://github.com/nemojinn/subtitles-plus/issues/3

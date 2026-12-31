@@ -67,7 +67,7 @@ const PAGE: &[(&CStr, &[Row])] = &[
     (
         c"Language",
         &[
-            ("language", c"Subtitle language", c"What isn't translated yet stays in English, like most of the street talk."),
+            ("language", c"Subtitle language", c"What isn't translated yet stays in English."),
             (
                 "foreign_languages",
                 c"Foreign languages",

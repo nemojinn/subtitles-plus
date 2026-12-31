@@ -6,7 +6,8 @@
 
 - New installer. It finds VISE with any launcher, such as Vodka, Vodka Continued, Tequila, LMB, Darner and Suspect, and can install to several at once. The one you played last is on top, and backups and downloads stay out of the list.
 - Installer for Linux, for launchers that use Proton such as PengVIn.
-- Portuguese (Brazil) for the radio, podcasts, TV, phone videos and police radio, and for about 101,000 lines of street talk.
+- Spanish for all of the street talk, about 418,000 lines. 1.2 had 51,000.
+- Portuguese (Brazil) for the radio, podcasts, TV, phone videos, police radio and street talk.
 - Two languages at once: when somebody on the radio or TV speaks Spanish, the Spanish is in grey and its translation underneath. The new setting Foreign languages shows both, the original only or the translation only.
 - French for the 90 videos added in 1.2, and for the police calls that were still in English.
 - English for about 1,000 radio lines that are spoken in Spanish, for example on Cocoteo FM and La Ola.
@@ -24,7 +25,7 @@
 - French for the lines spoken in Spanish on the radio and TV, which was partly garbled.
 - French for the police radio: many calls were translated too literally, and names of shops and streets now stay as they are.
 
-Thanks to gugutab and phillipeque for the Portuguese translation, and JGtm for the settings in the game's own menu.
+Thanks to agl0503 for the street talk in Spanish, gugutab and phillipeque for the Portuguese translation, and JGtm for the settings in the game's own menu.
 
 ## Subtitles Plus v1.2.0
 

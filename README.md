@@ -8,7 +8,8 @@ Adds the subtitles GTA VI is missing: radio, podcasts, TV, phone videos, police 
 
 ## What's new in 1.3
 
-- **Portuguese (Brazil)**, by gugutab and phillipeque: radio, podcasts, TV, phone videos, police radio and a first part of the street talk.
+- **Street talk in Spanish**, by agl0503: all of it, about 418,000 lines.
+- **Portuguese (Brazil)**, by gugutab and phillipeque: radio, podcasts, TV, phone videos, police radio and street talk.
 - **French, complete except for street talk:** the 90 videos from 1.2, and a corrected police radio.
 - **Two languages at once:** when somebody on the radio or TV speaks Spanish, you see the Spanish in grey and the translation underneath. You can also choose only one of them.
 - **Radios around you:** the one in a safehouse gets subtitles too.
@@ -33,13 +34,13 @@ The full list is in the [changelog](CHANGELOG.md).
 | Radio and podcasts | 100% | 100% | 100% | 99% | 99% |
 | TV and phone | 100% | 100% | 100% | 99% | 99% |
 | Police radio | 100% | 100% | 100% | 99% | 99% |
-| [Street](#street-talk) | 100% | 12% | 0% | 0% | 24% |
+| [Street](#street-talk) | 100% | 100% | 0% | 0% | 99% |
 
 That's how much of the text is translated. What isn't shows in English.
 
 The mod follows the game's language. You can also pick one in the menu. When somebody on the radio or TV speaks Spanish, you see the Spanish in grey and what it means underneath. [The menu](#settings) can show only one of the two. In the Spanish version they keep their original words.
 
-Song lyrics aren't included. Most of the street lines were transcribed by a machine, so expect a wrong word now and then. The Spanish was translated by an AI, the French is a first version completed by an AI, most of the Portuguese was made with the help of an AI, and [corrections are welcome](#help-improve-the-mod).
+Song lyrics aren't included. Most of the street lines were transcribed by a machine, so expect a wrong word now and then. Most of the Spanish was translated by an AI, and not all of it has been checked, the French is a first version completed by an AI, most of the Portuguese was made with the help of an AI, and [corrections are welcome](#help-improve-the-mod).
 
 ### Future languages
 
@@ -59,9 +60,9 @@ Found another one? Fan-made subtitles are welcome: open an [issue](https://githu
 
 ### Street talk
 
-In Spanish, the short things people say most are translated, about 51,000 lines. In Portuguese it's about 101,000 lines so far. The rest of the street talk is still in English, and in Russian and French all of it is. It's by far the biggest part of the mod: about 418,000 lines, against 31,000 for all of the radio and podcasts. Translating it well takes a long time.
+Spanish and Portuguese have it all. In Russian and French it's still in English. It's by far the biggest part of the mod: about 418,000 lines, against 31,000 for all of the radio and podcasts. Translating it well takes a long time.
 
-**Want to help?** Translate [`data/street.txt`](data/street.txt) into your language and send it in, and it goes into the next version with your name in the credits. It doesn't have to be complete: lines you leave out stay in English, so even a few thousand are useful.
+**Want to help?** Translate [`data/street.txt`](data/street.txt) into Russian, French or another language and send it in, and it goes into the next version with your name in the credits. It doesn't have to be complete: lines you leave out stay in English, so even a few thousand are useful.
 
 - Open an [issue](https://github.com/nemojinn/subtitles-plus/issues/new) before you start, so two people don't translate the same lines. Russian and French versions are already in the works.
 - Change only the text. Keep the number at the start of each line, and the tabs and times.
@@ -122,7 +123,7 @@ sh package.sh target/x86_64-pc-windows-gnu/release/subtitles_plus.dll
 
 You don't need to know how to code.
 
-**Translations.** The Spanish and a part of the French were written by an AI, and the rest comes from one or two people per language, so a native speaker will find things to fix. If you speak one of them, corrections are very welcome, even for a single line:
+**Translations.** Much of the text was translated by an AI, and only one or two people per language have gone through it, so a native speaker will find things to fix. If you speak one of them, corrections are very welcome, even for a single line:
 
 - **The easy way:** open a [translation fix](https://github.com/nemojinn/subtitles-plus/issues/new?template=translation.yml) and write how the line should read.
 - **With a pull request:** edit the files in [`data/es`](data/es), [`data/ru`](data/ru), [`data/fr`](data/fr) or [`data/pt`](data/pt). Change only the text, and leave the numbers, times and tabs as they are.
