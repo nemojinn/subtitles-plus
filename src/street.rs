@@ -63,6 +63,8 @@ const LOST: u32 = 12;
 /// Shouts carry, and what the police, Jason and Lucia say matters more. So they
 /// may be this many times as far away.
 const FARTHER: f32 = 2.0;
+/// The same for announcements, if we can tell where they come from.
+const ANNOUNCED: f32 = 5.0;
 /// Plenty in one place, and enough to learn from in the log.
 const MOST: usize = 64;
 const NOTES: u32 = 600;
@@ -484,6 +486,7 @@ impl Speech {
         let near = settings.street_distance as f32;
         match (self.how(), self.voice) {
             (How::Megaphone | How::InEars, _) | (_, Voice::Loudspeaker | Voice::Tower) => f32::INFINITY,
+            (_, Voice::Announcement) => near * ANNOUNCED,
             (How::Shouted, _) | (_, Voice::Jason | Voice::Lucia) => near * FARTHER,
             _ if self.officer() => near * FARTHER,
             _ => near,
@@ -532,6 +535,7 @@ impl Speech {
             Voice::Tower => "Tower",
             Voice::Jason => "Jason",
             Voice::Lucia => "Lucia",
+            Voice::Announcement => "Announcement",
             _ if self.officer() && self.air.is_none() && self.how() == How::Megaphone => "Police",
             _ if self.officer() => "Officer",
             _ => match self.person? {
@@ -549,6 +553,7 @@ impl Speech {
             (Voice::Lucia, _) => 1,
             (Voice::Anyone, Some(Speaker::Person(place, _))) if !self.officer() => 3 + (place % 3) as u8,
             (Voice::Anyone, _) if !self.officer() => 3,
+            (Voice::Announcement, _) => 4,
             _ => 2,
         }
     }
@@ -979,6 +984,7 @@ mod tests {
     /// Clips: 0 and 1 are takes of one line, 2 an officer's, 3 the tower's, 4
     /// Lucia's, 5 has three texts, 6 is a short word, 7 a long noise with one.
     /// 8 is only ever on the radio, and so is 9, of a helicopter's crew.
+    /// 10 is an announcement in a bus.
     /// Calls: 0 and 1 are from headquarters, 2 from a helicopter.
     fn corner() -> Corner {
         let clips = [
@@ -992,8 +998,9 @@ mod tests {
             (77, id("cough_01"), 0, 7, 900),
             (78, id("lost_them_04"), 6, 8, 100),
             (79, id("in_route_01"), 7, 9, 100),
+            (83, id("bus_arrives_01"), 0, 407_366, 100),
         ];
-        let text = "1\tHi.\n2\tHello.\n3\tStop!\n4\tHold.\n5\tGet in!\n6\t\t500\tFirst.\t2000\tThen.\t4000\tLast.\n\
+        let text = "407366\tThank you.\n1\tHi.\n2\tHello.\n3\tStop!\n4\tHold.\n5\tGet in!\n6\t\t500\tFirst.\t2000\tThen.\t4000\tLast.\n\
                     7\tHey.\n8\tI lost them.\n9\tOn our way.\n";
         let calls = [
             (80, id("suspect_seen_01"), 6, 2 << 16 | 1, 100),
@@ -1353,6 +1360,24 @@ mod tests {
             "Street, Man 9.0 m away: Hi.",
         ];
         assert_eq!(c.log(), log);
+    }
+
+    #[test]
+    fn announcements_need_nobody() {
+        let mut c = corner();
+        c.says(&[(1, 10)]);
+        assert!(c.after(150).is_empty());
+        assert_eq!(c.after(100), ["Announcement: Thank you."]);
+        c.after(3000);
+        // Unless we know where the speaker is.
+        let place = |meters| Person { meters, player: false, man: None, officer: false };
+        for (meters, shows) in [(60.0, true), (90.0, false)] {
+            c.town.borrow_mut().others = vec![(line("bus_arrives", true, 7), place(meters))];
+            c.says(&[(1, 10)]);
+            assert_eq!(!c.after(300).is_empty(), shows);
+            c.after(3000);
+        }
+        assert_eq!(c.log()[2], "Street, Announcement 90.0 m away, too far away: Thank you.");
     }
 
     #[test]

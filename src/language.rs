@@ -5,6 +5,7 @@
 use std::path::Path;
 
 use crate::clips::{Library, joaat};
+use crate::menu::Texts;
 use crate::talk::Talk;
 
 /// What the setting can be, the way the file has it, and what the menu calls it.
@@ -104,11 +105,13 @@ pub struct Words {
     pub talk: Talk,
     /// The names that we give people ourselves, and what to show for them.
     names: Vec<(String, String)>,
+    /// Our settings.
+    pub menu: Texts,
 }
 
 impl Words {
     pub fn english(library: Library, talk: Talk) -> Self {
-        Self { library, talk, names: Vec::new() }
+        Self { library, talk, names: Vec::new(), menu: Texts::default() }
     }
 
     /// The folder for a language, `None` if there is none. "es-419" makes do
@@ -133,8 +136,8 @@ impl Words {
                 None
             }
         };
-        let texts = ["subtitles.txt", "tv.txt", "street.txt", "police.txt", "names.txt"].map(&mut read);
-        let [radio, videos, street, police, names] = texts;
+        let texts = ["subtitles.txt", "tv.txt", "street.txt", "police.txt", "names.txt", "menu.txt"].map(&mut read);
+        let [radio, videos, street, police, names, menu] = texts;
         let mut library = self.library.clone();
         let mut talk = self.talk.clone();
         let mut wrong = Vec::new();
@@ -159,7 +162,8 @@ impl Words {
         let names = pairs.filter_map(|line| line.split_once('\t'));
         let names = names.map(|(ours, theirs)| (ours.trim().to_owned(), crate::clips::plain(theirs)));
         let names = names.filter(|(_, theirs)| !theirs.is_empty()).collect();
-        (Self { library, talk, names }, notes)
+        let menu = menu.map_or_else(Texts::default, |text| Texts::read(&text));
+        (Self { library, talk, names, menu }, notes)
     }
 
     /// What to call somebody whose name is one of ours.
@@ -270,7 +274,7 @@ mod tests {
         std::fs::write(es.join("police.txt"), "2\tQuieto.\n1\t\n").unwrap();
         std::fs::write(es.join("names.txt"), "# Names\nMan\tHombre\nWoman\t\n").unwrap();
         let (words, notes) = english.translated(&es);
-        assert_eq!(notes, ["there is no tv.txt yet", "there is no street.txt yet"]);
+        assert_eq!(notes, ["there is no tv.txt yet", "there is no street.txt yet", "there is no menu.txt yet"]);
         let clips = &words.library.clips;
         let lines = |n: usize| clips[n].lines.iter().map(|l| &l.text[..]).collect::<Vec<_>>();
         assert_eq!((lines(0), lines(1)), (vec!["Hola.", "Bien."], vec!["Ho."]));
@@ -288,7 +292,7 @@ mod tests {
         std::fs::write(es.join("tv.txt"), b"\xe8").unwrap();
         let (words, notes) = english.translated(&es);
         assert_eq!(words.library.clips[0].lines[0].text, "Hi.");
-        assert_eq!(notes.len(), 4, "{notes:?}");
+        assert_eq!(notes.len(), 5, "{notes:?}");
         std::fs::remove_dir_all(&dir).unwrap();
     }
 }

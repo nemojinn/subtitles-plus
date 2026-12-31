@@ -10,3 +10,4 @@ Woman	Mujer
 Man	Hombre
 Jason	Jason
 Lucia	Lucia
+Announcement	Megafonía

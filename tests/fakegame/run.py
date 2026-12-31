@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""End to end under Wine: run.py <release .asi> <wine prefix> <game|videos|street|chase|menu|lost|refused|old|late|language|style>.
+"""End to end under Wine: run.py <release .asi> <wine prefix> <game|videos|street|chase|menu|lost|refused|old|late|language|style|pause>.
 Needs mingw, Wine and Xvfb.
 
 game: with ViceHook, prints every change in the subtitle box. Two more copies of the mod have to stay out of it, one of
@@ -9,6 +9,7 @@ videos: the same for TVs and the phone. street: for people around the player. ch
 police shout. menu: changes the settings in a stand-in for VISE's menu, and starts the game again to see if they're
 still there. With VISE_MENU=<vise-menu.asi of your own VISE>, the log says whether that takes the page. lost: when the
 list of people isn't where it was. language: the game changes its language, and somebody chooses one in the menu.
+pause: our page in the game's pause menu, with a stand-in for that part of VISE, and the names and words of songs.
 style: chooses another look there, with pictures of our window.
 The others end up with our window and take pictures of it. refused: a ViceHook that turns lines down after the first two. old: one without the subtitle calls.
 late: one that only turns up at the end. They can run side by side.
@@ -53,6 +54,14 @@ POLICE = [
      "We're receiving reports of gunfire in the area, so use extreme caution."),
     (3004, 6, 100, "public_fight_14", "We have reports of a fight outside of", "Dock Coal Co."),
 ]
+
+
+# Two songs of songs.txt, one with words of our own.
+SONGS = [
+    next(l.split("\t")[0] for l in (shipped / "songs.txt").read_text(encoding="utf-8").splitlines() if l.split("\t")[1:] == song)
+    for song in (["Suzuki", "Fuerza Regida"], ["Drive", "The Cars"])
+]
+WORDS = "[ti:Suzuki]\n[00:06.00]Line at six\n[00:08.50]Line at eight and a half\n[00:10.50]\n[00:24.00]Line at twenty-four\n"
 
 
 def joaat(name):
@@ -125,6 +134,11 @@ def data(out):
     (ru / "subtitles.txt").write_text("\n".join(keep) + "\n", encoding="utf-8")
     (ru / "police.txt").write_text("1\tПодозреваемый идёт пешком возле\n", encoding="utf-8")
     shutil.copy(shipped / "ru" / "names.txt", ru)
+    if name == "pause":  # the others press rows by their English names
+        shutil.copy(shipped / "ru" / "menu.txt", ru)
+    shutil.copy(shipped / "songs.txt", out)
+    (out / "lyrics").mkdir()
+    (out / "lyrics" / "Fuerza Regida - Suzuki.lrc").write_text(WORDS, encoding="utf-8")
     # "old" starts without one, as after an installation. The scenes are laid out for these distances.
     if name != "old":
         ini = default_ini.read_text(encoding="utf-8")
@@ -144,15 +158,17 @@ work.mkdir(parents=True)
 cc = ["x86_64-w64-mingw32-gcc", "-O1", "-Wall", "-static"]
 flags = {"refused": ["-DREFUSE"], "old": ["-DOLD"]}.get(name, [])
 (work / "street.h").write_text("".join(f'{{{line[0]}, {line[2]}, "{line[3]}"}},\n' for line in STREET + POLICE))
-subprocess.run(cc + ["-I", work, f"-DSPANISH={joaat('es')}u", "-o", work / "game.exe", here / "game.c", "-lgdi32"], check=True)
+subprocess.run(cc + ["-I", work, f"-DSPANISH={joaat('es')}u", f"-DSUZUKI=0x{SONGS[0]}", f"-DOTHER=0x{SONGS[1]}", "-o", work / "game.exe", here / "game.c", "-lgdi32"], check=True)
 subprocess.run(cc + flags + ["-shared", "-o", work / "ViceHook.dll", here / "vicehook.c"], check=True)
 data(work / "plugins" / "SubtitlesPlus")
 shutil.copy(asi, work / "plugins" / "SubtitlesPlus.asi")
 if name == "menu" and (real := os.environ.get("VISE_MENU")):
     shutil.copy(real, work / "vise-menu.asi")
-elif name in ("menu", "language", "style"):
+elif name in ("menu", "language", "style", "pause"):
     subprocess.run(cc + ["-shared", "-o", work / "vise-menu.asi", here / "menu.c"], check=True)
-display = f":{80 + ['game', 'videos', 'street', 'chase', 'menu', 'lost', 'refused', 'old', 'late', 'language', 'style'].index(name) + 20 * native}"
+if name == "pause":
+    subprocess.run(cc + ["-shared", "-o", work / "vise_core.dll", here / "core.c"], check=True)
+display = f":{80 + ['game', 'videos', 'street', 'chase', 'menu', 'lost', 'refused', 'old', 'late', 'language', 'style', 'pause'].index(name) + 20 * native}"
 # A prefix of its own, so that no other run's window can take the focus.
 own = work / "prefix"
 shutil.copytree(prefix, own, symlinks=True, ignore=lambda d, _: ["drive_c"])

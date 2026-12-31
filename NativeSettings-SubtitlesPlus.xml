@@ -56,6 +56,16 @@
         <choice value="no" label="No" />
         <choice value="yes" label="Yes" />
       </row>
+      <row label="Song names" help="The name of a song and who it's by, when it starts on the radio."
+           mode="restart" file="SubtitlesPlus.ini" key="song_names" kind="choice" default="yes">
+        <choice value="no" label="No" />
+        <choice value="yes" label="Yes" />
+      </row>
+      <row label="Your own lyrics" help="The words of a song from an .lrc file in SubtitlesPlus\lyrics. The mod comes with none."
+           mode="restart" file="SubtitlesPlus.ini" key="lyrics" kind="choice" default="yes">
+        <choice value="no" label="No" />
+        <choice value="yes" label="Yes" />
+      </row>
       <row label="TV" help="TVs and other screens that talk, in the house or in a bar."
            mode="restart" file="SubtitlesPlus.ini" key="tv" kind="choice" default="yes">
         <choice value="no" label="No" />

@@ -30,7 +30,7 @@ def lines(path):
     return found
 
 
-languages = sorted(d.name for d in data.iterdir() if d.is_dir())
+languages = sorted(d.name for d in data.iterdir() if (d / "names.txt").is_file())
 print("file", *languages, sep="\t")
 for title, file in FILES.items():
     english = lines(data / file)

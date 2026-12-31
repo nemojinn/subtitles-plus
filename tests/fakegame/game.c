@@ -71,7 +71,8 @@ static void playing(const char *name, double seconds, uint32_t hash) { // the st
 enum { WHEN = 0x0abbef40, GROUP_WHEN = 0x0aa31a7c, OUR_GROUP = 3, WAITS = 0x0ab45d40 }; // the game's clocks, in ms: for its texts, and for each group of sounds
 static double played, due; // they stand still with the pause menu; and when something last began that has a text
 static uint32_t clock_ms(void) { return 5000 + (uint32_t)(played * 1000); }
-static void clocks(double passed) { played += passed; *(uint32_t *)(img + WHEN) = clock_ms(); *(uint32_t *)(img + GROUP_WHEN + OUR_GROUP * 0x20) = clock_ms() + 90000; }
+static double song; static float *song_clock; // how far along a song is, if the game says so
+static void clocks(double passed) { played += passed; song += passed; if (song_clock) *song_clock = song; *(uint32_t *)(img + WHEN) = clock_ms(); *(uint32_t *)(img + GROUP_WHEN + OUR_GROUP * 0x20) = clock_ms() + 90000; }
 
 static void letters(uint8_t *at, const char *text) { // up to 15 of them are kept in place
     size_t n = strlen(text); memset(at, 0, 16); if (n < 16) { memcpy(at, text, n); at[15] = 0x80 | n; } else { *(const char **)at = text; *(uint16_t *)(at + 8) = n; } }
@@ -385,6 +386,18 @@ int main(int argc, char **argv) { // game.exe <mod.asi> <lines|videos|street|cha
         SAY("and on again in VISE's"); press("Podcasts", 1); wait(2);
         f = fopen(ini, "rb"); text[fread(text, 1, sizeof text - 1, f)] = 0; fclose(f); SAY("the file says %s", strstr(text, "podcasts = yes") ? "yes, too" : "NO");
         puts("END"); return 0; }
+    if (!strcmp(argv[2], "pause")) { // our page in the pause menu, next to the one in VISE's menu; and songs
+        HMODULE m = LoadLibraryA("vise-menu.asi"), core = LoadLibraryA("vise_core.dll"); if (!m || !core) { puts("no menu"); return 5; }
+        void (*press)(const char *, int) = (void *)GetProcAddress(m, "testPress");
+        void (*init)(HMODULE) = (void *)GetProcAddress(core, "testInit"), (*select)(int) = (void *)GetProcAddress(core, "testSelect"), (*choose)(const char *, int) = (void *)GetProcAddress(core, "testChoose"), (*rows)(int) = (void *)GetProcAddress(core, "testRows");
+        wait(1.5); SAY("VISE calls the mod"); init(GetModuleHandleA(argv[1])); wait(1.5); SAY("the pause menu"); pause(1); wait(.3); select(1); rows(99);
+        SAY("news off there"); choose("News", 0); wait(.8); SAY("the calm preset in the other menu"); press("Preset", 1); wait(.8); SAY("everything"); choose("Preset", 3); wait(.8);
+        SAY("Russian, while it's open"); choose("Subtitle language", 3); wait(2); rows(3); select(0); SAY("closed"); wait(1.5); rows(6); select(1); wait(.2); SAY("our own again"); choose("Набор настроек", 0); wait(.8); choose("Язык субтитров", 0); wait(.5); select(0); pause(0); wait(1.5); rows(3);
+        SAY("a station, and 2 s later a song begins"); tune("radio_wktt"); playing("radio_wktt", 40, 0x11); wait(2.5); playing("radio_wktt", 100, SUZUKI); song = 0; song_clock = (float *)(tracks[0] + 0x120); wait(7);
+        SAY("the pause menu for 3 s"); pause(1); wait(3); pause(0); SAY("back"); wait(5);
+        SAY("out of the car and into the next, the song is at 20 s, and the game says so"); tune(0); wait(1); song = 20; tune("radio_wktt"); wait(8);
+        SAY("the names of songs off"); choose("Song names", 0); wait(.3); playing("radio_wktt", 100, OTHER); song = 0; wait(3); SAY("on"); choose("Song names", 1); wait(3);
+        tune(0); wait(.5); puts("END"); return 0; }
     if (!strcmp(argv[2], "lost")) { // the list of people isn't where it should be
         G64(0x099fb640) = 0; for (int i = 0; i < 12; i++) { SAY("line %d", i + 1); play(i % 4, i % 2 ? 2001 : 2002, 0); wait(.6); } wait(1.5);
         SAY("one more"); play(0, 2006, 0); wait(5); puts("END"); return 0; }

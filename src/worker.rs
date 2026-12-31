@@ -7,7 +7,10 @@ use std::time::{Duration, Instant};
 
 use windows_sys::Win32::Foundation::{ERROR_ALREADY_EXISTS, GetLastError, HMODULE};
 use windows_sys::Win32::Globalization::GetUserDefaultLocaleName;
-use windows_sys::Win32::System::LibraryLoader::{GetModuleFileNameW, GetModuleHandleW};
+use windows_sys::Win32::System::LibraryLoader::{
+    GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS, GET_MODULE_HANDLE_EX_FLAG_PIN, GetModuleFileNameW, GetModuleHandleExW,
+    GetModuleHandleW,
+};
 use windows_sys::Win32::System::Threading::CreateMutexW;
 use windows_sys::core::w;
 
@@ -17,9 +20,11 @@ use crate::ears::{Ears, Heard};
 use crate::game::{Game, Options};
 use crate::language::{self, Words};
 use crate::log::{self, log};
-use crate::menu::{self, Menu, Search};
+use crate::menu::{self, Menu, Own, Page, Search, Texts};
+use crate::pause::{self, Pause};
 use crate::screens::Playing;
 use crate::settings::{self, Draw, Settings, Watch, foreign};
+use crate::songs::{self, Names};
 use crate::stage::Want;
 use crate::street::{Screen, Street, bare};
 use crate::talk::{Book, Talk};
@@ -42,6 +47,8 @@ const NOTE: Duration = Duration::from_secs(9);
 /// to say that it isn't.
 const LOOK: Duration = Duration::from_secs(1);
 const LOOKS: u32 = 60;
+/// VISE can have its functions for the pause menu some time after the start.
+const GIVE_UP: Duration = Duration::from_secs(600);
 /// What is chosen there goes into the file once nothing has changed for this
 /// long.
 const SAVE: Duration = Duration::from_millis(500);
@@ -54,10 +61,17 @@ const DEAF: Duration = Duration::from_secs(4);
 const NO_SOUND: Duration = Duration::from_secs(10);
 /// Somebody in the street has said something by then.
 const SILENT: Duration = Duration::from_secs(300);
+/// How often we see what is chosen in the pause menu.
+const POLL: Duration = Duration::from_millis(100);
+/// How often we look at what the station plays while there's something to show for
+/// songs.
+const SONGS: Duration = Duration::from_millis(100);
 /// Tells the lines of the street from the clips of the library.
 const STREET: u32 = 1 << 31;
 /// Stands for the clip of what we have to say ourselves.
 const NOTICE: u32 = u32::MAX - 1;
+/// And this for a song.
+const SONG: u32 = u32::MAX - 2;
 /// So many of the game's own lines go into the log.
 const MOST: u32 = 600;
 /// How often we look for a radio close by.
@@ -97,8 +111,30 @@ fn systems_language() -> &'static str {
     language::of_a_locale(&String::from_utf16_lossy(&name[..(n - 1).max(0) as usize]))
 }
 
+/// Where our folder is: next to the .asi. VISE can watch its plugins for changes,
+/// and then it loads a copy out of a folder of its own.
+fn folder(asi: &Path) -> PathBuf {
+    let copied = asi.parent().filter(|parent| parent.file_name().is_some_and(|name| name == ".vise-hot"));
+    copied.unwrap_or(asi).with_file_name("SubtitlesPlus")
+}
+
+/// Keeps us loaded until the game ends, also if VISE lets go of its plugins sooner:
+/// our threads still run.
+fn stay(module: HMODULE) {
+    let mut same = std::ptr::null_mut();
+    // SAFETY: any address inside our own module says which one it is.
+    unsafe {
+        GetModuleHandleExW(
+            GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_PIN,
+            module as *const u16,
+            &mut same,
+        )
+    };
+}
+
 pub fn run(module: HMODULE) {
-    let dir = path_of(module).with_file_name("SubtitlesPlus");
+    stay(module);
+    let dir = folder(&path_of(module));
     // Without the folder, the log at least says so next to the .asi.
     let _ = log::open(&dir.join("SubtitlesPlus.log")) || log::open(&dir.with_extension("log"));
     log!("Subtitles Plus {}", env!("CARGO_PKG_VERSION"));
@@ -150,6 +186,14 @@ fn load(dir: &Path) -> Result<(Library, Talk), String> {
     Ok((library, Talk { street, police }))
 }
 
+fn load_songs(dir: &Path) -> Names {
+    let text = std::fs::read_to_string(dir.join("songs.txt")).unwrap_or_else(|e| {
+        log!("SubtitlesPlus\\songs.txt: {e}. So songs have no names");
+        String::new()
+    });
+    Names::read(&text, &dir.join("lyrics"))
+}
+
 fn work(module: usize, dir: &Path) {
     let file = settings::place(dir);
     let mut watch = Watch::new(&file);
@@ -183,6 +227,8 @@ fn work(module: usize, dir: &Path) {
         library.fingerprints()
     );
     log!("{} clips of people in the street, {} of the police radio", talk.street.clips(), talk.police.clips());
+    let songs = load_songs(dir);
+    log!("{} songs, and {} lyrics files of yours", songs.len(), songs.files());
     let words = Words::english(library.clone(), talk.clone());
     // They live as long as the game does.
     let ears: &'static Ears = Box::leak(Box::new(Ears::new(library, talk)));
@@ -203,6 +249,12 @@ fn work(module: usize, dir: &Path) {
         menu: None,
         look: Some(Instant::now()),
         looks: 0,
+        pause: None,
+        look_for_pause: Some(Instant::now()),
+        polled: None,
+        texts: Texts::default(),
+        stale: false,
+        own: Own::default(),
         unsaved: Vec::new(),
         save: None,
         ears,
@@ -213,6 +265,9 @@ fn work(module: usize, dir: &Path) {
         game,
         director: Director::default(),
         street: Street::default(),
+        songs,
+        song: songs::Follower::default(),
+        looked_at_songs: None,
         started: Instant::now(),
         videos: false,
         hook: Hook::Absent,
@@ -260,6 +315,16 @@ struct Worker {
     /// When to look for that menu, if we still have to, and how often we have.
     look: Option<Instant>,
     looks: u32,
+    /// The one in the game's pause menu, until when we look for that, and when we
+    /// last saw what is chosen there.
+    pause: Option<Pause>,
+    look_for_pause: Option<Instant>,
+    polled: Option<Instant>,
+    /// What both say, and whether the second still says it in another language.
+    texts: Texts,
+    stale: bool,
+    /// What there was before a preset.
+    own: Own,
     /// What has been chosen there and isn't in the file yet, and when to save.
     unsaved: Vec<&'static str>,
     save: Option<Instant>,
@@ -275,6 +340,10 @@ struct Worker {
     game: Game,
     director: Director,
     street: Street,
+    /// The songs we know, and those that play.
+    songs: Names,
+    song: songs::Follower,
+    looked_at_songs: Option<Instant>,
     started: Instant,
     /// We follow the videos, or have given up on that.
     videos: bool,
@@ -309,9 +378,9 @@ impl Worker {
         loop {
             self.find_the_videos();
             self.find_a_screen();
+            self.follow_the_language();
             self.follow_the_menu(Instant::now());
             self.follow_the_file(Instant::now());
-            self.follow_the_language();
             self.tick(Instant::now());
             std::thread::sleep(TICK);
         }
@@ -333,7 +402,7 @@ impl Worker {
         if self.look.is_some_and(|due| now >= due) {
             self.looks += 1;
             self.look = None;
-            match menu::find(&self.settings) {
+            match menu::find(&self.settings, &self.texts) {
                 Search::Absent => {
                     self.look = Some(now + LOOK);
                     if self.looks == LOOKS {
@@ -354,8 +423,25 @@ impl Worker {
                 }
             }
         }
-        let changed = self.menu.as_ref().map(|menu| menu.changes(&mut self.settings));
-        for key in changed.unwrap_or_default() {
+        self.look_for_the_pause_menu(now);
+        // What is chosen on one page shows on the other, too.
+        let mut changed = Vec::new();
+        let mut before = self.settings;
+        if let Some(menu) = &self.menu {
+            changed = menu::changes(menu, &mut self.settings, &mut self.own);
+            if let Some(pause) = self.pause.as_ref().filter(|_| !changed.is_empty()) {
+                menu::follow(pause, &before, &self.settings);
+            }
+        }
+        if let Some(pause) = self.pause.as_ref().filter(|_| passed(&mut self.polled, now, POLL)) {
+            before = self.settings;
+            let more = menu::changes(pause, &mut self.settings, &mut self.own);
+            if let Some(menu) = self.menu.as_ref().filter(|_| !more.is_empty()) {
+                menu::follow(menu, &before, &self.settings);
+            }
+            changed.extend(more);
+        }
+        for key in changed {
             stage().renamed |= matches!(key, "names" | "name_colors" | "foreign_languages");
             if !self.unsaved.contains(&key) {
                 self.unsaved.push(key);
@@ -378,6 +464,33 @@ impl Worker {
         }
     }
 
+    /// Puts our page into the game's pause menu as soon as VISE can do that.
+    fn look_for_the_pause_menu(&mut self, now: Instant) {
+        if let Some(pause) = self.pause.as_mut().filter(|_| self.stale && now >= self.look_for_pause.unwrap_or(now)) {
+            self.stale = !pause.say(&self.settings, &self.texts);
+            self.look_for_pause = Some(now + LOOK);
+        }
+        if self.pause.is_some() || self.look_for_pause.is_none_or(|due| now < due) {
+            return;
+        }
+        let late = self.started.elapsed() > GIVE_UP;
+        self.look_for_pause = (!late).then_some(now + LOOK);
+        match Pause::find(&self.settings, &self.texts) {
+            pause::Search::Absent if late => {
+                log!("No page in the game's pause menu: that takes VISE 1.2 or later");
+            }
+            pause::Search::Refused(why) if late => log!("VISE doesn't take our page into the pause menu ({why})"),
+            pause::Search::Found(pause, missing) => {
+                self.pause = Some(pause);
+                log!("The pause menu has a page for Subtitles Plus now, under VISE Plugins");
+                if missing > 0 {
+                    log!("It couldn't take {missing} of the settings");
+                }
+            }
+            _ => {}
+        }
+    }
+
     /// Takes over what somebody has changed in the file, by hand or from the
     /// menu of another mod. What was chosen in VISE's menu and isn't in there
     /// yet counts for more.
@@ -393,9 +506,8 @@ impl Worker {
         wrong.iter().for_each(|w| log!("SubtitlesPlus.ini, {w}"));
         self.unsaved.iter().for_each(|key| settings.set(key, self.settings.get(key)));
         let before = std::mem::replace(&mut self.settings, settings);
-        if let Some(menu) = &self.menu {
-            menu.follow(&before, &settings);
-        }
+        let pages = [self.menu.as_ref().map(|m| m as &dyn Page), self.pause.as_ref().map(|p| p as &dyn Page)];
+        pages.into_iter().flatten().for_each(|page| menu::follow(page, &before, &settings));
         let changed: Vec<_> = menu::keys().filter(|key| settings.get(key) != before.get(key)).collect();
         if !changed.is_empty() {
             stage().renamed |= changed.iter().any(|key| matches!(*key, "names" | "name_colors" | "foreign_languages"));
@@ -433,6 +545,16 @@ impl Worker {
             self.language = 0;
         }
         log!("Subtitles are in {}, {from}", self.words[self.language].0);
+        // The menu speaks it, too.
+        if self.texts != self.words[self.language].1.menu {
+            self.texts = self.words[self.language].1.menu.clone();
+            self.stale = true;
+            if self.menu.is_some()
+                && let Search::Found(menu, _) = menu::find(&self.settings, &self.texts)
+            {
+                self.menu = Some(menu);
+            }
+        }
         stage().renamed = true;
     }
 
@@ -500,7 +622,9 @@ impl Worker {
         if let Some(near) = around {
             radio = Radio { on: true, station: Some(near.name), away: Some(near.meters), ..Radio::default() };
         }
-        if radio.on && (Director::needs_proof(library, &heard) || self.diary.asks(now, &heard)) {
+        let songs = (self.settings.song_names || self.settings.lyrics) && passed(&mut self.looked_at_songs, now, SONGS);
+        let fresh = radio.on && (Director::needs_proof(library, &heard) || self.diary.asks(now, &heard) || songs);
+        if fresh {
             radio.tracks = around.map_or_else(|| self.game.tracks(), |near| Game::tracks_of(near.station));
             self.diary.tracks(now, library, &radio);
         }
@@ -513,6 +637,7 @@ impl Worker {
         for (key, ms) in went_up {
             let from = match key.0 {
                 THEIRS => From::Video,
+                SONG | NOTICE => continue,
                 what if what & STREET != 0 && self.street.shown(what & !STREET, ms) => From::Police,
                 what if what & STREET != 0 => From::Street,
                 clip if library.clips[clip as usize].kind.is_video() => From::Video,
@@ -600,6 +725,7 @@ impl Worker {
             })
             .collect();
         self.follow_the_street(now, &view, theirs, names, &mut want);
+        self.follow_the_songs(now, &view, fresh, &mut want);
         self.mind_the_silence(now, &view);
         self.say(now, &view, &mut want);
         if !view.paused {
@@ -681,6 +807,26 @@ impl Worker {
                 until: *until,
             }));
         }
+    }
+
+    /// Adds the name of a song that begins, and its words, if there's room.
+    fn follow_the_songs(&mut self, now: Instant, view: &View, fresh: bool, want: &mut Vec<Want>) {
+        if view.paused {
+            return self.song.wait(now);
+        }
+        let aside = view.game_line && self.settings.hide_for_game_lines;
+        let room = if view.playing && view.subtitles && !aside { AT_ONCE.saturating_sub(want.len()) } else { 0 };
+        let lines = self.song.step(&self.settings, now, &self.songs, &view.radio, fresh, room);
+        want.extend(lines.into_iter().map(|line| Want {
+            key: (SONG, line.number),
+            name: None,
+            color: None,
+            above: line.name.then(|| line.text.clone()),
+            text: if line.name { String::new() } else { line.text },
+            since: line.since,
+            until: line.until,
+        }));
+        self.song.notes.drain(..).for_each(|note| log!("{note}"));
     }
 
     /// Adds what people around the player and the police radio say, if there's

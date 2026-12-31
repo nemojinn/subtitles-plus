@@ -20,9 +20,9 @@ The full list is in the [changelog](CHANGELOG.md).
 
 ## Features
 
-- **Radio and podcasts:** all 20 podcast episodes, talk shows, DJs, jingles, news and ads.
+- **Radio and podcasts:** all 20 podcast episodes, talk shows, DJs, jingles, news and ads, and the name of each song when it starts.
 - **TV and phone:** 234 videos, with the ones on Snapmatic and Weazel News. Shows in another language get subtitles in yours.
-- **Street:** passers-by, clerks, gangs, the police, Jason and Lucia.
+- **Street:** passers-by, clerks, gangs, the police, Jason and Lucia, and the announcements on buses, trains and at the hospital.
 - **Police radio:** over a million calls from dispatch, helicopters and officers.
 - **[Its own menu](#settings):** switch each kind of subtitle on or off in the game, and set how near people and TVs have to be.
 - **Looks like the game:** same subtitle box, same size, and the speaker's name where it's known. What the game already shows never comes up twice.
@@ -40,7 +40,7 @@ That's how much of the text is translated. What isn't shows in English.
 
 The mod follows the game's language. You can also pick one in the menu. When somebody on the radio or TV speaks Spanish, you see the Spanish in grey and what it means underneath. [The menu](#settings) can show only one of the two. In the Spanish version they keep their original words.
 
-Song lyrics aren't included. Most of the street lines were transcribed by a machine, so expect a wrong word now and then. Most of the Spanish was translated by an AI, and not all of it has been checked, the French is a first version completed by an AI, most of the Portuguese was made with the help of an AI, and [corrections are welcome](#help-improve-the-mod).
+Song lyrics aren't included, but the mod can show [your own](#your-own-lyrics). Most of the street lines were transcribed by a machine, so expect a wrong word now and then. Most of the Spanish was translated by an AI, and not all of it has been checked, the French is a first version completed by an AI, most of the Portuguese was made with the help of an AI, and [corrections are welcome](#help-improve-the-mod).
 
 ### Future languages
 
@@ -89,12 +89,14 @@ To uninstall, run `Uninstall.cmd` (on Linux `./install.sh --uninstall`) or delet
 
 ## Settings
 
-The mod has its own page in VISE's menu, where you can switch each kind of subtitle on or off: podcasts, talk shows, DJs, jingles, news, ads, TV, phone videos, people in the street, police radio and radios around you.
+The mod has its own page in the pause menu, where you can switch each kind of subtitle on or off: podcasts, talk shows, DJs, jingles, news, ads, song names, TV, phone videos, people in the street, police radio and radios around you.
 
-1. In the game, press F4 or Insert to open VISE's menu.
-2. Go to **Extensions & Custom Menus**, then **Subtitles Plus**.
+- **In the pause menu**, with VISE 1.2 or later: go to **VISE Plugins**, then **Subtitles Plus**.
+- **In VISE's menu**, with any version: press F4 or Insert, then go to **Extensions & Custom Menus** and **Subtitles Plus**.
 
 ![The way to the Subtitles Plus page in VISE's menu](images/menu.png)
+
+Both have the same settings, in the language of the subtitles. **Preset** changes several at once: Calm has no street, police radio, ads or jingles, Normal is how the mod comes, and Everything also shows what is farther away. Custom is your own mix.
 
 **Foreign languages** decides what you see when somebody speaks another language: both (the original in grey, the translation underneath), the original only, or the translation only. For now it works for Spanish on the radio and TV, like Cocoteo FM or the shows on Megamundo. Lines that mix both languages stay as they are said.
 
@@ -107,6 +109,10 @@ Changes work right away. The same settings are in `SubtitlesPlus\SubtitlesPlus.i
 **In the game's own settings:** with [Native Settings](https://gitlab.com/rdtg/native-settings) 0.2.2 or later you can have them there as well. Close the game, move `SubtitlesPlus.ini` one folder up, next to `SubtitlesPlus.asi`, and only then copy the section from `NativeSettings-SubtitlesPlus.xml` into your `NativeSettings.xml`, the way the first lines of that file say. Both menus share the same settings: what you change in one shows in the other. With VISE 1.2.1, Native Settings 0.2.2 needs a fix that isn't out yet.
 
 To keep the screen calm, TVs and people only count within 4 meters. The police, Jason, Lucia and anybody who shouts count from 8, and megaphones from anywhere. A radio around you, like the one in a safehouse, counts within 8 meters and while your own is off. The radios of other cars never count. Want more on the screen? Raise the street distance and the TV distance, up to 100 meters. Want less? Switch off People in the street or Police radio. Do subtitles stay too long when you walk or drive away? Set a cutoff in meters for TVs, people, shouts or the police radio.
+
+### Your own lyrics
+
+The mod can show the words of a song if you have an `.lrc` file for it, the kind that many music players use. It comes with none. Put the file into `SubtitlesPlus\lyrics` and name it after the song, like `Artist - Song.lrc` or just `Song.lrc`. The names of all the songs are in `SubtitlesPlus\songs.txt`.
 
 ## Building
 

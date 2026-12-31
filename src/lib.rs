@@ -8,9 +8,10 @@
 //! the people around and the police radio, once it has found out who says it and
 //! how far away they are. `stage` puts all of it in the game's own subtitle box,
 //! through ViceHook (`vicehook`), or in a window (`window`) if that isn't there.
-//! `clips` and `talk` are the text, `language` puts another one in its place, and `game` is everything read from the
-//! game's memory. `settings` is SubtitlesPlus.ini, and `menu` the page that changes
-//! it from inside the game.
+//! `clips` and `talk` are the text, `language` puts another one in its place,
+//! `songs` has the names of the songs, and `game` is everything read from the
+//! game's memory. `settings` is SubtitlesPlus.ini, `menu` the page that changes
+//! it from inside the game, and `pause` the same page in the game's pause menu.
 
 #![cfg_attr(not(windows), allow(dead_code))]
 
@@ -28,8 +29,10 @@ mod log;
 mod mem;
 mod menu;
 mod paint;
+mod pause;
 mod screens;
 mod settings;
+mod songs;
 mod stage;
 mod street;
 mod talk;

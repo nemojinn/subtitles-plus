@@ -15,6 +15,9 @@ const RADIO_PACKET_MS: u32 = 30;
 pub const RADIO: u32 = 1 << 31;
 /// Text that is longer than this doesn't fit on screen in one piece.
 const FITS: usize = 104;
+/// The lines of street.txt that come out of the speakers of buses, trains,
+/// stations and other public places.
+const ANNOUNCED: std::ops::RangeInclusive<u32> = 407_363..=407_577;
 /// The next piece comes up this long before its first word, in ms.
 const LEAD: u32 = 100;
 
@@ -36,6 +39,8 @@ pub enum Voice {
     /// ever say over the radio.
     Caller,
     Crew,
+    /// Nobody in person: an announcement in a bus, a station, a hospital.
+    Announcement,
 }
 
 impl Voice {
@@ -167,6 +172,7 @@ impl Talk {
             (7, true) => Voice::Helicopter,
             (6, false) => Voice::Caller,
             (7, false) => Voice::Crew,
+            (0, false) if ANNOUNCED.contains(&self.clip(clip)[1]) => Voice::Announcement,
             _ => Voice::Anyone,
         }
     }

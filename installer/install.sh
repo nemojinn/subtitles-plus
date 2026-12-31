@@ -3,7 +3,7 @@
 # or Wine, like PengVIn. Finds VISE by its vise_core.dll.
 #   ./install.sh [--uninstall] [folder of your launcher]
 set -u
-version=1.3.0
+version=1.4.0
 package=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/plugins
 if [ -t 1 ]; then c=$'\e[96m' y=$'\e[93m' g=$'\e[92m' r=$'\e[91m' w=$'\e[97m' d=$'\e[90m' n=$'\e[0m'; else c= y= g= r= w= d= n=; fi
 stop() { printf '\n  %sX%s %s\n' "$r" "$n" "$1"; exit 1; }

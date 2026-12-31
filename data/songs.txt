@@ -1,0 +1,803 @@
+# Subtitles Plus: the songs on GTA VI's radio.
+#
+# Each line is the number that the game has for a song, a tab, its name, a tab and the artist.
+019de834	Talk Talk	Talk Talk
+01d2406f	Outside	Cardi B
+01d27f0a	Wild Heart	Stevie Nicks
+01f92a23	Got My Mojo Working	Muddy Waters
+02365c29	The Unforgettable Fire	U2
+029e790f	Suzuki	Fuerza Regida
+02b0902b	Pumped Up Kicks	Foster the People
+02c6dcb0	Symphony Of Destruction	Megadeth
+03939be8	Accuse	Alaska
+03a5cfd1	Mr. Groove	Euge Groove
+03d34685	Words	Missing Persons
+04318fe4	Master Of Puppets	Metallica
+044faa75	Right Down The Line	Gerry Rafferty
+04bb8ab9	Whatup	Domi & JD Beck
+04c3615c	We Rock	Dio
+052da8ea	Rhyno	Travis Scott
+0542af8d	FTH	Real Dimez
+059fddd8	DJ Got Us Fallin' in Love	Usher ft. Pitbull
+05e43fa4	T' Materiaal	Don Melody Club
+05f3a07e	Go Insane	Lindsey Buckingham
+061d4a50	Scrunch	The Brecker Brothers
+06dc3d0a	I'm A Man	Bo Diddley
+06f77d45	Walk Softly on This Heart of Mine	The Kentucky Headhunters
+0757968f	Ou Paka Fè Sa	DJPlatinumd
+076a49f6	Smile	Jamiroquai
+07e505f7	Silk	Silk
+08331b18	Storm I	GENER8ION & Yung Lean
+08442ca5	Stranger In My House	Ronnie Milsap
+086492f0	Hard Out Here	Three 6 Mafia ft. Paula Campbell
+08b870e2	Rooms On Fire	Stevie Nicks
+08c40c3e	Count Up	Gunna
+08d6db39	Da Baddest Bitch	Trina
+08e680f7	Time Limit	Casiopea
+08eb89b3	X	Jhayco
+08fedc02	Imagination	Belouis Some
+091d442d	Big Mama	Latto
+09535341	Need a Little Time Off	David Allan Coe
+0a612c0a	Think Twice (Remix)	Gilles Peterson's Havana Cultura Band ft. Danay & Carina
+0a66b474	Rock the Casbah	The Clash
+0ac94804	Dum, Dumb, and Dumber	Lil Baby, Young Thug & Future
+0b039ce8	Talking In Your Sleep	The Romantics
+0b1f7971	Sin Dormir	Slow Jamz
+0b470fd0	Inner Light	Elderbrook & Bob Moses
+0ba128bc	All da Smoke	Future & Young Thug
+0bd12334	Mysery	Miles Davis
+0c3297e4	Soak City	310babii, Blueface, Tyga, BlueBucksClan & OhGeesy
+0c449d8d	Slow Jam	Midnight Star
+0dacaafe	Flower in a Hurricane	Justice ft. Tame Impala, SZA, King Gizzard & the Lizard Wizard
+0de05b49	Dr. Feelgood	Mötley Crüe
+100adc37	Go Easy	Dua Lipa
+10acab71	Hold Tight	Change
+10dc22ed	Someone To Give My Love To	Johnny Paycheck
+11bdb571	Rye Lane Shuffle	Moses Boyd
+11d27de9	It's Goin' Down	Yung Joc ft. Nitti
+1286ba99	Rebelión	Joe Arroyo y La Verdad
+12ae9466	Overpowered	Róisín Murphy
+12cdf93e	Rhythm of the Night	Michael Bibi
+12dce94a	Drive	The Cars
+131fdb55	Super Gremlin	Kodak Black
+1372fbca	Kanpe Devan'm	5lan ft. TonyMix
+13c736ee	Playa Rosa	Alex Frankel
+14481456	Gass	Nemzzz ft. Travis Scott
+14635339	Crime Pays	Hall & Oates
+14ca2239	Valdez In The Country	Donny Hathaway
+150d8c75	Whip	Moses Yoofee Trio
+1529e094	Guantanamera	Wyclef Jean ft. Lauryn Hill, Celia Cruz & Jeni Fujita
+156882ba	Tojono	Kokoroko
+16046d21	Breaking Point	David Sanborn
+161c3d92	Holidae In	Chingy ft. Ludacris & Snoop Dogg
+16697548	Mystery Of Raw	Michael Bibi & Kettama
+17b88bb5	Love Is Alive	The Judds
+17ba26a5	Otra Noche en Miami	Bad Bunny
+17c56d85	Name And Number	Curiosity Killed the Cat
+17e5a191	Si Phan Don Lovers Rock	Srirajah Sound System ft. Molam Inteng Keawbuala
+18192260	Trouble	Lindsey Buckingham
+1857b393	Bigger	Burna Boy
+1931752e	Haitian Scarface	Kodak Black
+19478aff	Bad and Boujee	Migos ft. Lil Uzi Vert
+1996bb0c	Do It	Underscores
+19b5fc7f	Japan Greatly	Izco ft. Reek0 & S.I
+19dfcadd	Forever More	Moloko
+1a27073c	No Me Busques	Omar Apollo
+1a455252	Hungry Child	Hot Chip
+1a6fa8b2	Mr. Cop	Gregory Isaacs
+1a8afafc	Haiti	John Wicks ft. Kodak Black
+1ad1fc55	Bridge To Your Heart	Wax
+1b4e281e	Good 4 U	Olivia Rodrigo
+1b52f4da	People Watching	Sam Fender
+1b897d58	Fast Emotion	Zara Larsson
+1b8b85ad	Erlkönig	Schubert
+1bbf48d2	Thanks to the Cathouse	Waylon Jennings
+1c0ea50d	Soy Guajiro	Willy Chirino
+1c4fd3cc	Here We Go Again!	Portrait
+1c5fa59e	Run No More	Hugh Masekela
+1d1b311b	Love Like This	Faith Evans
+1d4ac79a	No Letting Go	Wayne Wonder
+1d81d1ed	I'm Broken	Pantera
+1dbf5986	Last Night	Carlita & Bakar
+1dddf753	Messiah: I Know That My Redeemer Liveth	Handel
+1e40d7d1	Bulletproof Ski Mask	Real Dimez ft. DWNPLY
+1e6557eb	Sweet Like Candy	Camila Cabello
+1e91087b	I'm So Sorry	Carroll Thompson
+1e94069e	Betcha Don't Know	Najee
+1ee57437	One of Them Ones	Mustard ft. Quavo & Rob49
+1f47ae54	Yonder Wall	Freddie King
+202d908d	Dub Inspector	Adrian Sherwood
+2039a826	Ice Pick	Albert Collins
+2054bd84	Me and My Chauffeur	Memphis Minnie & Little Walter
+207ca455	Don't Send Me Away	Garfield Fleming
+20da9fb6	Just Like Paradise	David Lee Roth
+2102ecde	Wakin Up Flex	Young Thug ft. Metro Boomin
+21241bc8	But I Think It's A Dream	Captain & Tennille
+2147ebb3	Bitch I'm Me	Brisco
+21db5b22	Sinfonia concertante	Mozart
+21e77ca1	Stranger	Stephen Stills
+21f2c311	There is Only Us	Favored Nations
+22058123	She Make It Clap	Soulja Boy ft. French Montana
+2225bf69	Power	Marcus Miller
+2260f0a8	Rhythm Of Love	Yes
+22aa6060	One Scotch, One Bourbon, One Beer	Champion Jack Dupree
+22ce12a3	Nokia	Drake
+22f53038	All By Myself	Eric Carmen
+230e1dec	Floral	Skream
+231487f3	Monroe	Mount Kimbie
+23537fae	Persuasive	Doechii & SZA
+236a5140	All U Writers	!!! (Chk Chk Chk)
+238b22e6	I'm in Luv	T-Pain ft. Mike Jones
+239e6948	Too Close	Next
+2435c686	Pedro Navaja	Willie Colón & Rubén Blades
+2456bb77	If You Leave	Orchestral Manoeuvres in the Dark
+25bc582e	Stop The World And Let Me Off	Merle Haggard
+25c97ac7	Mariposas en el Estómago	Rainao & El Laberinto del Coco
+25d709b6	Girl	Myke Towers
+2605a362	Seek & Destroy	Metallica
+26092388	Cool Kids	Echosmith
+2627edbe	Tonight, Tonight, Tonight	Genesis
+27442107	Wassup Gway	Famous Sally & YB
+277e1c43	BAND4BAND	Central Cee ft. Lil Baby
+27ec3bea	Nocturnes: Fêtes	Debussy
+28bace54	Sicko Mode	Travis Scott ft. Drake
+28f70085	Goro City	Manu Dibango
+29054e0d	If You Love Somebody Set Them Free	Sting
+2938ad71	Hurt So Good	Susan Cadogan
+294fc948	Heartbeat	Red 7
+29a55305	I Guess That's Why They Call It The Blues	Elton John
+29cc937a	Tranble	Roody Roodboy
+29ebf133	Bring Me Down	Fred again.. & Jesse Rutherford
+29fecb09	Jessica	Michaël Brun, J Balvin & Saint Jhn ft. J. Perry & Charly Black
+2a54c716	La Cartera	Orquesta Harlow ft. Junior González
+2a960d3b	Intimate Connection	Kleeer
+2acf5947	Be Her	Ella Langley
+2b42b8a8	Dummy	Key Glock
+2cc8aec9	Birthday Sex	Jeremih
+2cd0cfc3	Panama	Van Halen
+2d0acf30	Shay'sana	DJ Lag & Robot Boii ft. Kamo Mphela
+2d1ec1dc	Alone	Heart
+2d5e5d0e	La Mamá de la Mamá	El Alfa, El Cherry Scom & CJ
+2dd6e9ea	Tell Me	Groove Theory
+2e2e5a90	The Attention Deficit Track	Skream & Jackmaster
+2e786dc5	I've Been Down	Hank Williams Jr.
+2eda759c	Lovin' Every Minute Of It	Loverboy
+2ee30221	Dior	Pop Smoke
+2f224852	Power Trip	Jennie
+2f5075dd	Had A Dad	Jane's Addiction
+2faf3f40	Dimples	John Lee Hooker
+2faf7ab4	Living On A Thin Line	The Kinks
+2fb8a693	Break My Stride	Matthew Wilder
+300d5c9b	We Don't Have To Take Our Clothes Off	Jermaine Stewart
+300e6594	Body Rock	PAWSA
+301cbd03	Abu Simbel	WhoMadeWho & Rampa
+30a92124	Crosswind	Billy Cobham
+30dd1e73	Kiss The Bride	Elton John
+3101a10b	When You're in Love with a Beautiful Woman	Dr. Hook
+3121af73	Silk	Fuse One
+312d3529	Your Sweetness Is My Weakness	Barry White
+31721604	Xanny Family	Future
+31b5e591	Ain't the Time	Queen Yahna
+31f3af7e	Coming Back To Life	Aline Umber & Maxime DB ft. André Baum
+324251c9	Hustlin'	Rick Ross
+32e0742b	Brokey	Latto
+337da4c8	Love Sex Magic	Ciara ft. Justin Timberlake
+3404c3b0	Hoochie Coochie	Sexyy Red
+3424e3b2	Oyster	Chloe Moriondo
+34674773	Unwritten	Natasha Bedingfield
+347109f4	Milandu Bhe	DJ Moruti
+34bb62a1	Tomorrow	Ntombi Ndaba
+3546228f	Funky Sea, Funky Dew	The Brecker Brothers
+356943c2	Que Viva Changó	Willy Chirino & Albita Rodríguez
+35a4f059	Magic Gouyad 6	R Dydy
+35a6f536	Last Thing You Need	Morgan Wallen
+368bc64d	Shakedown	Bob Seger
+36a3d795	La valse	Ravel
+37153765	Are You Ready	Carimi
+372714e5	Move Your Body	Xpansions
+37501b2c	The Damage You've Done	Tom Petty and the Heartbreakers
+377e4375	Caught You In A Lie	Louisa Mark
+37d77d71	No Flockin'	Kodak Black
+3802025f	La Hija De Lola	Charlie Palmieri
+3871cf7a	The Fireman	George Strait
+388d0d59	Rebirth of Slick (Cool Like Dat)	Digable Planets
+396d1150	I Am The Law	Anthrax
+3a1145f1	Prove It To You	Brittany Howard
+3a248e81	Les Manziel	Wim Damri
+3a4710ae	Valerie	Steve Winwood
+3aa3fca4	Georgy Porgy	Toto
+3ac5ed7b	Louisiana Saturday Night	Mel McDaniel
+3b0298ea	Emerge	Fischerspooner
+3b0774a7	Fantastic Man	William Onyeabor
+3b2670cd	Friends	Justin Bieber & BloodPop
+3b4feecf	Damn It Feels Good to Be a Gangsta	Geto Boys
+3bc56d17	Back On The Road	Icewear Vezzo
+3c4e116f	Can't You See	Total ft. The Notorious B.I.G.
+3c788e76	Pickup Man	Joe Diffie
+3d6dec6e	Earthquake	Jisoo
+3df8b3c8	300 Blackout	Kodak Black
+3e4dbda4	Got Me Under Pressure	ZZ Top
+3e544731	State Of Independence	Donna Summer
+3ea777c5	Koul Non	King Posse
+3ee071c2	Keep On Dancing	Kiki Gyan
+3f0fdc0a	Bemba Colorá	Celia Cruz
+3f63dbba	Descarga Cubana	Cachao
+3fde28e0	2 Phones	Kevin Gates
+3ff3fa75	Rotten To The Core	Overkill
+4005efa9	Vibin' with the Dimez	Real Dimez
+4007c34a	A Good Heart	Feargal Sharkey
+40389bb2	Atmosphere Strut	Cloud One
+40ba755c	On The Hotline	Pretty Ricky
+413bd86a	Pop Bottles	Birdman ft. Lil Wayne
+418f52f8	Lips Like Sugar	Echo & The Bunnymen
+41cf086d	Ques Es Lo que Hare para Amarte	Luis Antonio Díaz & Solbanda
+42885135	Stupid Girl	Trevor M. Simpson & Hi Lo Singers
+42991879	Home Now	Aline Umber, Krol & Tillman Ostendarp
+42a5fd7e	Overtown Lights	Stanley Clarke
+43403c30	Jump Into The Fire	Harry Nilsson
+43f751e6	Positive	Jamback
+44a46924	Dream Weaver	Gary Wright
+44bb0706	Fastlove	George Michael
+44d090fd	Addicted	Larry Latenight
+45b8b1c7	Tu Me Touches	T-VICE
+45cea6e2	Candy	Mandy Moore
+45d29468	Tvoj Svijet	Brazil
+46aa5a48	Ride Like The Wind	Christopher Cross
+48895a0d	North American Scum	LCD Soundsystem
+495fa0b8	Mutual Death Warrant	Power Trip
+4a2bac4d	I'm a Monster	Atl Jacob
+4a8a0022	Dr. Beat	Gloria Estefan & Miami Sound Machine
+4af87e5a	Dance With Me	112
+4b085e64	Friend Do Remix	Belly Gang Kushington ft. YKNIECE
+4b18c808	Infatuation	Rod Stewart
+4b7c7484	Silly Games	Janet Kay
+4ba0feef	That's It	Yung Lean ft. Future & Metro Boomin
+4c24138e	Shorty Wanna Ride	Young Buck
+4c4b96fe	Contest	Travis Scott & SoFaygo
+4c524b6e	Where The Party At	Jagged Edge ft. Nelly
+4de49e49	Llorarás	Oscar D'León
+4dffb655	Mr Pot Scraper	Bossman Dlow
+4e6fa284	Lemon	U2
+4eaf720e	Yawa	Fireboy DML
+4ee823c1	Samurai Samba (House Mix)	Jazztronik
+4fbdbfa7	Whip Appeal	Babyface
+511a4593	Freaky Girl	Gucci Mane
+51217220	Cola	CamelPhat & Elderbrook
+51673eef	The Conversation	Hank Williams Jr. & Waylon Jennings
+533cc75f	Cookin	21 Savage, Metro Boomin & Future
+535b741b	After the Love Is Gone	Earth, Wind & Fire
+54090fa5	Fresh From Head To Toe	Billy Blue
+541ce3d6	What You Waiting For?	Gwen Stefani
+5437e997	Sexy Magic	CA7RIEL & Paco Amoroso, PinkPantheress, Fred Again.., Etienne de Crécy
+545b8df9	RCKSTRLIVING	HXG ft. Tana & Quavo
+54fdc7ce	No Lie	2 Chainz ft. Drake
+5596962e	Mi Tierra	Gloria Estefan
+55a29287	Green Light	Lorde
+55d0c8be	Find Your Way Back	Jefferson Starship
+55db64e1	School Days	Stanley Clarke & George Duke
+56131052	Solid	Ashford & Simpson
+562b6808	The Flame	Cheap Trick
+56a803fe	Sarama	Oumou Sangaré
+56c6dc30	Overnite	Scritti Politti
+578286a9	Pound Town	Sexyy Red & Tay Keith
+586b12c3	Joha	Asake
+58752922	Vanity Kills	ABC
+58bdf58b	Si Es Trucho Es Trucho	Axel Rulay, Farruko & El Alfa
+59135a46	7.62 God	Pooh Shiesty
+5928389c	Geburt Einer Nation	Laibach
+5929ef9d	Lola	Heinz Rudolf Kunze
+592ed343	Push It	Rick Ross
+5aab0ec5	We On This Ride	Chris Stassy
+5b98da0c	The Church (Remix)	Rampa, DJ Lag & Palms Trax
+5c0c3137	Rake It Up	Yo Gotti ft. Nicki Minaj
+5c288cfb	Walking In The Rain	Phuong Thanh
+5c52c722	Go Shorty	Latto ft. Flo Milli
+5c9a1e5b	Slope (VIP)	Facta ft. Warrior Queen & Killa P
+5d0ecf84	Mass in B Minor: Sanctus	Bach
+5d1c4c4e	Flesh For Fantasy	Billy Idol
+5d7014e1	El Makinon	Karol G & Mariah Angeliq
+5dba0559	Dumbai	CA7RIEL & Paco Amoroso
+5dcd93e1	Rhinestone Cowboy	Glen Campbell
+5e51c47e	Hard To Say I'm Sorry	Chicago
+5e7a66c9	Hot Together	The Pointer Sisters
+5ebec62e	Hold On, We're Going Home	Drake
+5ed5b4de	Midnight Sun	Zara Larsson ft. PinkPantheress
+5f1bdc4b	The Wild One, Forever	Tom Petty and the Heartbreakers
+5f1c8a2a	Didn't It Rain	Sister Rosetta Tharpe ft. Marie Knight & Sam Price Trio
+5fc440d0	Burning Jungle	Ofege
+6045090e	All Out Of Love	Air Supply
+6085edfc	Optimistic	Sounds of Blackness
+60fa4698	Blowin' Smoke	BADBADNOTGOOD ft. Randy Brecker
+60fcfdf8	I Didn't Mean To Turn You On	Robert Palmer
+61329fb5	Bonded By Blood	Exodus
+62418565	One Night/All Night	Justice & Tame Impala
+625cdcfa	Searching	Change
+62e35cf2	Is There Any Way	Jessi Colter
+632681d9	Wildflowers	Tom Petty and the Heartbreakers
+636dd3a0	Hammer To Fall	Queen
+63bf934a	Runaway	Bon Jovi
+6428bfa2	Everybody Have Fun Tonight	Wang Chung
+647706a7	Ligia Elena	Willie Colón & Rubén Blades
+649da73b	Slow Down	Loose Ends
+65389468	Government	Balcony Mix Africa ft. Major League DJz, Focalistic, Lady du, LuuDaDeejay & Aunty Gelato
+65dbb0cb	Hey Mr. D.J.	Zhané
+66508fe8	Seen It All	Jeezy ft. Jaÿ-Z
+665110f6	No Sucker	Lil Baby & Moneybagg Yo
+66e0c532	Steamy Windows	Tina Turner
+67400bd6	Steppin' Out	Joe Jackson
+67466a4f	Raining Blood	Slayer
+674a7b81	Around The World	Daft Punk
+67732f03	Bills Paid	DJ Khaled ft. Latto & City Girls
+679e284e	Fake	Alexander O'Neal
+67b48686	Ola Auta Pou Fovamai	Alkistis Protopsalti
+67fb7119	People Are People	Depeche Mode
+682cadf9	Handcuffs	Parliament
+687519a5	EoO	Bad Bunny
+68814edf	The Way It Is	Bruce Hornsby and the Range
+689c6275	Looking For A New Love	Jody Watley
+69074e2e	Money For Nothing	Dire Straits
+697187f7	Love On Your Side	The Thompson Twins
+6a0823dd	Black Panta	Lee Perry & The Upsetters
+6a0fd449	I Want A New Drug	Huey Lewis & The News
+6a5d46f5	A Country Boy Can Survive	Hank Williams Jr.
+6a6351d5	Territory	Sepultura
+6aacf2b7	Suddenly Last Summer	The Motels
+6b0feaa8	Still Ballin'	Trick Daddy
+6b38b86c	I Wanna Be Your Slave	Måneskin
+6b43ba7d	What Love Is	Zimmer90
+6b616d69	Kamikazi	Slingbaum ft. D'Angelo
+6bc31067	I Am In Love	Jennifer Lara
+6d3c7cd8	No Discrimination	Tony Allen & The Afro Messengers
+6d58932f	Pepas	Farruko
+6ddc367b	If There Are Health Food Stores	Food Courts & André 3000
+6df663dc	Jaded	Disclosure
+6e6dbf3b	My Life	Mary J. Blige
+6fa6f0d3	Big Pimpin'	Jaÿ-Z ft. UGK
+6fa7d8fa	Lion	Little Simz ft. Obongjayar
+7004e462	Lucretia My Reflection	The Sisters of Mercy
+70bcb3e1	Casanova	Levert
+70f27662	What U Gon' Do	Lil Jon & The East Side Boyz ft. Lil Scrappy
+71155d82	Neutron Dance	The Pointer Sisters
+71f2d4c8	Head Over Heels	Tears for Fears
+71ff601f	Against All Odds	Phil Collins
+722c7b59	Cooties (Remix)	Real Dimez ft. Sexyy Red
+7299e4f8	Dance With Me	112
+72bb0265	Malvada	BB Trickz
+744aa7a1	Up	Cardi B
+7462960d	Players	Coi Leray
+746465f0	Gloria	Mona Carita
+74c971b1	Rock N Roll	Central Cee
+758568f6	Suave Mix (Blass Remix)	Calle 13
+758e9986	Maktoub	Alewya
+759512c5	Lazy	X-Press 2 ft. David Byrne
+75d0f8f5	Sinfonía Agridulce	Mexican Institute of Sound
+75dc246e	That's Not My Name	The Ting Tings
+760d2be4	Anacaona	Cheo Feliciano
+7623c94b	Humpin' Around	Bobby Brown
+76f772d4	Dey Know	Shawty Lo
+77246024	Duel (Bittersweet)	Propaganda
+77649fc4	Sinfonietta: Allegretto	Janáček
+7766c539	Break Free	Ariana Grande ft. Zedd
+77b28277	Turbo Rosso	Jimi Jules
+77cf5e9a	Lady	D'Angelo
+77f61259	Feels So Good	Junior Kimbrough
+78443f71	Feels Good	Tony! Toni! Toné!
+784b476f	I Adore Mi Amor	Color Me Badd
+7852fb08	Danse Ta Vie	Sylvie Vartan
+786a3346	Jah Jah Dub The Conqueror	The Aggrovators ft. Linval Thompson
+786b2596	Under Mi Sleng Teng	King Jammy
+786ddba2	Cashout	SoFaygo
+797b3c62	Hammerhead	Flotsam and Jetsam
+799f510d	Houdini	Dua Lipa
+79b86011	Mo Bamba	Sheck Wes
+7a456055	Lunatic Fringe	Red Rider
+7a4d330c	Bumble Bee	Big Mama Thornton
+7ab0d92f	Big Love	Fleetwood Mac
+7ae845a8	This Rhythm	Prospa ft. Rahh
+7c270d57	So Hot	Prospa & Halsey
+7c5bf041	Run Away With Me	Carly Rae Jepsen
+7c89633c	Fien	Travis Scott ft. Playboi Carti
+7c8a2770	Pullin' Me Back	Chingy ft. Tyrese
+7c9f0754	Candy	Rosalía
+7cac42c3	Money Don't Lie	Real Dimez
+7d7d3934	In The Mood	Robert Plant
+7ddd95eb	IKYFL	Tee Grizzley
+7e1de288	712PM	Future
+7e4d200a	Lunch	Billie Eilish
+7ec1baa0	Land Of Confusion	Genesis
+7f1d2482	Blow The House Down	Living in a Box
+7f308abf	Between Two Worlds	Tom Petty and the Heartbreakers
+7fa130e7	Flanm	Emeline Michel
+7fc36b02	Bi Magni	Souley Kanté
+80355214	What's on Your Mind (Pure Energy)	Information Society
+81fbb3e8	TGIF	GloRilla
+82bb85b8	A Milli	Lil Wayne
+82e0c959	White Tee	Dem Franchize Boyz
+835862d6	Chains And Things	B.B. King
+836c456d	Love Bites	Def Leppard
+83c24faf	Feels	Calvin Harris ft. Pharrell Williams, Katy Perry & Big Sean
+83d023b9	Rock 'N' Roll Fantasy	Bad Company
+8470acd5	Sopa de Caracol	Banda Blanca
+84b6cbf4	Besito	Judeline
+855305bd	Sure Know Something	KISS
+8554c100	Disco Hi-Life	Orlando Julius
+85683820	Strict Machine	Goldfrapp
+85a02dcf	What About Your Friends	TLC
+85f9fead	Tèt Kale Bobis	Kodak Black & Michaël Brun
+8605ea72	Periódico de Ayer	Héctor Lavoe
+864b9094	Where Dem Dollas At	Gangsta Boo ft. DJ Paul & Juicy J
+8707191c	Clown	The Ghostbusters
+8740b9b9	Holy Ghost	Omah Lay
+87ef26db	Wadibusa	Uncle Waffles ft. Royal MusiQ, Ohp Sage, Pcee & Djy Biza
+885ec605	Livin' On The Edge	Aerosmith
+886b7915	Side to Side	Three 6 Mafia
+88dcd34e	Boogie Chillen'	John Lee Hooker
+897d4ac9	Off The Grid	!!! (Chk Chk Chk) ft. Meah Pace
+899a2431	Lemonade	Gucci Mane
+89cfc992	Kakalika	DopeNation
+8a54db51	You Move Me	Neil Frances
+8a6ce980	Let My Love Open The Door	Pete Townshend
+8a6cf7c9	Twisted	Keith Sweat
+8a770ceb	The Night's Coming	Justice ft. Djo
+8afce074	Wild Dog	Stanley Clarke & George Duke
+8b0a82ba	Caballo Viejo	Roberto Torres
+8b0b431d	Do It For You	Moses Ideka & Phil
+8b5a57bc	Afterimage	Justice ft. Rimon
+8b5e9526	Devil Woman	Cliff Richard
+8c7f5721	I Saw The Light	Todd Rundgren
+8ca34a33	FTH	Real Dimez
+8d396ff1	Skhaftin Saka Fonque	Atmos Blaq
+8d3d71c4	Crazy for You	Lana Del Rey
+8d48dc87	Never Come Back	Caribou
+8e33c40e	Take The Money And Run	Steve Miller Band
+8e7252aa	I'm A Thug	Trick Daddy
+8e8bcde4	Assanssan	Alafia
+8f09a67f	When You're Hot, You're Hot	Jerry Reed
+8f3471d3	Catalina la O	Pete "El Conde" Rodríguez
+904a0e80	Fleer Ultra	Thundercat
+904f30c4	You Wreck Me	Tom Petty and the Heartbreakers
+90a9afa7	Guap Up	Zaylevelten
+914c527a	Loverboy	Billy Ocean
+91b53687	Polk Salad Annie	Tony Joe White
+927a8f69	The Captain of Her Heart	Double
+927d0efc	Mojabi Ghost	Tainy & Bad Bunny
+927d72d6	My Love Your Love	Zena
+93259c60	Intocable	Don Omar
+9342a639	Alive and Kicking	Simple Minds
+934d623b	Boss Shit	Atl Jacob, Big Boss Vette & Rushdee
+93af197c	Spinning Around	Kylie Minogue
+93e75999	Baby I Love Your Way	Will to Power
+940fb12e	Adventure of a Lifetime	Coldplay
+947c52fd	Sweet Love	Anita Baker
+9481f293	Mister Magic	Grover Washington, Jr.
+952b669b	Space Invaders	Digitalism
+95dfc616	Mangetout (The Dare Remix)	Wet Leg
+96069a54	Even Angels Ghost	Overmono & Kindora
+9628f35f	Sometimes	Erasure
+96417e3f	Hit 'Em Up	Blu Cantrell
+970fd918	Emotional Rescue	The Rolling Stones
+98152b38	Stone Crazy	Buddy Guy
+982759a5	Slow Motion	Juvenile ft. Soulja Slim
+985555ae	Hecho para Ti	Latin Mafia & Omar Apollo
+98f5a27d	What You Won't Do for Love	Bobby Caldwell
+9967c2b6	Concerto for Orchestra: Intrada	Lutosławski
+99a402e2	Hot to Go!	Chappell Roan
+9aa0d93b	Helluvalife	Gorilla Zoe ft. Gucci Mane & OJ Da Juiceman
+9ab486e5	Mr. Cool	Kenya Grace
+9ae9f03a	Thunder Island	Jay Ferguson
+9b4b395c	Precious Little Diamond	Fox The Fox
+9c6ebf1c	Dogs On The Run	Tom Petty and the Heartbreakers
+9c79a0a0	Stro Kyat	Kaidi Tatham & Stro Elliot
+9caec0a0	Don't Chart	Cardi B
+9cc277db	Don't Tell Me	Blancmange
+9d3203c7	Sugar	System of a Down
+9d33fa78	Born and Raised	DJ Khaled ft. Trick Daddy, Rick Ross & Pitbull
+9dd059c2	Don't Come Home A-Drinkin'	Loretta Lynn
+9e79a157	Rockmi	Map.ache
+9eecc7fb	Take It On The Run	REO Speedwagon
+9f7b785f	McDonald's Drug Money	Roy Ayers Ubiquity
+9fa21ba2	Hotel Alphonso	Joe Armon-Jones
+a04a77b6	No Stress	CMD/CTRL
+a06b3bcd	Gan Ai Gan Zuo	George Lam
+a1421187	Passion	The Flirts
+a16ef313	Hit The Freeway	Toni Braxton ft. Loon
+a23ed6b7	Bickering (Max Dean Remix)	Black Lounge
+a28985f9	Nightmare	HEALTH
+a2b8ffa2	Moral Tem Hora	Cristina Camargo
+a310962e	Brujeria	El Gran Combo de Puerto Rico
+a3153694	Lawyers, Guns And Money	Warren Zevon
+a345df60	Internet Star	Slayyyter
+a38077a7	Baby	Brandy
+a3b0afb2	Al Zman Saib	Fadoul
+a497fd01	Blow A Check	Zoey Dollaz
+a5764a1e	Good Lies	Overmono
+a58c2657	Birdland	Weather Report
+a6045d3e	Countess Bathory	Venom
+a60da86b	Dare	Gorillaz ft. Shaun Ryder & Roses Gabor
+a613fbea	1901	Phoenix
+a67459ff	Gabriela	Katseye
+a7040021	On My Way	The Kount & Carrtoons
+a70a7b8c	Whim Whamiee	Pluto & YKNIECE
+a78407e2	From London to Lagos	Eparapo ft. Dele Sosimi & Afla Sackey
+a7cd8184	Skylarking	Horace Andy
+a8171eed	The Vampire That Ate Miami	Blowfly
+a81fa8b9	You Might Think	The Cars
+a865e51f	I Need a Freak	Egyptian Lover
+a8d15ccb	No Hay Cama Pa' Tanta Gente	El Gran Combo de Puerto Rico
+a9b12730	Angel Of The Morning	Juice Newton
+aa17e1b9	You're Makin' Me High	Toni Braxton
+aa4921f7	French Dip	Psychic Mirrors
+aaaa378f	What's Happenin!	Ying Yang Twins ft. Trick Daddy
+ab0b973f	Cars And Girls	Prefab Sprout
+ab5ea645	Gye Wani	Pat Thomas ft. Ebo Taylor
+ac65cef7	Bad Love	Eric Clapton
+ac9ce3b3	Rich Girl	Gwen Stefani ft. Eve
+ad1353f1	Freak Me	Silk
+ad14ac08	H2O	Don Toliver
+ad16ee6c	Don't You Know	Jan Hammer Group
+ad75a26f	Forever More	Moloko
+ad8988fa	Rebirth of Slick (Cool Like Dat)	Kassa Overall
+adc5771a	Maputo	Bob James & David Sanborn
+adccdc4e	Symphony No. 5	Tchaikovsky
+addab64b	Love The One You're With	Stephen Stills
+ade20c9c	Bright Lights, Big City	Keith Richards
+ae0be946	Heat	Tove Lo & SG Lewis
+ae594350	Skrilla	Kodak Black
+ae6daebd	Child Support	Zenglen
+ae8cea2f	Go Go Go	BunnaB
+aec4bfb6	No Regrets	The Walker Brothers
+af03fa54	Trouble In Mind	Ella Fitzgerald
+af26496d	She Works Hard For The Money	Donna Summer
+af46f16c	Baby Scratch My Back	Slim Harpo
+af5823a3	Unforgettable	French Montana ft. Swae Lee
+b0432f0f	Sex Bills, Bass Thrills	Ayra Starr
+b19a85b3	Chorrito Pa Las Animas	Feid
+b1f4a352	Someday	Mariah Carey
+b20ad8a7	One Stunna	Big Tymers ft. Juvenile & Lil Wayne
+b2974779	Get It Right Next Time	Gerry Rafferty
+b2b3546e	Kumbia Dark	Kumbia Queers
+b3604403	Who Found Who	Jellybean ft. Elisa Fiorillo
+b36570f6	Cyclone	Baby Bash ft. T-Pain
+b3f6499e	Urgent	Foreigner
+b46b259b	Takin' It To The Streets	The Doobie Brothers
+b46d00eb	Kuku-Cha Ku-Cha	Hansel y Raul
+b478ed68	It Keeps You Running	The Doobie Brothers
+b4e42fa9	Let Your Love Flow	The Bellamy Brothers
+b57e7ef6	All Again	Rose Gray
+b5ae96aa	The Boy Is Mine	Brandy & Monica
+b6c889af	645	Naïka
+b6d01c44	Rubber Band Man	T.I.
+b70b7289	Shine	Booty Luv
+b73a23d6	Heart To Heart	Kenny Loggins
+b75f0eeb	Pavo Real	José Luis Rodríguez
+b7e41696	Off My Chest	DJ Stevie J
+b82478de	Besito De Coco	Celia Cruz, Justo Betancourt, Johnny Pacheco & Papo Lucca
+b8471022	Free as the Wind	The Crusaders
+b8820648	Voices	Russ Ballard
+b9b8ee88	Player's Ball	Outkast
+bafa9ddd	Freek-A-Leek	Petey Pablo
+bb5b51d7	Yoppa Ratta	Dongurizu
+bb954506	Electric Feel	MGMT
+bbbe71d1	Smokestack Lightnin'	Howlin' Wolf
+bc0e26cb	Big Ship	Freddie McGregor
+bc5e7181	Coming Around Again	Carly Simon
+bcc615f7	Tu Con el Usul	Frankie Ruiz
+bd102db1	Paradise	ANOTR
+bd1bdbbf	Working With Fire And Steel	China Crisis
+bd2db287	Never Look Back	DJ Tennis ft. Tomike
+bd51cffe	Let's Rock	Kodak Black & Don Toliver
+bd762440	Blood In Your Eyes	Tove Lo
+bd7c8140	Symphony No. 5: Allegro molto	Sibelius
+be396dcc	Who Dat	JT Money ft. Solé
+be9dabbe	Del Oro	Floating Points
+bebef7a5	Roll in Peace	Kodak Black ft. XXXTENTACION
+bf97e82c	Got Your Money	Ol' Dirty Bastard ft. Kelis
+c050144f	I Gotta Try	Michael McDonald
+c0fb53be	Left Wrist	Bossman Dlow
+c1b75316	Lean On	Major Lazer & DJ Snake ft. MØ
+c24d4631	Listen To Your Heart	Roxette
+c283630c	Naughty Naughty	John Parr
+c2deddec	Gold Dust Woman	Waylon Jennings
+c2f5590e	Celos	Tokischa & Bulin 47
+c30e5225	Cheap Thrills	Sia
+c3f3cb76	Crush	Jennifer Paige
+c44dd030	Money's Too Tight (to Mention)	Simply Red
+c4a62567	Bulletproof	La Roux
+c4c8d1af	Bad Girl	Usher
+c4ec8e7a	Cocaine	Eric Clapton
+c5608ae6	No Rain, No Flowers	The Black Keys
+c639c1b8	Les préludes	Liszt
+c6830170	Get Your Number	Mariah Carey ft. Jermaine Dupri
+c6a3f2b1	Stone Kold Krazy Love	Dām-Funk ft. Jesse Johnson
+c6ae1de2	Just Wanna Rock	Lil Uzi Vert
+c6bd0bc7	Get It On Tonite	Montell Jordan
+c6d022df	Let it Go	Mind Against
+c6df704b	Got Dat	Pooh Shiesty
+c6e29b0f	Black Pepper	Yoruba Singers
+c7303bb8	4EVA	Shygirl, Empress of & Kingdom
+c7ca648a	Across That Fine Line	Nation of Language
+c7d35961	I Just Came To Pop It	Offset
+c82b9eef	Turn Me On	Kevin Lyttle
+c89c771d	Step In The Arena	Gang Starr
+c8b89d3b	Black Cars	Gino Vannelli
+c8d58133	Sorceress	Return to Forever
+c994a2e9	Say It Right	Alim Qasimov & Fargana Qasimova
+c9cce455	The First Time	Roberta Flack
+c9ee0656	Frontline Dub	Creation Rebel
+c9fd6894	Sandunguea	ARCA
+ca0da289	Macacoa	Rauw Alejandro
+ca4d2d60	Que Bueno Baila Usted	Benny Moré
+ca6e79f2	E=MC2	Big Audio Dynamite
+cb1dd5e1	Talkin' To Myself Again	Tammy Wynette
+cb2320da	El Tigueron	Jossie Esteban & La Patrulla 15
+cbf8de03	Bargain	The Who
+cc4188da	Feenin'	Jodeci
+cc692393	Roller	April Wine
+cc73653f	Winners	Stanley Clarke & George Duke
+ccb35341	Night Crawler	Bob James
+ccfd29bf	Symphony No. 7	Beethoven
+cdc7d69f	Illegal	PinkPantheress
+cdf1e14b	Piano Concerto No. 2: Finale	Prokofiev
+ce0e7931	We Don't Need Another Hero	Tina Turner
+cf2e5550	Deep N Sexy	Rossi. & Demi
+cff99969	Blue Guitar	Earl Hooker
+d004e5ee	Canalla	Romeo Santos & El Chaval de la Bachata
+d0263f80	Cooties	Real Dimez
+d2c59a22	Walking On The Moon	The Police
+d2c9bbfb	I'm A Sucker For Your Love	Teena Marie
+d2cd3d72	Thank You Deeply	Mysterytime
+d2f146fe	Buy U a Drank	T-Pain ft. Yung Joc
+d351ad4b	Mine O' Mine	Aluna & Jayda G
+d3e0c2a7	Kiss You All Over	Exile
+d4309c9b	Better Be Good To Me	Tina Turner
+d464c962	FLA Flow	Denzel Curry ft. 454
+d57df41e	You Can Have Her	George Jones & Johnny Paycheck
+d58c0341	Blow My Mind	Robyn, CA7RIEL & Paco Amoroso
+d5b2b56f	In The Air Tonight	Phil Collins
+d5b8165d	Panorama	Voivod
+d60204d9	Fried	Future & Metro Boomin
+d60b2406	Ahh Yeah	Playboi Carti
+d6908799	Nothin' But A Good Time	Poison
+d696704e	Tenderoni	Kele
+d6a34b79	Sports Car	Tate McRae
+d6f9464e	How Long	Ace
+d7aa4fa3	Politik	DWNPLY ft. Denzel Curry
+d8121f93	Interesting	The Dare
+d86a93e6	Locked Up	Akon ft. Styles P
+d8879bf4	Ragnampaiza	The Revolutionaries
+d89f15ab	Over the Wall	Testament
+d8e96a56	Thieves Like Us	New Order
+d8ebe8d5	Take Me Home Tonight	Eddie Money
+d9af49b7	Oe Batla Kae	De Mogul SA ft. Ms Mo & Makhensa
+d9c273dd	Blood And Thunder	Mastodon
+da9ec73c	Star Chasers	4hero
+db377a75	Love Don't Live Here Anymore	Rose Royce
+db6ec2bd	Friends And Strangers	Dave Grusin
+db7ce170	Symphony No. 3: Poco allegretto	Brahms
+dba61108	Just Like Heaven	The Cure
+dc4883fc	Ville	Top Adlerman
+dc936c54	Bling Bling	B.G. ft. Hot Boys & Big Tymers
+dce2b326	On My Own	Patti LaBelle and Michael McDonald
+dcfd9531	Ni Le Cabe	Young Miko
+dd15e527	Always There	Ronnie Laws
+dd99ab5c	Aaj Shanibar	RUPA
+dd9dac37	Collect the Commas	PAWSA
+dda599f6	Million Dollar Baby	Tommy Richman
+ddfc581e	Back To New Orleans	Lightnin' Hopkins
+de4544d4	Nobel	Touré Kunda
+df8dc55b	I Feel Love	Chloé Caillet & Myd
+dfa40d28	All There	Jeezy ft. Bankroll Fresh
+dfe95c01	Brasil da Capoeira	Fejao & Samtheman
+dfedd49a	Inner Smile	Texas
+dfef7d9a	Show Me Love	Robyn
+e02ae1b8	Bakerman	Laid Back
+e0779562	Don Da Da	Young Nudy
+e09d1563	Maybach Coupe	Key Glock & Tay Keith
+e0b61835	Comin' Under Fire	Def Leppard
+e0cef0c4	Pax	DWNPLY ft. Denzel Curry
+e10acc3e	Love Song	Simple Minds
+e1393a56	I	Black Sabbath
+e179f5d0	Miss Me Blind	Culture Club
+e1bfe441	Disparate Youth	Santigold
+e284371c	Love Is A Long Road	Tom Petty and the Heartbreakers
+e2a14ea8	Driven To Tears	The Police
+e3411b7d	Love from the Sun	Elements of Life ft. Rahsaan Patterson & Cindy Mizelle
+e3624823	Fame Is A Gun	Addison Rae
+e3c55542	Do I (Remix)	Phyno & Burna Boy
+e4043396	Sicily's Box	Venna ft. Yussef Dayes, Marco Bernardis & Rocco Palladino
+e487e941	Bootlicker	Seth Troxler
+e51166a6	Sober	Tool
+e58bf67b	When the Lights Go Out	Naked Eyes
+e6059474	Father Figure	George Michael
+e62901c4	Jack & Diane	John Mellencamp
+e7467541	White Horse	Laid Back
+e7cd1680	Shooting Shark	Blue Öyster Cult
+e7f0ec5f	How Far	NO11 & Ayjay Bobo ft. Monochrome
+e82cfcd7	Knuck If You Buck	Crime Mob ft. Lil Scrappy
+e861713f	Another Life	Kano
+e8631ab8	Payback	Slayer
+e86f8efe	Se Me Nota	Chimbala, Omega & Bone
+e8c37827	Kiss And Tell	Bryan Ferry
+e9186953	Girls	TSHA ft. Rose Gray
+e92d9afe	She Blew My Mind	Rick James
+e978dea5	Fanga	Narasimha
+e98bbd9f	This Is The Day	The The
+e9dab9aa	Humpty Dumpty	Placebo
+ea24e08c	Glad to Know You (Remix)	Chaz Jankel
+ea482ea9	Help Me	Real Boston Richey
+ea8eefe7	Giza	Burna Boy ft. Seyi Vibez
+eadfa7ec	Everything I Own	Ken Boothe
+eb10c1b2	TRDWFE	Rina Sawayama
+eb5dc18a	Rokkibaby	Rolf Bergström & Pyhimykset
+ebdfb9a4	I'm Alright	Kenny Loggins
+ebef8e8e	Modaji	Dave Grusin
+ec033135	Get Money Anthem	JT
+ec342d7b	Amanece	Anuel AA & Haze
+ec6970ff	Águia Não Come Mosca	Azymuth
+ecbf6238	Like a Pimp	David Banner ft. Lil' Flip
+edb586a0	SkeeYee	Sexyy Red
+ee251418	Waymore's Blues	Waylon Jennings
+ee34a54b	Everybody Wants You	Billy Squier
+ee4cc2ec	International Man	Champion, Bakey & Jamakabi
+ee4e3a0a	Back Then	Mike Jones
+eeab569e	Isaka	Ciza, Thukuthela & Jazzworx
+ef2bc6e1	Wishing	A Flock Of Seagulls
+efa67a19	Give Me All Your Love	Whitesnake
+efa6fd48	Stop Draggin' My Heart Around	Stevie Nicks ft. Tom Petty and the Heartbreakers
+f003be00	All Night Long	Lionel Richie
+f055b73e	Hai Capito O No?	Ron
+f0626293	Vision Of Love	Mariah Carey
+f149d5c1	Fool	Chris Rea
+f157e8ab	Cherry Pie	Warrant
+f170376a	Militant Don	Mala & Magugu
+f1945fa1	La Familia	Djakout
+f235c22f	Good Thing	Fine Young Cannibals
+f2c9b1f9	Give Me All Your Luvin'	Madonna ft. Nicki Minaj & M.I.A.
+f396642e	Too Much Time On My Hands	Styx
+f3ad792c	Things Can Only Get Better	Howard Jones
+f3bfc55f	Symphony No. 6: Allegro energico	Mahler
+f3cd1206	Tennessee Flat Top Box	Rosanne Cash
+f445131c	Time Machine	Kitty Ca$h, Thundercat & James Fauntleroy
+f546b096	Good Ones	Charli xcx
+f5758f05	Creep	TLC
+f57a71e9	Abusadora	Wilfrido Vargas
+f5ddae29	Dancing On The Ceiling	Lionel Richie
+f66ccd77	Wild Ones	Jessie Murph & Jelly Roll
+f67961da	Shake Dat Ass	Bossman Dlow
+f67f0996	Hoodoo Blues	Lightnin' Slim
+f6ba785a	CeeSeeMee	Pional
+f6ba9f8d	Soon	Holy Ghost!
+f6d7935c	The Trooper	Iron Maiden
+f6f5dfab	Shattered Dreams	Johnny Hates Jazz
+f7aac57f	Ride Wit U	Joe ft. G-Unit
+f7f889b5	Nonstop	Drake
+f81b0c02	Rotation	Herb Alpert
+f861691f	Type Shit	Future, Metro Boomin, Travis Scott & Playboi Carti
+f86687c8	Motivation	Kelly Rowland
+f8fc95bf	La Pari	MJ Nebreda
+f90d9b6f	Don't Break My Heart	Jimi Jules
+f91b3496	Ou Paka Gangster	Barikad Crew
+f99716c4	Bring It On Home	Sonny Boy Williamson II
+fa590228	Wanderlust	The Weeknd
+fa6fd24b	Digits	Young Thug
+fb363992	DVNO	Justice
+fb4be36e	Shake You Down	Gregory Abbott
+fbcc3206	Silver Lines	ANOTR ft. Emily Warren
+fc314156	Nuestra Canción	Elvis Crespo
+fc5f720a	Chokola	Alan Cavé
+fc74241b	That's All Right	Jimmy Rogers
+fca7162a	Sin City	AC/DC
+fcb9247a	Only Happy When It Rains	Garbage
+fcdd6cd2	Lie To Me	Chris Isaak
+fd51b63f	Lost	Frank Ocean
+fd5d862f	Imma Zoe	Black Dada
+fdf36de9	I Got What It Takes	Koko Taylor
+fe1610f4	My Only Vice	Justice ft. The Weeknd
+fe34feae	Baby	Brandy
+fe4dc724	Choppa Style	Choppa Style ft. Master P
+fea22a86	Largate	Kali Uchis & Helado Negro
+fec88187	Freewheel Burning	Judas Priest
+fef21aa7	Freedom Overspill	Steve Winwood
+feff70af	Pour Some Sugar On Me	Def Leppard
+ff250c0d	Just To Satisfy You	Waylon Jennings & Willie Nelson
+ff7def3a	Only One	Fcukers

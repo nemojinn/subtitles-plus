@@ -10,3 +10,4 @@ Woman	Женщина
 Man	Мужчина
 Jason	Джейсон
 Lucia	Лусия
+Announcement	Объявление

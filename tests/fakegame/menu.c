@@ -42,7 +42,7 @@ API void testPage(void) { for (Row *r = rows; r < rows + count; r++) {
     else printf("          < %d > %s, %d to %d by %d. %s\n", r->value, r->label, r->min, r->max, r->step, r->about); } }
 static DWORD WINAPI overlay(void *row) { Row *r = row; r->fn(r->user, r->value); return 0; } // the menu has a thread of its own
 API void testPress(const char *label, int way) { // -1 is left, 1 is right
-    Row *r = rows; while (r < rows + count && strcmp(r->label, label)) r++;
+    Row *r = rows; while (r < rows + count && (r->kind == HEADING || strcmp(r->label, label))) r++;
     if (r == rows + count) { printf("NO ROW %s\n", label); return; }
     int32_t v = r->kind == SWITCH ? !r->value : r->value + way * r->step; r->value = v < r->min ? r->min : v > r->max ? r->max : v;
     HANDLE t = CreateThread(0, 0, overlay, r, 0, 0); WaitForSingleObject(t, INFINITE); CloseHandle(t); }

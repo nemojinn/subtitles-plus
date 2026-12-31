@@ -1,0 +1,84 @@
+# Subtitles Plus: the settings menu, in Spanish.
+#
+# Each line is a setting, a tab, its label, a tab and what it does. Lines with = are the choices of a setting, and
+# those that begin with : are headings. A label has room for 80 bytes and the rest for 240.
+about	Qué subtítulos quieres. Los cambios valen al instante y se guardan en SubtitlesPlus.ini.
+:Subtitles	Subtítulos
+:Distance	Distancia
+:Look	Aspecto
+:More	Más
+:Quick setup	Para empezar
+preset	Ajuste rápido	Cambia qué se subtitula y desde qué distancia. Tranquilo quita la calle, la policía y los anuncios. Todo muestra también lo que está más lejos. Personal es lo tuyo.
+preset=custom	Personal
+preset=calm	Tranquilo
+preset=normal	Normal
+preset=everything	Todo
+:Language	Idioma
+language	Idioma de los subtítulos	Lo que aún no está traducido sale en inglés.
+language=auto	El del juego
+language=en	Inglés
+language=es	Español
+language=ru	Ruso
+language=fr	Francés
+language=pt	Portugués
+foreign_languages	Otros idiomas	Qué mostrar cuando alguien habla otro idioma. Ambos pone el original en gris y debajo la traducción. Por ahora, el español de la radio y la TV.
+foreign_languages=both	Ambos
+foreign_languages=original	Solo el original
+foreign_languages=translation	Solo la traducción
+:What gets subtitles	Qué se subtitula
+podcasts	Pódcast	Los 20 episodios.
+talk_shows	Programas de radio	Tertulias y programas con llamadas de oyentes.
+djs	Locutores	Los DJ y presentadores, entre las canciones y encima de ellas.
+jingles	Cuñas de la emisora	Las frases cortas que dicen qué emisora es.
+news	Noticias	Las noticias de la radio. Solo salen si el juego confirma que son de la radio que escuchas.
+ads	Anuncios	Los anuncios de la radio. Solo salen si el juego confirma que son de la radio que escuchas.
+tv	TV	Las teles y otras pantallas que hablan, en casa o en un bar.
+phone_videos	Vídeos del móvil	Los vídeos de tu móvil.
+street	Gente en la calle	Lo que dicen a tu alrededor: peatones, dependientes, bandas, la policía, y también Jason y Lucia.
+police_radio	Radio de la policía	La central, los helicópteros y los agentes que llaman.
+other_radios	Radios cercanas	Las que están por ahí, como la de casa, si la tuya está apagada. Las de otros coches no salen nunca.
+song_names	Nombre de la canción	El título y el artista cuando empieza una canción en la radio.
+lyrics	Tus propias letras	Muestra la letra de una canción desde un archivo .lrc que pongas en SubtitlesPlus\lyrics. El mod no trae ninguna.
+:How close	A qué distancia
+radio_distance	Distancia de radio, metros	A qué distancia tiene que estar una radio de casa. Lo normal es 8.
+tv_distance	Distancia de TV, metros	A qué distancia tiene que estar una tele. Lo normal es 4.
+street_distance	Distancia en la calle, metros	A qué distancia tiene que estar la gente. La policía, Jason, Lucia y los gritos cuentan desde el doble. Lo normal es 4.
+:Cutoff	Límite
+tv_cutoff	Límite de TV, metros	A esta distancia, una tele pierde su subtítulo. 0 es un poco más lejos de donde aparece. Lo normal es 0.
+street_cutoff	Límite en la calle, metros	Lo mismo para la gente. 0 es un poco más lejos de donde aparece el subtítulo. Lo normal es 0.
+shout_cutoff	Límite de gritos, metros	Lo mismo para los gritos y para lo que dicen la policía, Jason y Lucia. Lo normal es 0.
+police_radio_cutoff	Límite de radio policial, metros	Lo mismo para las radios de los agentes y de sus coches. Lo normal es 0.
+:Look of these subtitles	Aspecto de estos subtítulos
+size	Tamaño	Auto usa el de los ajustes del juego. Con otra cosa que no sea Auto aquí, el mod dibuja los subtítulos, y el juego tiene que estar en ventana o sin bordes.
+size=auto	Auto
+size=small	Pequeño
+size=medium	Mediano
+size=large	Grande
+background	Fondo	La caja detrás del texto. Auto es lo que digan los ajustes del juego.
+background=auto	Auto
+background=none	Sin fondo
+background=light	Suave
+background=dark	Oscuro
+edge	Borde	El borde oscuro de las letras. Auto es como el del juego.
+edge=auto	Auto
+edge=none	Sin borde
+edge=thin	Fino
+edge=thick	Grueso
+edge=shadow	Sombra
+position	Posición	Auto es abajo, encima de la línea del juego. Más alto es a un cuarto de la pantalla.
+position=auto	Auto
+position=higher	Más alto
+position=top	Arriba
+:Names	Nombres
+names	Nombres de quien habla	Quién habla. La opción del juego para mostrar el nombre también tiene que estar activada.
+name_colors	Colores de los nombres	Un color por persona. Si está desactivado, los nombres son blancos.
+:Game subtitles	Subtítulos del juego
+hide_for_game_lines	La radio y la TV se apartan	Sin líneas de la radio y la TV mientras el juego muestra una suya. Lo normal es activado.
+next_to_game_lines	Líneas de la calle al lado	La gente y la radio de la policía pueden salir junto a la línea del juego. Si está desactivado, también se apartan. Lo normal es activado.
+:Timing	Tiempos
+delay_ms	Retraso de la radio, ms	¿Las líneas de la radio salen antes de tiempo? Súbelo. ¿Tarde? Bájalo de cero. 1000 es un segundo.
+tv_delay_ms	Retraso de TV y móvil, ms	Lo mismo para las teles y los vídeos del móvil.
+:Notifications	Avisos
+warn_if_off	Aviso de subtítulos desactivados	No sale nada si los subtítulos del juego están en No o solo en misiones. El mod lo avisa cuando empiezas a jugar. Lo normal es activado.
+note_at_start	Aviso de inicio	Una nota de que el mod funciona, cuando empiezas a jugar. Lo normal es activado.
+check_for_updates	Aviso de nueva versión	Pregunta a GitHub una vez por inicio y nunca descarga nada. Si está desactivado, el mod no se conecta. Vale desde el próximo inicio.

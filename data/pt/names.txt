@@ -10,3 +10,4 @@ Woman	Mulher
 Man	Homem
 Jason	Jason
 Lucia	Lucia
+Announcement	Aviso

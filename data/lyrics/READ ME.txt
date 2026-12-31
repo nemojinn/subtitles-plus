@@ -1,0 +1,17 @@
+YOUR OWN LYRICS
+
+Subtitles Plus can show the words of a song on the radio, if you have a file
+with them. It comes with none.
+
+1. Put an .lrc file into this folder. That's a text file with a time in front of
+   each line, like [01:23.45], and many music players use them.
+2. Name it after the song: "Artist - Song.lrc" or just "Song.lrc". All the names
+   that the mod knows are in songs.txt, one folder up. Big and small letters,
+   spaces and punctuation don't matter.
+3. It counts from the next time that the song starts.
+
+Lines come too early or too late in one file? Put [offset:500] into its first
+line to have them half a second sooner, or [offset:-500] for later.
+
+"Your own lyrics" in the mod's menu switches them off. SubtitlesPlus.log, one
+folder up, says when a song starts and which file goes with it.

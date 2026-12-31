@@ -15,7 +15,7 @@ $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'   # it has a bar of its own
 
 $Name = 'Subtitles Plus'
-$Version = '1.3.0'
+$Version = '1.4.0'
 $Data = 'SubtitlesPlus'
 $Asi = 'SubtitlesPlus.asi'
 $Settings = @('SubtitlesPlus\SubtitlesPlus.ini', 'SubtitlesPlus.ini')   # made by the mod itself, in the plugins folder; some move it there

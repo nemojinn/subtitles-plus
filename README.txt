@@ -1,4 +1,4 @@
-SUBTITLES PLUS 1.3.0
+SUBTITLES PLUS 1.4.0
 More subtitles for GTA VI: radio, podcasts, TV, phone videos, police radio and
 people in the street, in the game's own subtitle style.
 
@@ -51,8 +51,11 @@ WHAT GETS SUBTITLES
 The text is in English, Spanish, Russian, French and Portuguese (Brazil), and
 follows the game's language. You can also choose one in the menu. Street talk is
 in English, Spanish and Portuguese, and not in Russian or French yet. What isn't
-translated shows in English. Song lyrics aren't in it. Most of the street lines
-were written down by a machine, so expect a wrong word now and then.
+translated shows in English. Most of the street lines were written down by a
+machine, so expect a wrong word now and then.
+
+When a song starts, you see its name. Lyrics aren't in it, but you can add your
+own .lrc files: see READ ME.txt in SubtitlesPlus\lyrics.
 
 Some videos have no subtitles: those with only music or no speech, four phone
 videos that the mod can't tell from others yet, and three cartoon episodes on TV.
@@ -67,10 +70,12 @@ aside while the game shows a line of its own.
 
 SETTINGS
 
-The mod has its own page in VISE's menu. In the game, press F4 or Insert, then
-go to Extensions & Custom Menus and Subtitles Plus. Every kind of subtitle has its
-own switch there: podcasts, talk shows, DJs, jingles, news, ads, TV, phone
-videos, people in the street, police radio and radios around you.
+The mod has its own page in the pause menu, under VISE Plugins, with VISE 1.2 or
+later. With any VISE it's also in VISE's own menu: press F4 or Insert, then go to
+Extensions & Custom Menus and Subtitles Plus. Every kind of subtitle has its own
+switch there: podcasts, talk shows, DJs, jingles, news, ads, song names, TV,
+phone videos, people in the street, police radio and radios around you. Preset
+changes several at once: Calm, Normal or Everything.
 
 To keep the screen calm, TVs and people only count within 4 meters. The police,
 Jason, Lucia and anybody who shouts count from 8, megaphones from anywhere.

@@ -80,7 +80,7 @@ try:
         said = lines[lines.index(str(at)) - 1]
         assert said.split("  ")[1] == label, (said, label)
     assert lines[lines.index(str(home / "Games" / "PengVIn")) - 1].startswith("1  PengVIn  played today")
-    assert "2  Vodka  played 3 days ago" in first and "update 1.2.0 to 1.3.0" in first
+    assert "2  Vodka  played 3 days ago" in first and "update 1.2.0 to 1.4.0" in first
     assert not any(str(at) in first for at in copies) and "vodka backup" in rest and str(copies[0]) in rest
     assert any("Foxhound" in line for line in out.splitlines()) and "Nothing was changed" in out
     assert not any(m.exists() for at in vises for m in mods(at)[1:])

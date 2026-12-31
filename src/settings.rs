@@ -97,6 +97,9 @@ pub struct Settings {
     pub police_radio: bool,
     /// Radios that stand around, like the one in the house.
     pub other_radios: bool,
+    /// The names of songs, and their words if the player has a file with them.
+    pub song_names: bool,
+    pub lyrics: bool,
     /// How far away one of those radios may be, in meters, a TV, and somebody who
     /// says something.
     pub radio_distance: i32,
@@ -144,6 +147,8 @@ impl Settings {
         street: true,
         police_radio: true,
         other_radios: true,
+        song_names: true,
+        lyrics: true,
         radio_distance: 8,
         tv_distance: 4,
         street_distance: 4,
@@ -205,6 +210,8 @@ impl Settings {
             "street" => Field::Switch(&mut self.street),
             "police_radio" => Field::Switch(&mut self.police_radio),
             "other_radios" => Field::Switch(&mut self.other_radios),
+            "song_names" => Field::Switch(&mut self.song_names),
+            "lyrics" => Field::Switch(&mut self.lyrics),
             "radio_distance" => Field::Number(&mut self.radio_distance, METERS),
             "tv_distance" => Field::Number(&mut self.tv_distance, METERS),
             "street_distance" => Field::Number(&mut self.street_distance, METERS),
@@ -409,7 +416,7 @@ pub const FOR_SCENES: Settings = {
 
 /// What a line in the file can begin with.
 #[cfg(test)]
-pub const KEYS: [&str; 34] = [
+pub const KEYS: [&str; 36] = [
     "language",
     "foreign_languages",
     "podcasts",
@@ -423,6 +430,8 @@ pub const KEYS: [&str; 34] = [
     "street",
     "police_radio",
     "other_radios",
+    "song_names",
+    "lyrics",
     "radio_distance",
     "tv_distance",
     "street_distance",
@@ -512,7 +521,7 @@ mod tests {
                 assert_eq!(values, all.iter().map(|(value, _)| *value).collect::<Vec<_>>(), "{key}");
             }
         }
-        assert_eq!(rows, 14);
+        assert_eq!(rows, 16);
     }
 
     #[test]

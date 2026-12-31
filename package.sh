@@ -4,7 +4,7 @@
 # archives with .cmd or .ps1 files.
 set -eu
 root=$(cd "$(dirname "$0")" && pwd)
-version=1.3.0
+version=1.4.0
 work=$(mktemp -d)
 trap 'rm -r "$work"' EXIT
 crlf() { sed 's/\r*$/\r/' "$1" > "$2"; }

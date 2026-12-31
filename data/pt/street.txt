@@ -407354,38 +407354,38 @@
 407363	A próxima parada é a Estação Capri.
 407364	Dizem que não dá pra colocar preço em boa saúde e vida plena.	4395	Aqui, a gente se esforça pra fazer o impossível. Bem-vindos ao Hospital de Vice City.
 407365	Clientes, lembrem de deixar os peixes nos aquários. Por favor, obrigado.
-407366	No busão de Vice City.
-407367	O trem está chegando na Estação Port Gellhorn.
+407366	Obrigado por viajar no ônibus de Vice City.
+407367	Este trem está chegando à Estação Port Gellhorn.
 407368	Procurando amor? Seja doador e doe seu coração hoje.
-407369	No Centro Cívico de Vice City.
+407369	Chegando ao Centro Cívico de Vice City.
 407370	Um trem da linha do aeroporto está se aproximando da estação.
-407371	Fumar, incluindo cigarro eletrônico, faz você parecer descolado,	3752	mas parecer descolado não é permitido nos trens da AmLoco. Se...
-407372	Membros do Dodo's Rising, por favor, se identifiquem pra nossa equipe de segurança.
-407373	Por favor, baixe o app da AmLoco pra interrupções de serviço, avisos de tempo e um monte de anúncios pop-up.
-407374	Chegando no centro.
-407375	Afastem-se.
+407371	Fumar, incluindo cigarro eletrônico, faz você parecer descolado,	3752	mas parecer descolado não é permitido nos trens da AmLoco.
+407372	Se você é membro do Dodo's Rising, por favor, se identifique pra nossa equipe de segurança.
+407373	Por favor, baixe o app da AmLoco pra interrupções de serviço,	3782	avisos de tempo e um monte de anúncios pop-up.
+407374	Chegando a Downtown.
+407375	Por favor, afastem-se.
 407376	A próxima parada é o Vice City Airport Village.
 407377	Confuso com plano de saúde? Nossos especialistas em seguros estão prontos pra ouvir todas as suas	4871	perguntas e depois direcionar você pra um site onde talvez você consiga respostas.
 407378	Com dificuldade pra pagar o plano de saúde? Experimente medicina alternativa.
 407379	A próxima parada é o Vice City Airport Central.
 407380	Um lembrete importante de saúde: sabemos de uma tendência recente nas redes sociais	4418	envolvendo nosso chafariz. Por favor, não façam. Obrigado.
-407381	A linha do cabelo vai voltar? A gente também.	3052	Vai na Allure e experimenta a nova linha de restauração capilar Lustré Paris. Aproveite 5% de desconto hoje.
-407382	Família Flor! Nossa oficina de forrageamento compassiva foi infelizmente cancelada.	5508	Uma vigília pela alma de Starbeam será realizada no prado ao lado do veneno.
-407383	A próxima é o Centro Cívico da cidade.
+407381	Acha que o seu cabelo vai voltar? A gente também.	3052	Vai na Allure e experimenta a nova linha de restauração capilar Lustré Paris.	7826	Aproveite 5% de desconto hoje.
+407382	Família Flor! Nossa oficina de forrageamento compassivo foi infelizmente cancelada.	5508	Uma vigília pela alma de Starbeam será realizada no prado ao lado da hera venenosa.
+407383	A próxima parada é o Centro Cívico de Vice City.
 407384	A próxima parada é a Estação Big Pine, Centro de Dados SND.
 407385	A próxima parada é a Estação Waning Sand.
 407386	Pela segurança dos animais, por favor, não derramem bebidas alcoólicas nos tanques de toque.
-407387	Este trem está chegando ao Aeroporto de Vice City.
-407388	Terminal. Chegando ao Aeroporto de Vice City.
-407389	Um trem da linha central está se aproximando.
-407390	Estação. O Centro de Artes de Vice City é a...
-407391	Parada. Pela segurança dos nossos técnicos e radiologistas,	2678	não é permitido levar sua scooter de mobilidade pra sala de ressonância.
+407387	Este trem está chegando ao Terminal do Aeroporto de Vice City.
+407388	Chegando ao Aeroporto de Vice City.
+407389	Um trem da Linha Central está se aproximando da estação.
+407390	A próxima parada é o Centro de Artes de Vice City.
+407391	Pela segurança dos nossos técnicos e radiologistas,	2678	não é permitido levar sua scooter de mobilidade pra sala de ressonância.
 407392	Pessoal, a gente entende que o chakra sacral de vocês precisa de elevação vibracional de	5707	vez em quando, mas estamos com pouca bateria, então por favor elevem com moderação.
-407393	Devido ao alto volume de roubos de arraia, nossa exposição interativa de arraias ficará fechada até nova ordem.
-407394	Aviso. Visitem a loja de presentes do Manatee Reef pra uma variedade de pelúcias	3974	e ensinem ao seu pequeno biólogo marinho a importância da vida marítima.
-407395	Pros três indivíduos com a iguana, fiquem avisados, a gente tá de olho.
-407396	Vocês. Moonflowers, a pintura corporal tântrica começa em um minuto.
-407397	Por favor, aguarde as portas abrirem completamente antes de sair da...
+407393	Devido ao alto volume de roubos de arraia,	2604	nossa exposição interativa de arraias ficará fechada até nova ordem.
+407394	Visitem a loja de presentes do Manatee Reef pra uma variedade de pelúcias	3974	e ensinem ao seu pequeno biólogo marinho a importância da vida marítima.
+407395	Pros três indivíduos com a iguana, fiquem avisados: a gente tá de olho em vocês.
+407396	Moonflowers, a pintura corporal tântrica começa em uma hora.
+407397	Por favor, aguarde as portas abrirem completamente antes de sair do trem.
 407398	Código Prata, por favor, permaneçam calmos e aguardem novas instruções.
 407399	Por favor, mantenham nossas estações limpas, defecando só nas áreas designadas.
 407400	Este trem está chegando a Peacock Bay.
@@ -407394,178 +407394,178 @@
 407403	A próxima parada será Tequesta.
 407404	Por favor, aguarde o trem parar completamente antes de começar a embarcar.
 407405	A próxima parada será a Estação Capri.
-407406	Um lembrete amigável pra todos os visitantes: o sêmen de tubarão-touro foi desmentido como soro de rejuvenescimento	5376	e qualquer tentativa de extrair dos nossos animais vai resultar em banimento vitalício.
+407406	Um lembrete amigável pra todos os visitantes:	2790	o sêmen de tubarão-touro foi desmentido como soro de rejuvenescimento	5376	e qualquer tentativa de extrair dos nossos animais vai resultar em banimento vitalício.
 407407	Aguarde a parada total do ônibus antes de descer.
 407408	Chegando ao Fórum.
 407409	Aviso de emergência, Moonflowers. Projeção astral proibida pela próxima hora.
 407410	Chegando ao Centro de Artes de Vice City.
 407411	Este trem está chegando ao Centro Norte.
-407412	O trem está chegando à Estação Waning Sand.
+407412	Este trem está chegando à Estação Waning Sand.
 407413	Chegando ao Tequesta Norte.
 407414	Ei, Moonflowers, alguém que acabou de participar da sessão de pintura corporal	5575	poderia se apresentar na cabana médica? Sem motivo especial.
 407415	Se você teve o bumbum pintado, por favor, não se sente nas almofadas de seda.	4808	Foram feitas à mão, uma a uma, por esse monge super recluso	8776	do Himalaia, e o frete foi super caro.
-407416	Hospital de Vice City. Ninguém entende de fraude em saúde como...
+407416	Hospital de Vice City. Ninguém entende de fraude em saúde como a gente.
 407417	Chegando ao Centro de Vice City.
 407418	Chegando a Crosstown.
-407419	A próxima é Tequesta.
-407420	Parada. Lembrete importante: não dá pra furar a fila da emergência	3390	pra ver um médico se machucando ainda mais.	7074	Você só tá complicando as coisas pra você e pra nossa equipe de limpeza. Obrigado.
+407419	A próxima parada é Tequesta.
+407420	Lembrete importante: não dá pra furar a fila da emergência	3390	pra ver um médico se machucando ainda mais.	7074	Você só tá complicando as coisas pra você e pra nossa equipe de limpeza. Obrigado.
 407421	Amanhã vai ter apresentação de tigela tibetana no palco principal.	4476	Por favor, alguém pode comparecer dessa vez?
 407422	Chegando à Estação Big Pine.
 407423	Chegando ao Shoreline Park.
-407424	A próxima parada é o Centro.
-407425	Nossos nadadores pelados. Tem, inclusive, um limite de sanguessugas recomendado pelo médico.	5243	Então fica de olho nisso, beleza?
+407424	A próxima parada é Downtown.
+407425	Atenção, nadadores pelados. Tem, inclusive, um limite de sanguessugas recomendado pelo médico.	5243	Então fiquem de olho nisso.
 407426	Com licença, senhor do chapéu azul. Isso aqui não é o Frontier Adventure Golf.	4286	Não dá pra mijar na fonte, véi.
-407427	Tem um trem da linha urbana chegando na estação.
-407428	Por favor, reportem todas as malas, pacotes ou idosos largados sozinhos, porque podem ser altamente inflamáveis.
-407429	Esse trem M-Loco tá chegando agora na estação Millport.
+407427	Tem um trem da City Line chegando na estação.
+407428	Por favor, reportem todas as malas, pacotes ou idosos largados sozinhos,	4464	porque podem ser altamente inflamáveis.
+407429	Este trem da AmLoco está chegando à Estação Millport.
 407430	Chegando.
 407431	Chegando agora em Tequesta.
-407432	O Terminal do Aeroporto de Vice City é a próxima.
-407433	Valeu por pegar o Vice, parça.
+407432	A próxima parada é o Terminal do Aeroporto de Vice City.
+407433	Obrigado por viajar no Metrô de Vice City.
 407434	Chegando agora em Liberty Town.
-407435	Esse trem Ambloco tá chegando agora.
+407435	Este trem da AmLoco está chegando.
 407436	Afastem-se. Portas fechando.
 407437	Proibido fumar dentro das nossas instalações.	2691	Se quiser fumar, vai pra área designada lá fora, perto	7144	da Ala de Parto.	9054	E lembrete pra Ala de Parto: mantenham todas as janelas fechadas, por favor.
 407438	Por favor, afastem-se. Um trem AmLoco tá chegando.
-407439	Marido na Milk King. Se você acha que ele pode ser seu, ele tá aqui e feliz da vida.
-407440	Chegando agora em Crosstown.
-407441	Pensando na saúde de todos os visitantes do hospital: banda de mariachi não é permitida nas dependências.	6019	Por favor, parem de contratar banda de mariachi pros seus entes queridos.
-407442	Este trem tá chegando em Shoreline.
-407443	Parque. Este trem tá chegando no Centro.
-407444	O Healing Lodge tá fechado até segunda ordem por causa de um Reiki particularmente volátil.
-407445	Rolou um boato de que alguns organizadores tão de conluio com o Big Bongo.	6487	Mas fica tranquilo, todos os instrumentos de percussão usados aqui são independentes.
-407446	Este trem tá chegando em Fleeka Field.
-407447	Estádio. Interrupções e atrasos no serviço podem acontecer sem aviso.	3459	A gente lamenta muito o transtorno, de verdade.
-407448	Só um lembrete, galera: qualquer reação grave à tinta corporal exige atendimento imediato.
-407449	Gongo. Por favor, aguardem o trem da Linha Central parar completamente.
-407450	Embarque. A próxima parada vai ser Millport.
-407451	Portas fechando. Por favor, afastem-se da porta.
-407452	Portas. A próxima parada vai ser Crosstown.
-407453	A próxima parada vai ser Port Gellhorn.
-407454	Cuidado com o degrau ao...
-407455	Ônibus. Precisa de atendimento médico no estacionamento.	3072	Iguana desacordada. Pode ser insolação, pode ser raiva.
+407439	Temos um marido perdido na Milk King. Se você acha que ele pode ser seu, ele tá aqui e feliz da vida.
+407440	Este trem está chegando a Crosstown.
+407441	Pensando na saúde de todos os visitantes do hospital:	3286	banda de mariachi não é permitida nas dependências.	6019	Por favor, parem de contratar banda de mariachi pros seus entes queridos.
+407442	Este trem está chegando ao Shoreline Park.
+407443	Este trem está chegando a Downtown.
+407444	O Healing Lodge tá fechado até segunda ordem por causa de uma sessão de reiki particularmente volátil.
+407445	Rolou um boato de que alguns organizadores tão de conluio com o Big Bongo.	6487	Mas fiquem tranquilos, todos os instrumentos de percussão usados aqui são de origem independente.
+407446	Este trem está chegando ao Flika Field Stadium.
+407447	Interrupções e atrasos no serviço podem acontecer sem aviso.	3459	Legalmente, lamentamos o transtorno.
+407448	Só um lembrete, galera: qualquer reação grave à tinta corporal exige gongo imediato.
+407449	Por favor, aguarde o trem da Linha Central parar completamente antes de embarcar.
+407450	A próxima parada será a Estação Millport.
+407451	Portas fechando. Por favor, afastem-se das portas.
+407452	A próxima parada será Crosstown.
+407453	A próxima parada será a Estação Port Gellhorn.
+407454	Cuidado com o degrau ao descer do ônibus.
+407455	Precisa-se de atendimento médico no estacionamento.	3072	Iguana desacordada. Pode ser insolação, pode ser raiva.
 407456	Se tiver alguma reclamação, preencha um relatório e manda pra...
 407457	Vice City agradece por vocês manterem nossos trens limpos e sem fumaça.
 407458	Shoreline Park é a próxima parada.
 407459	O Oceanário de Vice City é o lar do único casal de belugas do mesmo sexo do mundo.	4734	Esses animais maravilhosos não são protegidos pela	7365	legislação contra discurso de ódio, mas quem precisa desabafar alguma coisa	11249	pode comprar nosso pacote do balacobaco, todo exclusivo.
-407460	Chegando agora na estação Port Gellhorn.
+407460	Chegando à Estação Port Gellhorn.
 407461	Hospital de Vice City, todos os nossos cirurgiões agora fazem exame de drogas extensivo.	5093	A gente abre exceção pro Roladol. Afinal, ninguém se concentra demais, né?
 407462	O uso de skate, patinete elétrico e bicicleta é estritamente proibido	4485	na plataforma, mesmo que você consiga mandar um kickflip 540 de respeito.
 407463	Ajudem a manter as estações AmLoco limpas. Reduza os respingos ficando longe dos trilhos.
 407464	Este trem AmLoco tá chegando na estação Ambrosia.
-407465	Chegando na estação Ambrosia.
-407466	Estação é a próxima parada.
+407465	Chegando à Estação Ambrosia.
+407466	A próxima parada é a Estação Ambrosia.
 407467	Downtown North é a próxima parada.
 407468	Chegando agora. Obrigado por viajar com a AmLoco.
-407469	Na estação Capri.
-407470	Trem AmLoco chegando agora na Estação Central de Vice City.
+407469	Chegando à Estação Capri.
+407470	Este trem da AmLoco está chegando à Estação Central de Vice City.
 407471	Vai operar? Por tempo limitado, dá pra acrescentar um procedimento estético	4730	no nosso combo dois por um. Pergunta pro seu cirurgião os detalhes.
 407472	Peacock Bay é a próxima parada.
 407473	Crosstown é a próxima parada.
-407474	A parada vai ser Flika Fee Stadium.
+407474	A próxima parada será o Flika Field Stadium.
 407475	Comemorando nosso décimo dia sem esfaqueamentos. Valeu pros atiradores que tornaram isso possível.
 407476	Por favor, evitem sangrar no papel do check-in.
-407477	Um bem-vindo molhado e quentinho da equipe do Oceanário de Vice City.	3733	Lamentamos informar que as corridas de arraia da nossa Liga Júnior foram adiadas por tempo indeterminado.
+407477	Um bem-vindo molhado e quentinho da equipe do Oceanário de Vice City.	3733	Lamentamos informar que as corridas de arraia da nossa	7081	Liga Júnior foram adiadas por tempo indeterminado.
 407478	Oceanário de Vice City. Vem sentir o cheiro da natureza.
 407479	Chegando agora no Terminal do Aeroporto de Vice City.
-407480	A parada vai ser Courthouse.
+407480	A próxima parada será Courthouse.
 407481	Chegando agora em Peacock Bay.
-407482	Chegando na vila do aeroporto de Vice City.
-407483	Trem Loco chegando, por favor aguardem atrás da linha até chegar a sua vez de embarcar.
-407484	A parada vai ser o aeroporto de Vice City.
-407485	O casal que pratica respiração pesada, a gente nunca ia invadir o direito de vocês de explorar os	7201	limites, mas será que dava pra baixar o som ou pelo menos fazer um convite aberto? Ninguém gosta de se sentir excluído.
+407482	Chegando ao Vice City Airport Village.
+407483	Um trem da AmLoco está chegando. Por favor, aguarde atrás da linha até a sua vez de embarcar.
+407484	A próxima parada será o Vice City Airport Central.
+407485	Pro casal praticando respiração intensa: a gente nunca violaria o direito de vocês de explorar seus	7201	limites, mas dá pra fazer menos barulho?	9681	Ou pelo menos convidem todo mundo. Ninguém gosta de ficar de fora.
 407486	Por favor, fiquem cientes de que desmaiar na fila é estritamente proibido.
-407487	A parada vai ser a estação Big Pine, centro de dados SND.
-407488	Trem da linha do aeroporto chegando, por favor fiquem de pé.
-407489	Trem Loco se aproximando da estação.
-407490	A próxima parada vai ser a vila do aeroporto de Vice City.
-407491	A próxima parada vai ser a Estação Central de Vice City.
-407492	Trocas de bebê: por favor, confiram se estão com o recém-nascido certo antes de sair	5590	da nossa maternidade. Depois que saírem das instalações, não tem volta, tá?
-407493	Trem chegando no Centro de Artes de Vice City.
-407494	Chegando em Tequesta.
-407495	Por sua segurança, cuidado ao descer do...
-407496	A parada vai ser o Centro de Artes de Vice City.
-407497	Trem chegando, por favor afastem-se.
-407498	Clientes, parem de perguntar se a gente vende meteoros de sexo, a gente nem sabe o que é isso.
+407487	A próxima parada será a Estação Big Pine, SND Data Center.
+407488	O trem da Linha do Aeroporto está chegando. Por favor, afastem-se.
+407489	Um trem da AmLoco está se aproximando da estação.
+407490	A próxima parada será o Vice City Airport Village.
+407491	A próxima parada será a Estação Central de Vice City.
+407492	Pra evitar trocas infelizes, confira se está com o recém-nascido certo antes de sair	5590	do nosso berçário. Depois de sair das dependências, não aceitamos devoluções.
+407493	Este trem está chegando ao Centro de Artes de Vice City.
+407494	Chegando a Tequesta.
+407495	Para sua segurança, cuidado com o degrau ao sair do trem.
+407496	A próxima parada será o Centro de Artes de Vice City.
+407497	O trem está chegando. Por favor, afastem-se.
+407498	Clientes, por favor, parem de perguntar se vendemos meteoros sexuais. A gente não sabe o que é isso.
 407499	A oficina de trança de pelos pubianos de amanhã foi cancelada.
-407500	Dúvidas? Passa em qualquer um dos nossos balcões de informação da AMLOCO pra pegar um folheto impresso em 1998.
+407500	Tem alguma dúvida?	1116	Visite um dos nossos balcões de informação da AmLoco e pegue um folheto impresso em 1998.
 407501	Por favor, peguem todos os seus pertences antes de descer do trem.
-407502	Trem chegando no Civic de Vice City.
-407503	Obras na plataforma, pode esperar alguns atrasos.	3418	A plataforma vai ficar pronta em algum momento lá no futuro bem distante.
-407504	Galera, por favor, confiram se os seus sinos de vento estão afinados direitinho.
+407502	Este trem está chegando ao Centro Cívico de Vice City.
+407503	Devido às obras na plataforma, pode haver atrasos ocasionais.	3418	As obras devem terminar em algum momento de um futuro muito distante.
+407504	Pessoal, por favor, confiram se os seus sinos de vento estão bem afinados.
 407505	Afastem-se das portas que estão fechando, por favor.
-407506	O café de coral: se nadar, dá pra comer.
-407507	Considere virar um doador financeiro. Você não leva nada com você.
-407508	Você. A próxima parada vai ser Liberty.
-407509	Estação. A próxima parada vai ser Waning Sand.
-407510	Estação. Queremos esclarecer os boatos de que o banheiro masculino	4693	tem propriedades metafísicas poderosas. Isso foi confirmado.
+407506	O Coral Cafe. Se nada, dá pra comer.
+407507	Considere virar doador financeiro. Do caixão não se leva nada.
+407508	A próxima parada será a Estação Liberty Town.
+407509	A próxima parada será a Estação Waning Sand.
+407510	Queremos falar dos boatos de que o banheiro masculino	4693	tem poderosas propriedades metafísicas. Isso foi confirmado.
 407511	Em nome de todos os médicos, enfermeiros e funcionários,	2841	obrigado por escolher ter o seu evento médico aqui no nosso hospital.
-407512	A Estação Gellhorn é a...
-407513	Parada. Por favor, cuidado ao...
-407514	Trem. A próxima parada vai ser Peacock.
-407515	Bay. Você ama a vida marinha tanto quanto a gente? Experimenta o camarão de coco no...
-407516	Café. Quer comer o que os leões-marinhos comem? Passa na área de alimentação e pede o Leão-Marinho.
-407517	Especial. Lembrem, flores-lunares: o cheiro do consumo diário de lentilha	4142	e dos banheiros de compostagem é o cheiro da autenticidade pura.
-407518	Atenção, pacientes, visitantes e funcionários, isto é um	3747	código prata. Por favor, mantenham a calma e fiquem onde estão...
+407512	A próxima parada é a Estação Port Gellhorn.
+407513	Cuidado com o degrau ao sair do trem.
+407514	A próxima parada será Peacock Bay.
+407515	Ama a vida marinha tanto quanto a gente? Experimente o camarão com coco no Coral Cafe.
+407516	Quer comer o que os leões-marinhos comem? Passe na área de alimentação e peça o Especial Leão-Marinho.
+407517	Lembrem, Moonflowers: o cheiro do consumo diário de lentilha	4142	e dos banheiros de compostagem é o cheiro da pura autenticidade.
+407518	Atenção, pacientes, visitantes e funcionários: isto é um	3747	código prata. Por favor, mantenham a calma e fiquem onde estão.
 407519	Este trem do metrô de Vice City tá saindo agora.
-407520	Norte é a próxima parada.
-407521	A próxima parada vai ser o centro.
-407522	Flores-lunares, só um aviso: para de comer do altar, pelo amor de Deus, é perigoso demais.
-407523	Chegando na estação Waning Sand.
-407524	Quer viver o lado selvagem de Leonida? Se você fica assustado com os rios de grama que os locais	7258	curtem, faz nossa trilha selvagem e mantém a natureza a um braço de distância, vigiada por homens com...
-407525	Seu degrau, obrigado.
-407526	Não corre de cadeira de rodas elétrica no shopping. Corrida é ilegal.	4356	Apostar nas corridas é ilegal. Gastar o lucro com maconha é ilegal. Calvin.
-407527	A parada vai ser Ambrosia Station.
-407528	Na estação Millport.
+407520	A próxima parada é Tequesta North.
+407521	A próxima parada será Downtown.
+407522	Moonflowers, só um recadinho: por favor, parem de comer do altar. É super desrespeitoso.
+407523	Chegando à Estação Waning Sand.
+407524	Quer conhecer o lado selvagem de Leonida? Os moradores de Grassrivers te dão arrepios? Experimente	7258	nossa trilha da vida selvagem e mantenha a natureza onde deve estar: longe e vigiada por homens armados.
+407525	Cuidado com o degrau. Obrigado.
+407526	Nada de corrida de scooter de mobilidade no shopping. Corrida é ilegal.	4356	Apostar nas corridas é ilegal. Gastar o lucro em maconha é ilegal, Calvin.
+407527	A próxima parada será a Estação Ambrosia.
+407528	Chegando à Estação Millport.
 407529	Este trem tá chegando no Aeroporto de Vice City, Vila.
-407530	Chegando agora em Downtown North.
-407531	Filho ou filha de pai ou mãe perdido, por favor, passem no nosso balcão de atendimento ao cliente	4217	ou agendem a entrega dele usando o Evergreen Neglect.
-407532	Hospital da Cidade: se você tem plano, a gente tem a cura.
-407533	Segurança, por favor, esperem atrás da linha amarela. Pros daltônicos, tudo bem.
-407534	A próxima parada vai ser Shoreline Park.
+407530	Chegando a Downtown North.
+407531	Ao filho ou filha de um pai perdido: por favor, venha buscá-lo no nosso atendimento	4217	ao cliente, ou agende a entrega dele com o serviço Evergreen Neglect.
+407532	Hospital de Vice City. Se você tem plano de saúde, a gente tem a cura.
+407533	Para sua segurança, aguarde atrás da linha amarela. Para os daltônicos: boa sorte.
+407534	A próxima parada será Shoreline Park.
 407535	Um trem AmLoco tá se aproximando da estação. Por favor, peguem todos os pertences antes de embarcar.
-407536	Procurando um lugar diferente pro seu grande dia? Reserve seu enterro no mar no Oceanário de Vice City hoje.
-407537	Trem chegando no Centro Aeroporto de Vice City.
+407536	Procurando um lugar diferente pro seu grande dia?	3038	Reserve seu enterro no mar no Oceanário de Vice City hoje.
+407537	Este trem está chegando ao Vice City Airport Central.
 407538	Tome cuidado ao descer. Obrigado.
 407539	Chegando agora.
-407540	Fechando. Por favor, afastem-se.
-407541	A próxima é a Estação Liberty Town. A Corte.
-407542	A Casa é a próxima.
+407540	Portas fechando. Por favor, afastem-se.
+407541	A próxima parada é a Estação Liberty Town.
+407542	A próxima parada é Courthouse.
 407543	A próxima parada vai ser Tequesta North.
-407544	Filhos da Mãe Terra, lindos. Vai ser um dia quente. Preparem-se pra se esquentar no calor gostoso da Mãe Terra.	7629	Lembrem de deixar um pedacinho de pele sem pintura. A gente não quer outro caso de insolação em massa.
-407545	Vice City, a gente entende os desafios do dia a dia. Por isso nossa equipe médica é	6360	treinada em luta corpo a corpo. Hospital de Vice City, sempre um passo à frente dos pacientes.
-407546	Controle? Jacaré visto recentemente perto da entrada principal. Pode ter uma perna na boca? Difícil dizer.
-407547	A próxima parada vai ser o Terminal do Aeroporto de Vice City.
-407548	Passeio no Oceanário? Conta pros seus amigos! Marca a gente no Snapmatic, Bleeder ou Life Invader	6470	e concorra automaticamente a uma das nossas camisetas famosas da Extravaganza I Survived the Orca!
-407549	Chegando agora em... Courthouse.
+407544	Filhos da Mãe Terra, lindos. Vai ser um dia quente.	3162	Preparem-se pra se esquentar no calor gostoso da Mãe Terra.	7629	Lembrem de deixar um pedacinho de pele sem pintura. A gente não quer outro caso de insolação em massa.
+407545	No Hospital de Vice City, a gente entende os desafios do dia a dia. Por isso nossa equipe médica é	6360	treinada em combate corpo a corpo. Hospital de Vice City, sempre um passo à frente dos nossos pacientes.
+407546	Controle de animais? Jacaré visto perto da entrada principal.	3782	Talvez com uma perna na boca? Difícil dizer.
+407547	A próxima parada será o Terminal do Aeroporto de Vice City.
+407548	Curtindo o Oceanário? Conte pros amigos! Marque a gente no Snapmatic, Bleeder ou Life Invader	6470	e concorra automaticamente a uma das nossas camisetas famosas "Eu Sobrevivi ao Orca Extravaganza"!
+407549	Este trem está chegando a Courthouse.
 407550	O Metrô de Vice City agradece sua preferência.
-407551	Visitantes, por favor não alimentem nossos polvos ou lulas. Sim, é irônico, mas não é engraçado.	6265	Que tal experimentar uns salgadinhos de quadrado de alguma das nossas máquinas?
+407551	Visitantes, por favor, não deem lula aos nossos polvos. Sim, é irônico, mas não tem graça.	6265	Que tal experimentar uns salgadinhos de lula de uma das nossas máquinas?
 407552	Com dificuldade pra pagar as contas do hospital? Agora oferecemos cirurgia complexa em parcelas.
-407553	Quer economizar tempo? Faça check-in online. Agora dá pra fazer check-in pelo nosso	3755	aplicativo super em conta até 24 horas antes da sua consulta.	8015	Confira o acesso ilimitado aos seus dados pessoais e entre no serviço Gold Express.
+407553	Quer economizar tempo? Faça o check-in online. Agora dá pra fazer pelo nosso	3755	aplicativo, super acessível, até 24 horas antes da consulta.	8015	Tenha acesso ilimitado à sua caixa de dados pessoais e entre no serviço Gold Express.
 407554	Atenção, idosos. Nosso evento de speed dating 55+ tá prestes a começar.	4946	Não morra sozinho. Leve um sugar baby pra casa.
 407555	A próxima parada vai ser Vice City Civic Center.
 407556	Este trem AmLoco tá chegando na estação Capri.
 407557	Filhos da Mãe Terra, o debate foi encerrado.	4097	Ayahuasca é uma substância à base de plantas e, portanto, considerada um remédio natural.
-407558	Trem M-Loco chegando na estação Big Pine.
+407558	Este trem da AmLoco está chegando à Estação Big Pine.
 407559	Por favor, aguardem o trem da linha do aeroporto parar completamente antes de embarcar.
-407560	Não dá pra ir no Oceanário sem passar pela nossa loja de presentes.	4017	Dá um pulo e pega roupas da marca do Oceanário, bichinhos de pelúcia	8701	ou até o seu próprio pedaço de recife de coral genuíno.
-407561	Chegando em Tequesta North.
+407560	Sua visita ao Oceanário não está completa sem passar na nossa loja de presentes.	4017	Passe lá e leve roupas da marca do Oceanário, bichos de pelúcia	8701	ou até o seu próprio pedaço de recife de coral genuíno.
+407561	Chegando a Tequesta North.
 407562	Chegando agora. Por favor, peguem todos os seus pertences antes de descer do trem.
 407563	Esta é uma mensagem pro Greg. Seu banho sonoro tá esfriando.
 407564	A gente recebeu algumas reclamações dos caiaquistas.	3035	Por favor, reduzam os palavrões durante o yoga de mantras. Valeu.
-407565	A próxima é a Estação Central de Vice City.
-407566	Chegando na Estação Flika Field.
+407565	A próxima parada é a Estação Central de Vice City.
+407566	Chegando ao Flika Field Stadium.
 407567	Por favor, cuidado ao descer do trem.
-407568	A próxima parada vai ser downtown north.
+407568	A próxima parada será Downtown North.
 407569	Passageiros podem levar no máximo duas bagagens de mão.	3096	Quem tiver uma terceira bagagem vai ser retirado à força. Obrigado.
-407570	O trem AMLOCO tá chegando.
-407571	Plataforma. O trem da Linha Central tá chegando agora. Por favor, fiquem de pé.
+407570	O trem da AmLoco está se aproximando da plataforma.
+407571	O trem da Linha Central está chegando. Por favor, afastem-se.
 407572	Este é um aviso de segurança. Quem estiver visitando do Sands of Time,	4453	por favor, mantenha a calma e se apresente pra algum funcionário. Valeu.
-407573	Este trem am local tá chegando na Liberty Town.
-407574	Estação, sabiam que a gestação de golfinho dura uns	3782	doze meses? Nossa própria Dippy, a golfinha,	6874	tá grávida e deve dar à luz no outono. Fiquem de olho nos nossos e-mails	10785	pra saber como conseguir ingressos pra festa do chá revelação.
-407575	Millport é a próxima estação.
-407576	A parada Fleeka Field Stadium é a próxima.
-407577	John, John, a gente sabe que você tem muito orgulho do seu chakra raiz, mas não precisa mostrar pros visitantes.
+407573	Este trem da AmLoco está chegando à Estação Liberty Town.
+407574	Sabia que a gravidez dos golfinhos dura aproximadamente	3782	doze meses? A nossa própria Dippy, a golfinha,	6874	está grávida e o bebê nasce neste outono. Fique de olho nos nossos e-mails	10785	pra saber como conseguir ingressos pro chá de revelação.
+407575	A próxima parada é a Estação Millport.
+407576	A próxima parada é o Flika Field Stadium.
+407577	John, John, a gente sabe que você tem muito orgulho do seu chakra raiz,	4402	mas não precisa mostrar pros visitantes.
 407578	E aí, galera, quem vai correr?
 407579	Se precisar alugar carro, a gente tá aqui pra isso.
 407580	Ah, último lugar. Que merda, que azar do caralho.
