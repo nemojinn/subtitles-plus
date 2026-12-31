@@ -10,7 +10,7 @@ use crate::clips::ID;
 use crate::director::{Nearby, Radio, Track};
 use crate::mem::{address, copy, pointer, read, text};
 use crate::screens::{Place, Reading, Source, Wish};
-use crate::street::{Air, Clock, How, Line, Own, People, Person, Talker, plain};
+use crate::street::{Air, Clock, How, Line, Own, People, Person, Talker, between, plain};
 
 pub const STAMP: u32 = 0x6af7_83d4;
 pub const SIZE: u32 = 0x0b06_d000;
@@ -388,7 +388,7 @@ impl Game {
             name,
             on: read::<u8>(id + RADIO_PLAYS)? != 0,
             loud: read(id + RADIO_LOUD)?,
-            meters: Self::between(place, player)?,
+            meters: between(place, player)?,
         })
     }
 
@@ -487,15 +487,9 @@ impl Game {
         Some(pointer(pool)? + place * read::<u32>(pool + 8)? as usize)
     }
 
-    /// How far apart two places are, in meters.
-    fn between(a: [f32; 3], b: [f32; 3]) -> Option<f32> {
-        let squared: f32 = a.iter().zip(b).map(|(a, b)| (a - b).powi(2)).sum();
-        Some(squared.sqrt()).filter(|m| m.is_finite())
-    }
-
-    /// ... and two things.
+    /// How far apart two things are, in meters.
     fn apart(a: usize, b: usize) -> Option<f32> {
-        Self::between(Self::position(a)?, Self::position(b)?)
+        between(Self::position(a)?, Self::position(b)?)
     }
 
     /// The places in a pool that are taken.
@@ -818,6 +812,7 @@ impl People for Game {
         let looks = self.looks(owner);
         Some(Person {
             meters: Self::apart(owner, player)?,
+            at: Self::position(owner),
             player: owner == player,
             man: looks.map(|l| l.0),
             officer: looks.is_some_and(|l| l.1),
@@ -836,7 +831,8 @@ impl People for Game {
         let place = [words[0], words[1], words[2]].map(f32::from_bits);
         let nowhere = place == [0.0; 3];
         Some(Person {
-            meters: if nowhere { 0.0 } else { Self::between(place, Self::position(player)?)? },
+            meters: if nowhere { 0.0 } else { between(place, Self::position(player)?)? },
+            at: (!nowhere).then_some(place),
             player: owner == Some(player),
             man: looks.map(|l| l.0),
             officer: looks.is_some_and(|l| l.1),
@@ -895,7 +891,7 @@ impl People for Game {
         let player = pointer(self.at(PLAYER)).and_then(Self::position);
         let meters = |words: &[u32; SOUND_WORDS]| {
             let place = [words[0], words[1], words[2]].map(f32::from_bits);
-            let meters = player.and_then(|p| Self::between(place, p)).filter(|_| place != [0.0; 3]);
+            let meters = player.and_then(|p| between(place, p)).filter(|_| place != [0.0; 3]);
             meters.map_or("nowhere".into(), |m| format!("{m:.0} m away"))
         };
         let mut all = vec![match People::radio(self) {

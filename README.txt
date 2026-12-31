@@ -80,8 +80,9 @@ changes several at once: Calm, Normal or Everything.
 To keep the screen calm, TVs and people only count within 4 meters. The police,
 Jason, Lucia and anybody who shouts count from 8, megaphones from anywhere.
 A radio around you, like the one in a safehouse, counts within 8 meters and
-while your own is off. The radios of other cars never count. Want more? Raise
-these distances in the menu, up to 100 meters.
+while your own is off. The radios of other cars never count. Once somebody's line was
+up, the rest of their conversation counts from twice the street distance. Want
+more? Raise these distances in the menu, up to 100 meters.
 
 The look can be changed too: size, background, edge and position. Auto, the
 default, follows the game's settings. With anything else the mod draws its

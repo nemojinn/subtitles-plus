@@ -105,6 +105,10 @@ pub struct Settings {
     pub radio_distance: i32,
     pub tv_distance: i32,
     pub street_distance: i32,
+    /// The same for the rest of a conversation, 0 for twice that, and for the
+    /// radios of officers and police cars, 0 for the same as people.
+    pub conversation_distance: i32,
+    pub police_radio_distance: i32,
     /// From how far away a line that is up goes, in meters. 0 is a little
     /// farther than where it comes up, and it's never nearer than that.
     pub tv_cutoff: i32,
@@ -152,6 +156,8 @@ impl Settings {
         radio_distance: 8,
         tv_distance: 4,
         street_distance: 4,
+        conversation_distance: 0,
+        police_radio_distance: 0,
         tv_cutoff: 0,
         street_cutoff: 0,
         shout_cutoff: 0,
@@ -215,6 +221,8 @@ impl Settings {
             "radio_distance" => Field::Number(&mut self.radio_distance, METERS),
             "tv_distance" => Field::Number(&mut self.tv_distance, METERS),
             "street_distance" => Field::Number(&mut self.street_distance, METERS),
+            "conversation_distance" => Field::Number(&mut self.conversation_distance, CUTOFF),
+            "police_radio_distance" => Field::Number(&mut self.police_radio_distance, CUTOFF),
             "tv_cutoff" => Field::Number(&mut self.tv_cutoff, CUTOFF),
             "street_cutoff" => Field::Number(&mut self.street_cutoff, CUTOFF),
             "shout_cutoff" => Field::Number(&mut self.shout_cutoff, CUTOFF),
@@ -416,7 +424,7 @@ pub const FOR_SCENES: Settings = {
 
 /// What a line in the file can begin with.
 #[cfg(test)]
-pub const KEYS: [&str; 36] = [
+pub const KEYS: [&str; 38] = [
     "language",
     "foreign_languages",
     "podcasts",
@@ -435,6 +443,8 @@ pub const KEYS: [&str; 36] = [
     "radio_distance",
     "tv_distance",
     "street_distance",
+    "conversation_distance",
+    "police_radio_distance",
     "tv_cutoff",
     "street_cutoff",
     "shout_cutoff",

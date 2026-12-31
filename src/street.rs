@@ -46,6 +46,8 @@ const SHORTEST: Duration = Duration::from_millis(1200);
 /// But nobody needs longer to read one, whatever noises come after it.
 const TO_READ: Duration = Duration::from_millis(2500);
 const PER_LETTER: Duration = Duration::from_millis(60);
+/// While the sound goes on, it stays this much longer.
+const SPEAKS_ON: Duration = Duration::from_millis(2000);
 /// A text that comes in late, when there's room again, needs this much left.
 const LATE: Duration = Duration::from_millis(600);
 const TAIL: Duration = Duration::from_millis(1000);
@@ -53,6 +55,16 @@ const TAIL: Duration = Duration::from_millis(1000);
 const LEAST: Duration = Duration::from_millis(300);
 /// The same words from two places at once are one person and an echo.
 const ECHO: Duration = Duration::from_millis(500);
+/// The game may move a line to another stream while it plays. It goes on there
+/// within this long.
+const MOVES: Duration = Duration::from_millis(1500);
+/// Once a line of somebody was up, what they and the people this close to them
+/// say, in meters, is one conversation, until there's nothing for so long.
+const TOGETHER: f32 = 4.0;
+const SILENCE: Duration = Duration::from_secs(10);
+/// It may be this many times as far away as other lines, unless the settings say
+/// how far.
+const TALKS_ON: f32 = 2.0;
 /// Farther away than this, nobody can be heard: then it's the wrong person.
 const EARSHOT: f32 = 300.0;
 /// A line that is up stays until they're this much farther away than allowed,
@@ -153,6 +165,7 @@ pub enum Clock {
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Person {
     pub meters: f32,
+    pub at: Option<[f32; 3]>,
     /// The one the player plays.
     pub player: bool,
     pub man: Option<bool>,
@@ -218,9 +231,21 @@ enum Speaker {
     Sound(usize),
 }
 
+/// Somebody who had a line up.
+struct Party {
+    who: Speaker,
+    at: Option<[f32; 3]>,
+    /// They were near enough by themselves. Only then do the people around them
+    /// count, or it would go on through a whole crowd.
+    near: bool,
+    until: Instant,
+}
+
 struct Speech {
     number: u32,
     stream: Key,
+    /// Another stream with the same sound.
+    twin: Option<Key>,
     clip: u32,
     voice: Voice,
     /// Piece by piece, each with the ms that it starts at.
@@ -230,6 +255,8 @@ struct Speech {
     words: Vec<Vec<String>>,
     /// When the game began to get the sound ready. That's when we hear of it.
     first: Instant,
+    /// When we did. It may have been going on for a while.
+    noticed: Instant,
     /// When the player began to hear it, as far as we know.
     began: Instant,
     /// That's by the game's clock.
@@ -251,6 +278,8 @@ struct Speech {
     /// out of those around, the nearest one is this far away.
     air: Option<Air>,
     radio: Option<f32>,
+    /// It's part of a conversation that was up.
+    talks_on: bool,
     /// It has been on screen, and since when it is.
     up: Option<Instant>,
     seen: bool,
@@ -275,6 +304,7 @@ struct Speech {
 #[derive(Default)]
 pub struct Street {
     speeches: Vec<Speech>,
+    parties: Vec<Party>,
     count: u32,
     paused: Option<Instant>,
     /// Lines in a row whose speaker we didn't find.
@@ -322,6 +352,12 @@ fn nearest(
     heard.min_by(|a, b| away(a).0.cmp(&away(b).0).then(away(a).1.total_cmp(&away(b).1)))
 }
 
+/// How far apart two places are, in meters.
+pub fn between(a: [f32; 3], b: [f32; 3]) -> Option<f32> {
+    let squared: f32 = a.iter().zip(b).map(|(a, b)| (a - b).powi(2)).sum();
+    Some(squared.sqrt()).filter(|m| m.is_finite())
+}
+
 /// The words of a text: for telling whether two people heard the same.
 fn words(text: &str) -> Vec<String> {
     let word = |w: &str| w.chars().filter(|c| c.is_alphanumeric()).flat_map(char::to_lowercase).collect::<String>();
@@ -361,6 +397,26 @@ pub fn plain(line: &str) -> String {
 fn words_of_theirs(line: &str) -> [Vec<String>; 2] {
     let line = bare(line);
     [words(&line), words(line.split_once(": ").map_or("", |(_, text)| text))]
+}
+
+/// From how far away the rest of a conversation counts. Where a line that is up
+/// goes, the next one doesn't come up.
+fn talks_on(settings: &Settings) -> f32 {
+    let near = settings.street_distance as f32;
+    let far = match settings.conversation_distance {
+        0 => near * TALKS_ON,
+        meters => meters as f32,
+    };
+    let cutoff = if settings.street_cutoff == 0 { far } else { settings.street_cutoff as f32 };
+    far.min(cutoff).max(near)
+}
+
+/// ... and an officer's or a police car's radio.
+fn radio_reach(settings: &Settings) -> f32 {
+    match settings.police_radio_distance {
+        0 => settings.street_distance as f32,
+        meters => meters as f32,
+    }
 }
 
 impl Speech {
@@ -404,8 +460,8 @@ impl Speech {
         let next = self.text.get(i + 1).map(|(t, _)| self.began + Duration::from_millis((*t).into()));
         // It takes as long to read one that comes a little late.
         let from = self.up.unwrap_or(now).clamp(start, start + LATE);
-        let over =
-            (self.ends + HOLD).max(from + SHORTEST).min(from + TO_READ + PER_LETTER * text.chars().count() as u32);
+        let read = from + TO_READ + PER_LETTER * text.chars().count() as u32;
+        let over = (self.ends + HOLD).max(from + SHORTEST).min(read + SPEAKS_ON);
         // Somebody who got cut short won't get to the next piece.
         let until = next.filter(|&next| next < self.ends).map_or(over, |next| over.min(next));
         let least = LEAST.min(Duration::from_millis(talk.ms(self.clip).into()));
@@ -489,6 +545,7 @@ impl Speech {
             (_, Voice::Announcement) => near * ANNOUNCED,
             (How::Shouted, _) | (_, Voice::Jason | Voice::Lucia) => near * FARTHER,
             _ if self.officer() => near * FARTHER,
+            _ if self.talks_on => talks_on(settings),
             _ => near,
         }
     }
@@ -501,7 +558,7 @@ impl Speech {
             (Some(Air::Around), Some(meters)) => {
                 // However it was said, that's a small speaker. But whoever says
                 // it can be near, too.
-                let radio = meters / settings.street_distance as f32;
+                let radio = meters / radio_reach(settings);
                 if matches!(self.speaker, Some(Speaker::Person(..))) { radio.min(person) } else { radio }
             }
             (Some(_), _) => 0.0,
@@ -515,12 +572,12 @@ impl Speech {
             meters <= if cutoff == 0 { reach * LEEWAY } else { reach.max(cutoff as f32) }
         };
         let (near, reach) = (settings.street_distance as f32, self.reach(settings));
-        let cutoff = if reach > near { settings.shout_cutoff } else { settings.street_cutoff };
+        let cutoff = if reach > near && !self.talks_on { settings.shout_cutoff } else { settings.street_cutoff };
         let person = within(self.meters, reach, cutoff);
         match (self.air, self.radio) {
             (None, _) => person,
             (Some(Air::Around), Some(meters)) => {
-                within(meters, near, settings.police_radio_cutoff)
+                within(meters, radio_reach(settings), settings.police_radio_cutoff)
                     || person && matches!(self.speaker, Some(Speaker::Person(..)))
             }
             (Some(_), _) => true,
@@ -613,6 +670,7 @@ impl Street {
     /// There is nothing to show and nobody to follow.
     pub fn clear(&mut self) {
         self.speeches.clear();
+        self.parties.clear();
         self.paused = None;
     }
 
@@ -621,17 +679,35 @@ impl Street {
         self.paused.get_or_insert(now);
     }
 
-    fn hear(&mut self, talk: &Talk, news: News) {
-        let old = self.speeches.iter_mut().filter(|s| s.stream == news.stream);
-        old.filter(|s| s.ends > news.at).for_each(|s| (s.ends, s.cut) = (news.at, true));
+    fn hear(&mut self, now: Instant, talk: &Talk, news: News) {
+        for s in self.speeches.iter_mut().filter(|s| news.cuts && s.ends > news.at) {
+            match s.twin {
+                _ if s.twin == Some(news.stream) => s.twin = None,
+                _ if s.stream != news.stream => {}
+                Some(twin) => (s.stream, s.twin) = (twin, None),
+                None => (s.ends, s.cut) = (news.at, true),
+            }
+        }
         let Some(clip) = news.begins else {
             return;
         };
-        let echo = |s: &Speech| {
-            let (a, b) = (s.first, news.at);
-            s.clip == clip && s.stream != news.stream && a.max(b).duration_since(a.min(b)) < ECHO
-        };
-        if self.speeches.len() >= MOST || self.speeches.iter().any(echo) {
+        let apart = |s: &Speech| s.first.max(news.at).duration_since(s.first.min(news.at));
+        let mut same = self.speeches.iter_mut().filter(|s| s.clip == clip);
+        // It has to be from before the cut, or somebody says it once more.
+        let goes_on = |s: &Speech| news.at < s.ends && apart(s) < MOVES;
+        let echo = |s: &Speech| s.stream != news.stream && apart(s) < ECHO;
+        if let Some(s) = same.find(|s| if s.cut { goes_on(s) } else { echo(s) }) {
+            if s.cut {
+                // It goes on, maybe after a moment without it.
+                s.began = news.at + s.began.saturating_duration_since(s.first);
+                s.ends = s.began + Duration::from_millis(talk.ms(clip).into());
+                (s.first, s.stream, s.cut, s.timed) = (news.at, news.stream, false, false);
+            } else {
+                s.twin = Some(news.stream);
+            }
+            return;
+        }
+        if self.speeches.len() >= MOST {
             return;
         }
         self.count += 1;
@@ -639,23 +715,26 @@ impl Street {
         self.speeches.push(Speech {
             number: self.count,
             stream: news.stream,
+            twin: None,
             clip,
             voice,
             words: words_of_ours(&text),
             text,
             first: news.at,
+            noticed: now,
             began: news.at,
             timed: false,
             ready: false,
             ends: news.at + Duration::from_millis(talk.ms(clip).into()),
             cut: false,
-            search: news.at,
+            search: now,
             speaker: None,
             person: None,
             line: None,
             meters: 0.0,
             air: voice.on_radio().then_some(Air::Ears),
             radio: None,
+            talks_on: false,
             up: None,
             seen: false,
             late: None,
@@ -674,7 +753,7 @@ impl Street {
     /// talking goes before one who has said it some time ago.
     fn find(&mut self, now: Instant, talk: &Talk, game: &impl People) {
         let searching = |s: &Speech| {
-            let late = now.saturating_duration_since(s.first) >= SEARCH;
+            let late = now.saturating_duration_since(s.noticed) >= SEARCH;
             s.speaker.is_none() && !s.voice.calls() && now >= s.search && !late
         };
         if !self.speeches.iter().any(searching) {
@@ -684,7 +763,7 @@ impl Street {
         self.people = list.as_ref().map(Vec::len);
         let talkers = list.unwrap_or_default();
         for s in self.speeches.iter_mut().filter(|s| searching(s)) {
-            s.search = if now < s.first + KEEN { now } else { now + AGAIN };
+            s.search = if now < s.noticed + KEEN { now } else { now + AGAIN };
             let (id, officer) = (talk.id(s.clip), s.officer());
             let people = |live| {
                 let line = move |t: &Talker| t.lines.iter().copied().find(|l| l.live == live && is_take(l.name, id));
@@ -697,7 +776,7 @@ impl Street {
             };
             let found = nearest(id, officer, people(true)).or_else(|| nearest(id, officer, others()));
             // The game may just be late to put the right one in its list.
-            let silent = || nearest(id, officer, people(false)).filter(|_| now >= s.first + WAIT);
+            let silent = || nearest(id, officer, people(false)).filter(|_| now >= s.noticed + WAIT);
             if let Some((who, line, person)) = found.or_else(silent) {
                 let unheard = person.meters > FAR && matches!(line.how, How::Spoken | How::Shouted);
                 s.air = line.air.or(s.air).or((officer && unheard).then_some(Air::Ears));
@@ -750,9 +829,11 @@ impl Street {
             let gone = now.saturating_duration_since(since);
             for s in &mut self.speeches {
                 (s.first, s.began, s.ends) = (s.first + gone, s.began + gone, s.ends + gone);
+                s.noticed += gone;
             }
+            self.parties.iter_mut().for_each(|p| p.until += gone);
         }
-        news.iter().for_each(|&n| self.hear(talk, n));
+        news.iter().for_each(|&n| self.hear(now, talk, n));
         self.speeches.retain(|s| s.wanted(settings));
         self.find(now, talk, game);
         let theirs: Vec<_> = screen.theirs.iter().flat_map(|line| words_of_theirs(line)).collect();
@@ -792,8 +873,16 @@ impl Street {
         self.study(now, talk, game);
         let room = screen.room.saturating_sub(screen.theirs.len());
 
+        self.parties.retain(|p| now < p.until);
+
         // What keeps each of them off the screen.
         for s in &mut self.speeches {
+            if !s.seen {
+                s.talks_on = self.parties.iter().any(|p| {
+                    let close = || s.person.and_then(|q| between(q.at?, p.at?)).is_some_and(|m| m <= TOGETHER);
+                    Some(p.who) == s.speaker || p.near && close()
+                });
+            }
             let near = if s.up.is_some() { s.stays(settings) } else { s.away(settings) <= 1.0 };
             let known = s.known(now) || self.blind;
             let hurdle = match () {
@@ -844,8 +933,25 @@ impl Street {
             let shown = said.iter().any(|a| a.key.0 == s.number);
             s.up = shown.then(|| s.up.unwrap_or(now));
             s.seen |= shown;
+            // The player's own words don't make everybody around them count.
+            let Some((who, person)) = s.speaker.zip(s.person).filter(|(_, p)| shown && !p.player) else {
+                continue;
+            };
+            let near = person.meters <= settings.street_distance as f32;
+            match self.parties.iter_mut().find(|p| p.who == who) {
+                Some(p) => (p.at, p.near, p.until) = (person.at, near || p.near, now + SILENCE),
+                None => self.parties.push(Party { who, at: person.at, near, until: now + SILENCE }),
+            }
         }
         self.write_down(settings, now, talk);
+        // The next one to complain that a line went too early can tell why.
+        let stopped = |s: &&Speech| s.over(now, talk) && s.seen && s.cut;
+        let stopped = self.speeches.iter().filter(stopped).filter_map(|s| {
+            let (heard, all) = (s.ends.saturating_duration_since(s.began).as_millis() as u32, talk.ms(s.clip));
+            let what = format!("stopped after {heard} of {all} ms: {}", s.text.first()?.1);
+            (heard + 500 < all).then_some((s.air.is_some(), what))
+        });
+        stopped.collect::<Vec<_>>().iter().for_each(|(radio, what)| self.note(*radio, what));
         self.speeches.retain(|s| !s.over(now, talk));
         said.sort_by_key(|s| s.key);
         said
@@ -1035,7 +1141,8 @@ mod tests {
             // The sound of a line that is over is gone.
             let lines = vec![super::tests::line(line, live, if live { place as usize } else { 0 })];
             town.talkers.push(Talker { place, owner: 0x1000 + place as usize, lines });
-            town.people.push((place, Person { meters, player: meters == 0.0, man: Some(man), officer: false }));
+            town.people
+                .push((place, Person { meters, at: None, player: meters == 0.0, man: Some(man), officer: false }));
         }
         /// The one who came last says it like this, and may be with the police.
         fn like(&self, how: How, officer: bool) {
@@ -1050,11 +1157,11 @@ mod tests {
         }
         /// These clips begin, each on its stream.
         fn says(&mut self, lines: &[(u32, u32)]) {
-            let begins = |&(stream, clip)| News { stream: (1, stream), at: self.now, begins: Some(clip) };
+            let begins = |&(stream, clip)| News { stream: (1, stream), at: self.now, begins: Some(clip), cuts: true };
             self.news.extend(lines.iter().map(begins));
         }
         fn stops(&mut self, stream: u32) {
-            self.news.push(News { stream: (1, stream), at: self.now, begins: None });
+            self.news.push(News { stream: (1, stream), at: self.now, begins: None, cuts: true });
         }
         /// What is up this many milliseconds later.
         fn after(&mut self, ms: u64) -> Vec<String> {
@@ -1140,6 +1247,82 @@ mod tests {
     }
 
     #[test]
+    fn a_line_goes_on_in_another_stream() {
+        // The game moves it, in either order, or picks it up again after a moment.
+        for (stops, pause, starts) in [(0, 0, 10), (10, 0, 0), (0, 600, 0)] {
+            let mut c = corner();
+            c.puts(3, "rant", true, 5.0, false);
+            c.says(&[(3, 5)]);
+            assert_eq!(c.after(1000), ["Woman: First."]);
+            // By when it began, as far as the new stream can tell.
+            let began = c.now - Duration::from_millis(1000 - 10) + Duration::from_millis(pause);
+            let on = News { stream: (1, 4), at: began, begins: Some(5), cuts: false };
+            if starts < stops {
+                c.news.push(on);
+                c.after(stops);
+                c.stops(3);
+            } else {
+                c.stops(3);
+                c.after(starts + pause);
+                c.news.push(on);
+            }
+            assert_eq!(c.after(1500), ["Woman: Then."], "{stops} {pause} {starts}");
+            assert_eq!(c.after(2000), ["Woman: Last."], "{stops} {pause} {starts}");
+        }
+        // Heard of when it had been going on for longer than we look for somebody.
+        let mut c = corner();
+        c.puts(3, "rant", true, 5.0, false);
+        let began = c.now - Duration::from_millis(2500);
+        c.news.push(News { stream: (1, 3), at: began, begins: Some(5), cuts: false });
+        assert_eq!(c.after(50), ["Woman: Then."]);
+        // The game had it all ready and has given the stream to something else.
+        c.news.push(News { stream: (1, 3), at: c.now, begins: Some(6), cuts: false });
+        assert_eq!(c.after(1700), ["Woman: Last."]);
+    }
+
+    #[test]
+    fn a_conversation_goes_on_farther_away() {
+        // How far away the answer is and the two are from each other, with which
+        // distance and cutoff, and whether it comes up.
+        for (meters, apart, distance, cutoff, up) in [
+            (25.0, 3.0, 0, 0, true),
+            (31.0, 3.0, 0, 0, false),
+            (25.0, 5.0, 0, 0, false),
+            (25.0, 3.0, 20, 0, false),
+            (40.0, 3.0, 50, 0, true),
+            (25.0, 3.0, 0, 20, false),
+            (25.0, 3.0, 1, 0, false),
+        ] {
+            let mut c = corner();
+            (c.settings.conversation_distance, c.settings.street_cutoff) = (distance, cutoff);
+            let stand = |c: &Corner, x| c.town.borrow_mut().people.last_mut().unwrap().1.at = Some([x, 0.0, 0.0]);
+            c.puts(2, "hey", true, meters, true);
+            stand(&c, apart);
+            c.says(&[(2, 6)]);
+            assert!(c.after(1500).is_empty());
+            c.puts(1, NAME, true, 14.0, false);
+            stand(&c, 0.0);
+            c.says(&[(1, 0)]);
+            assert_eq!(c.after(100), ["Woman: Hi."]);
+            c.after(3000);
+            c.puts(2, "hey", true, meters, true);
+            stand(&c, apart);
+            c.says(&[(2, 6)]);
+            assert_eq!(!c.after(100).is_empty(), up, "{meters} {apart} {distance} {cutoff}");
+            // Somebody next to the second one isn't part of it.
+            c.puts(3, "rant", true, 29.0, true);
+            stand(&c, apart + 3.0);
+            c.says(&[(3, 5)]);
+            assert!(!c.after(600).iter().any(|l| l.contains("First")));
+            // It's over after a while.
+            c.after(14_000);
+            c.puts(2, "hey", true, meters, true);
+            c.says(&[(2, 6)]);
+            assert!(c.after(100).is_empty());
+        }
+    }
+
+    #[test]
     fn a_line_stays_long_enough_to_read_and_no_longer() {
         let mut c = corner();
         c.puts(1, "hey", true, 5.0, true);
@@ -1148,7 +1331,7 @@ mod tests {
         assert!(c.after(20).is_empty());
         c.puts(1, "cough", true, 5.0, true);
         c.says(&[(1, 7)]); // 18 s
-        assert_eq!(c.after(2740), ["Man: Hey."]);
+        assert_eq!(c.after(4740), ["Man: Hey."]);
         assert!(c.after(20).is_empty());
         // Cut short.
         c.puts(1, "rant", true, 5.0, true);
@@ -1327,7 +1510,7 @@ mod tests {
     #[test]
     fn finds_those_who_are_not_in_the_list() {
         let mut c = corner();
-        let guest = |meters| Person { meters, player: false, man: None, officer: false };
+        let guest = |meters| Person { meters, at: None, player: false, man: None, officer: false };
         c.town.borrow_mut().others = vec![
             (line(NAME, true, 7), guest(40.0)),
             (line(NAME, true, 8), Person { man: Some(false), ..guest(4.0) }),
@@ -1370,7 +1553,7 @@ mod tests {
         assert_eq!(c.after(100), ["Announcement: Thank you."]);
         c.after(3000);
         // Unless we know where the speaker is.
-        let place = |meters| Person { meters, player: false, man: None, officer: false };
+        let place = |meters| Person { meters, at: None, player: false, man: None, officer: false };
         for (meters, shows) in [(60.0, true), (90.0, false)] {
             c.town.borrow_mut().others = vec![(line("bus_arrives", true, 7), place(meters))];
             c.says(&[(1, 10)]);
@@ -1624,7 +1807,7 @@ mod tests {
         c.after(3000);
         // Without a place.
         let caller = Line { air: Some(Air::Ears), ..line("stop_police", true, 7) };
-        let nowhere = Person { meters: 0.0, player: false, man: None, officer: false };
+        let nowhere = Person { meters: 0.0, at: None, player: false, man: None, officer: false };
         c.town.borrow_mut().others = vec![(caller, nowhere)];
         c.puts(1, "cough", true, 5.0, true);
         c.says(&[(1, 2)]);
@@ -1675,7 +1858,7 @@ mod tests {
         }
         // Without a place it isn't in our ears.
         let caller = Line { air: Some(Air::Around), ..line("stop_police", true, 7) };
-        let nowhere = Person { meters: 0.0, player: false, man: None, officer: false };
+        let nowhere = Person { meters: 0.0, at: None, player: false, man: None, officer: false };
         c.town.borrow_mut().others = vec![(caller, nowhere)];
         c.town.borrow_mut().radio = Some(20.0);
         c.says(&[(1, 2)]);
@@ -1698,6 +1881,19 @@ mod tests {
             "Police radio, Officer 200.0 m away, on a radio 9.0 m away: I lost them.",
         ];
         assert_eq!(c.log(), log);
+    }
+
+    #[test]
+    fn the_radio_has_its_own_distance() {
+        for (distance, radio, up) in [(0, 14.0, true), (3, 14.0, false), (3, 2.5, true), (30, 25.0, true)] {
+            let mut c = corner();
+            c.settings.police_radio_distance = distance;
+            c.town.borrow_mut().radio = Some(radio);
+            c.puts(2, "stop_police", true, 200.0, true);
+            c.calls_in(Air::Around);
+            c.says(&[(2, 2)]);
+            assert_eq!(!c.after(300).is_empty(), up, "{distance} {radio}");
+        }
     }
 
     #[test]
@@ -1762,7 +1958,7 @@ mod tests {
         c.says(&[(1, 0), (2, radio(0))]);
         assert_eq!(c.after(300), ["Man: Hi.", "Dispatch: He's in a van."]);
         c.after(4000);
-        c.puts(1, "cough", true, 20.0, true);
+        c.puts(4, "cough", true, 20.0, true);
         c.says(&[(1, 7)]);
         assert!(c.after(300).is_empty());
         c.settings.street_distance = 20;

@@ -42,6 +42,9 @@ pub struct News {
     pub at: Instant,
     /// Index into the talk's clips.
     pub begins: Option<u32>,
+    /// What was on this stream before wasn't over. The game decodes some sounds
+    /// long before they're heard, so without this they play on.
+    pub cuts: bool,
 }
 
 #[derive(Default)]
@@ -90,11 +93,18 @@ impl Stream {
         self.talk = None;
     }
 
-    /// The same for what is in `Talk`. True if it's the start.
-    fn talks(&mut self, (clip, packet): (u32, u32)) -> bool {
+    /// The same for what is in `Talk`. If it's the start, this says whether it
+    /// cuts something else short.
+    fn talks(&mut self, talk: &Talk, (clip, packet): (u32, u32)) -> Option<bool> {
         let before = self.talk.replace((clip, packet));
-        before.is_none_or(|(old, n)| old != clip || n > packet)
+        let starts = before.is_none_or(|(old, n)| old != clip || n > packet);
+        starts.then(|| before.is_some_and(|before| unfinished(talk, before)))
     }
+}
+
+/// Whether there's more to come of a clip at this packet.
+fn unfinished(talk: &Talk, (clip, n): (u32, u32)) -> bool {
+    n + TAIL < talk.packets(clip)
 }
 
 fn lock<T>(what: &Mutex<T>) -> MutexGuard<'_, T> {
@@ -135,10 +145,10 @@ impl Ears {
         if let Some(place) = self.library.find(print) {
             self.streams().entry(key).or_default().found(place, now);
         } else if let Some((clip, n)) = self.talk.find(print)
-            && self.streams().entry(key).or_default().talks((clip, n))
+            && let Some(cuts) = self.streams().entry(key).or_default().talks(&self.talk, (clip, n))
         {
             let since = Duration::from_millis(Talk::after(clip, n).into());
-            self.tell(News { stream: key, at: now.checked_sub(since).unwrap_or(now), begins: Some(clip) });
+            self.tell(News { stream: key, at: now.checked_sub(since).unwrap_or(now), begins: Some(clip), cuts });
         }
     }
 
@@ -146,8 +156,8 @@ impl Ears {
     pub fn reset(&self, connection: usize, stream: u32) {
         let key = (connection, stream);
         let was = self.streams().remove(&key).and_then(|s| s.talk);
-        if was.is_some_and(|(clip, n)| n + TAIL < self.talk.packets(clip)) {
-            self.tell(News { stream: key, at: Instant::now(), begins: None });
+        if was.is_some_and(|was| unfinished(&self.talk, was)) {
+            self.tell(News { stream: key, at: Instant::now(), begins: None, cuts: true });
         }
     }
 
@@ -275,6 +285,14 @@ mod tests {
         }
         (0..15).for_each(|n| e.packet(1, 3, &packet(70, n)));
         assert_eq!(said(&e), [(2, Some(0)), (2, Some(0)), (3, Some(0))]);
+        // Whether one that is followed by another was over by then.
+        for (heard, cuts) in [(15, true), (50, false)] {
+            (0..heard).for_each(|n| e.packet(1, 6, &packet(70, n)));
+            (0..15).for_each(|n| e.packet(1, 6, &packet(71, n)));
+            assert_eq!(e.news().iter().map(|n| n.cuts).collect::<Vec<_>>(), [false, cuts]);
+            e.reset(1, 6);
+            e.news();
+        }
         // When we miss the start, the time still counts from there.
         let before = Instant::now();
         (8..12).for_each(|n| e.packet(1, 4, &packet(71, n)));

@@ -44,6 +44,8 @@ lyrics	Suas próprias letras	Mostra a letra de uma música a partir de um arquiv
 radio_distance	Distância do rádio, metros	A que distância um rádio da casa precisa estar. O normal é 8.
 tv_distance	Distância da TV, metros	A que distância uma TV precisa estar. O normal é 4.
 street_distance	Distância na rua, metros	A que distância as pessoas precisam estar. A polícia, Jason, Lucia e gritos contam do dobro. O normal é 4.
+conversation_distance	Distância da conversa, metros	A que distância pode estar o resto de uma conversa que já apareceu. 0 é o dobro da distância na rua. O normal é 0.
+police_radio_distance	Distância do rádio da polícia, metros	A que distância pode estar o rádio de um policial ou de uma viatura. 0 é a distância na rua. O normal é 0.
 :Cutoff	Limite
 tv_cutoff	Limite da TV, metros	A esta distância, uma TV perde a legenda. 0 é um pouco além de onde ela aparece. O normal é 0.
 street_cutoff	Limite na rua, metros	O mesmo para as pessoas. 0 é um pouco além de onde a legenda aparece. O normal é 0.

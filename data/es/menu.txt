@@ -44,6 +44,8 @@ lyrics	Tus propias letras	Muestra la letra de una canción desde un archivo .lrc
 radio_distance	Distancia de radio, metros	A qué distancia tiene que estar una radio de casa. Lo normal es 8.
 tv_distance	Distancia de TV, metros	A qué distancia tiene que estar una tele. Lo normal es 4.
 street_distance	Distancia en la calle, metros	A qué distancia tiene que estar la gente. La policía, Jason, Lucia y los gritos cuentan desde el doble. Lo normal es 4.
+conversation_distance	Distancia de conversación, metros	A qué distancia tiene que estar el resto de una conversación cuando ya salió una línea. 0 es el doble de la distancia en la calle. Lo normal es 0.
+police_radio_distance	Distancia de radio policial, metros	A qué distancia tiene que estar la radio de un agente o de su coche. 0 es la distancia en la calle. Lo normal es 0.
 :Cutoff	Límite
 tv_cutoff	Límite de TV, metros	A esta distancia, una tele pierde su subtítulo. 0 es un poco más lejos de donde aparece. Lo normal es 0.
 street_cutoff	Límite en la calle, metros	Lo mismo para la gente. 0 es un poco más lejos de donde aparece el subtítulo. Lo normal es 0.

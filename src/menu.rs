@@ -147,6 +147,16 @@ pub const PAGE: &[Tab] = &[
                         c"Street distance, meters",
                         c"How close people have to be. The police, Jason, Lucia and shouts count from twice as far. Normal is 4.",
                     ),
+                    (
+                        "conversation_distance",
+                        c"Conversation distance, meters",
+                        c"How close the rest of a conversation has to be, once a line of it was up. 0 is twice the street distance. Normal is 0.",
+                    ),
+                    (
+                        "police_radio_distance",
+                        c"Police radio distance, meters",
+                        c"How close the radio of an officer or a police car has to be. 0 is the street distance. Normal is 0.",
+                    ),
                 ],
             ),
             (
@@ -706,7 +716,7 @@ mod tests {
         let old = Table { size: std::mem::offset_of!(Table, _is_menu_open) as u32, _minor: 0, ..table() };
         let (_, missing) = unsafe { put_up(&old, &Settings::default(), &Texts::default()) }.unwrap();
         let up = UP.take();
-        assert_eq!((up.len(), missing), (1 + rows().count() - 16, 16)); // no headings, numbers or lists
+        assert_eq!((up.len(), missing), (1 + rows().count() - 18, 18)); // no headings, numbers or lists
         assert!(up.iter().all(|row| row.range.is_none()));
         let refused = |table: *const Table| unsafe { put_up(table, &Settings::default(), &Texts::default()) }.is_none();
         assert!(refused(std::ptr::null()));
