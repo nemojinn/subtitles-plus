@@ -32,8 +32,8 @@ The full list is in the [changelog](CHANGELOG.md).
 | | English | Spanish | Russian | French | Portuguese (Brazil) |
 | --- | :---: | :---: | :---: | :---: | :---: |
 | Radio and podcasts | 100% | 100% | 100% | 99% | 99% |
-| TV and phone | 100% | 100% | 100% | 70% | 99% |
-| Police radio | 100% | 100% | 100% | 94% | 99% |
+| TV and phone | 100% | 100% | 100% | 99% | 99% |
+| Police radio | 100% | 100% | 100% | 99% | 99% |
 | [Street](#street-talk) | 100% | 12% | 0% | 0% | 24% |
 
 That's how much of the text is translated. What isn't shows in English.

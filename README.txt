@@ -50,8 +50,8 @@ WHAT GETS SUBTITLES
 
 The text is in English, Spanish, Russian, French and Portuguese (Brazil), and
 follows the game's language. You can also choose one in the menu. Street talk is
-partly in Spanish and Portuguese, and not in Russian or French yet. A few other parts of the French are missing
-too. What isn't translated shows in English. Song lyrics aren't in it. Most of
+partly in Spanish and Portuguese, and not in Russian or French
+yet. What isn't translated shows in English. Song lyrics aren't in it. Most of
 the street lines were written down by a machine, so expect a wrong word now and
 then.
 
