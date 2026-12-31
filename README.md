@@ -72,7 +72,7 @@ In Spanish, the short things people say most are translated, about 51,000 lines.
 
 You need GTA VI build 1.0.2.1 and [VISE](https://github.com/letilav0/VISE/releases) 0.9.10 or later, on any launcher that VISE runs on: Vodka, Vodka Continued, Tequila, LMB, Darner, Suspect, PengVIn and others. Download the zip from [Releases](https://github.com/nemojinn/subtitles-plus/releases).
 
-**With the installer:** close the game, unpack the whole zip and double-click `Install.cmd`. It looks for VISE on your computer, shows the launchers it's in, copies the mod to the ones you choose, and asks before it switches off a mod that clashes with this one.
+**With the installer:** close the game, unpack the whole zip and double-click `Install.cmd`. It looks for VISE on your computer, shows the launchers it's in with the one you played last on top, copies the mod to the ones you choose with the arrow keys and Space, and asks before it switches off a mod that clashes with this one.
 
 **On Linux**, for launchers that use Proton like PengVIn: run `./install.sh`.
 

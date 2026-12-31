@@ -7,9 +7,10 @@
 #
 #   -Uninstall   takes the mod out
 #   -Folder      a folder to use instead of looking for one
-#   -All         every place it finds, without asking which one
+#   -All         every launcher it finds, without asking which one
+#   -Everywhere  looks through all drives right away, not only where launchers usually are
 #   -Yes         answers every question with its default
-param([switch]$Uninstall, [string]$Folder, [switch]$All, [switch]$Yes)
+param([switch]$Uninstall, [string]$Folder, [switch]$All, [switch]$Everywhere, [switch]$Yes)
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'   # it has a bar of its own
 
@@ -39,12 +40,16 @@ $Launchers = @(
     @('dilih*', 'DILIH'), @('sousa*', 'Sousa'), @('whiskey*', 'Whiskey'), @('xcl*', 'XCL'), @('vcrr*', 'VCRR'), @('wingvin*', 'WingVIn'), @('vibox*', 'ViBox')
 )
 $NotTheGame = @('*setup*', '*install*', 'unins*', '*crash*', '*updat*', '*helper*', 'game_*', 'vc_redist*')
+# What the folders of launchers, or the ones people keep them in, have in their names.
+$Likely = 'vodka|tequila|darner|suspect|larp|lmb|victory|vesper|vise|gta|grand ?theft|anachronic|gimm?zy|hustler|leila|mandy|jaxe|clancy|pengvin|wingvin|vcrr|foxhound|cointosser|oceandrive|minixs|sousa|whiskey|vibox|dilih|launcher|runners?$'
+# And the ones of a copy that somebody or something put aside.
+$PutAside = '(^|[-_. ])(backups?|bak|old|copy|rollback|staging|staged|caches?|temp|tmp|trash|archived?|quarantine|previous)([-_. (]|\d|$)'
 # Folders beside or below the launcher's own that VISE can be in.
 $Inside = @('mods', 'native', 'bin', 'engine', 'runtime', 'runtime\bin', 'Larp\bin', 'amd', 'vesper', 'LARPSLOP', 'target\release')
 
 # ---------------------------------------------------------------- the screen
 
-$Mark = @{ yes = [string][char]0x221A; full = [string][char]0x2588; empty = [string][char]0x2591; line = [string][char]0x2500; dot = [string][char]0x00B7 }
+$Mark = @{ yes = [string][char]0x221A; here = [string][char]0x25BA; full = [string][char]0x2588; empty = [string][char]0x2591; line = [string][char]0x2500; dot = [string][char]0x00B7 }
 
 function Say([string]$Text = '', [string]$Color = 'Gray') { Write-Host $Text -ForegroundColor $Color }
 function Say-Good([string]$Text) { Write-Host "    $($Mark.yes) " -ForegroundColor Green -NoNewline; Say $Text }
@@ -147,9 +152,19 @@ foreach ($dir in 'Windows', 'WinSxS', 'WindowsApps', 'System Volume Information'
     'node_modules', 'Microsoft', 'NVIDIA', 'Google', 'Mozilla', 'Temp', 'cache', 'cache-next', 'steamapps', 'WpSystem', 'XboxGames',
     'plugins', 'scripts', 'stream', 'licenses', 'shaders', 'locales', 'crates', 'third-party', '__pycache__', 'proc', 'sys', 'dev', 'snap', 'dosdevices') { $null = $Skip.Add($dir) }
 
+$script:Looked = 0
+$script:Drawn = [Diagnostics.Stopwatch]::StartNew()
+function Show-Looking([switch]$Done) {
+    if ([Console]::IsOutputRedirected) { return }
+    if ($Done) { Write-Host ("`r" + ' ' * 60 + "`r") -NoNewline } elseif ($script:Drawn.ElapsedMilliseconds -gt 150) {
+        Write-Host "`r    Looked into $($script:Looked) folders, found $($script:Vises.Count)..." -ForegroundColor DarkGray -NoNewline
+        $script:Drawn.Restart()
+    }
+}
+
 # Goes through the folders below some others, the near ones first, until it's
 # through or out of time.
-function Search-Below([string[]]$Roots, [int]$Depth, [double]$Seconds) {
+function Search-Below([string[]]$Roots, [int]$Depth, [double]$Seconds, [switch]$Copies) {
     $clock = [Diagnostics.Stopwatch]::StartNew()
     $next = New-Object 'Collections.Generic.Queue[object]'
     foreach ($root in $Roots) { if ($root -and (Test-Folder $root)) { $next.Enqueue(@($root, 0)) } }
@@ -157,11 +172,13 @@ function Search-Below([string[]]$Roots, [int]$Depth, [double]$Seconds) {
         $dir, $level = $next.Dequeue()
         # One copy of VISE doesn't hide another: Tequila has one in mods and one in native.
         $null = Add-Folder $dir
+        $script:Looked++
+        Show-Looking
         if ($level -ge $Depth) { continue }
         try { $below = [IO.Directory]::GetDirectories($dir) } catch { continue }
         foreach ($sub in $below) {
             $leaf = [IO.Path]::GetFileName($sub)
-            if ($leaf.StartsWith('.') -or $leaf.StartsWith('$') -or $Skip.Contains($leaf)) { continue }
+            if ($leaf.StartsWith('.') -or $leaf.StartsWith('$') -or $Skip.Contains($leaf) -or (-not $Copies -and $leaf -match $PutAside)) { continue }
             try { if ([IO.File]::GetAttributes($sub) -band [IO.FileAttributes]::ReparsePoint) { continue } } catch { continue }
             $next.Enqueue(@($sub, ($level + 1)))
         }
@@ -200,21 +217,55 @@ function Read-Shortcuts {
     }
 }
 
-function Find-All {
+# A program of a launcher that is open says where it is.
+function Read-Running {
+    foreach ($process in Get-Process) {
+        $program = $process.Name
+        if (-not @($Launchers | Where-Object { $program -like $_[0] })) { continue }
+        try { $path = $process.Path } catch { continue }
+        if ($path -and (Get-LauncherName ([IO.Path]::GetDirectoryName($path)))) { Add-Place $path }
+    }
+}
+
+function Get-Drives { @(try { [IO.DriveInfo]::GetDrives() | Where-Object { $_.DriveType -eq 'Fixed' -and $_.IsReady } | ForEach-Object { $_.RootDirectory.FullName } } catch { }) }
+function Get-Mine {
+    $env:LOCALAPPDATA, $env:APPDATA
+    if ($env:LOCALAPPDATA) { Join-All $env:LOCALAPPDATA 'Programs' }
+    if ($env:USERPROFILE) { foreach ($sub in 'Desktop', 'Downloads', 'Documents', 'Games') { Join-All $env:USERPROFILE $sub } }
+}
+
+# The places where launchers usually are. Takes a few seconds.
+function Find-Quick {
     Read-LauncherSettings
     # The folders around this one, in case it was unpacked in there.
     $dir = Split-Path -Parent $PSScriptRoot
     for ($i = 0; $i -lt 3 -and $dir; $i++) { $dir = Split-Path -Parent $dir; if ($dir) { Add-Place $dir } }
+    Read-Running
     Read-Shortcuts
-    $mine = @($env:LOCALAPPDATA, $env:APPDATA)
-    if ($env:USERPROFILE) { foreach ($sub in 'Desktop', 'Downloads', 'Documents', 'Games') { $mine += Join-All $env:USERPROFILE $sub } }
-    $through = Search-Below $mine 4 12
     # Where a launcher was found there's often another one next to it.
     $near = @($script:Vises + $script:Games | ForEach-Object { Split-Path -Parent $_ } | Where-Object { $_ -and $_.Length -gt 3 } | Select-Object -Unique)
-    $null = Search-Below $near 2 5
-    $drives = @(try { [IO.DriveInfo]::GetDrives() | Where-Object { $_.DriveType -eq 'Fixed' -and $_.IsReady } | ForEach-Object { $_.RootDirectory.FullName } } catch { })
-    if ($Windows) { $through = (Search-Below $drives 4 20) -and $through }
-    $through
+    $null = Search-Below $near 2 2
+    # By name: straight on the drives, in folders for games, and in the ones of this user.
+    $roots = @(if ($Windows) { Get-Drives })
+    $rooms = @(foreach ($root in $roots) { foreach ($sub in 'Games', 'Game', 'Gaming', 'Program Files', 'Program Files (x86)') { Join-All $root $sub } })
+    $likely = @(foreach ($room in @($roots) + $rooms + @(Get-Mine)) {
+        if (-not $room -or -not (Test-Folder $room)) { continue }
+        try { [IO.Directory]::GetDirectories($room) | Where-Object { [IO.Path]::GetFileName($_) -match $Likely } } catch { }
+    })
+    $null = Search-Below $likely 4 4
+    Show-Looking -Done
+}
+
+# Everything, as far as there's time.
+function Find-All {
+    # What was passed over before counts now.
+    $script:Seen.Clear()
+    foreach ($vise in $script:Vises) { $null = $script:Seen.Add($vise) }
+    $script:Games.Clear()
+    $through = Search-Below @(Get-Mine) 4 12 -Copies
+    if ($Windows) { $through = (Search-Below @(Get-Drives) 4 20 -Copies) -and $through }
+    Show-Looking -Done
+    if (-not $through) { Say '    There are too many folders here to look into all of them.' 'DarkGray' }
 }
 
 # What to call the place VISE is in, and what is there already.
@@ -223,8 +274,9 @@ function Get-Place([string]$Vise) {
     $game = $Vise
     $label = $null
     for ($i = 0; $i -lt 3 -and $dir -and -not $label; $i++) { $label = Get-LauncherName $dir; $game = $dir; $dir = Split-Path -Parent $dir }
-    # The program in "native" can have another name than the launcher it belongs to.
-    if ((Split-Path -Leaf $Vise) -eq 'native') { $up = Get-LauncherName (Split-Path -Parent $Vise); if ($up) { $label = $up }; if ($label) { $label += ' (native)' } }
+    # The program in "native" belongs to the launcher around it, whatever its name is.
+    if ((Split-Path -Leaf $Vise) -eq 'native') { $up = Split-Path -Parent $Vise; $name = Get-LauncherName $up; if ($name) { $label = $name; $game = $up } }
+    $known = [bool]$label
     if (-not $label) { $label = 'VISE'; $game = $Vise }
     $plugins = Join-All $Vise 'plugins'
     $ini = Join-All $Vise 'vise.ini'
@@ -237,28 +289,111 @@ function Get-Place([string]$Vise) {
             if ((Test-File $log) -and @([IO.File]::ReadLines($log) | Select-Object -First 1)[0] -match 'Subtitles Plus (\d+\.\d+\.\d+)') { $has = $Matches[1] }
         } catch { }
     }
-    [pscustomobject]@{ Label = $label; Vise = $Vise; Game = $game; Plugins = $plugins; Has = $has }
+    # VISE and the mod write these each time the game runs.
+    $played = [DateTime]::MinValue
+    foreach ($log in (Join-All $Vise 'vise.log'), (Join-All $game 'vise.log'), (Join-All $plugins $Logs[0])) {
+        if (Test-File $log) { $at = [IO.File]::GetLastWriteTime($log); if ($at -gt $played) { $played = $at } }
+    }
+    [pscustomobject]@{ Label = $label; Known = $known; Vise = $Vise; Game = $game; Plugins = $plugins; Has = $has; Played = $played }
 }
 
-function Get-Places { @($script:Vises | Select-Object -Unique | ForEach-Object { Get-Place $_ } | Sort-Object Label, Vise) }
-
-function Show-Places([object[]]$Places) {
-    Say
-    for ($i = 0; $i -lt $Places.Count; $i++) {
-        $place = $Places[$i]
-        Write-Host ('    {0,2}  ' -f ($i + 1)) -ForegroundColor Yellow -NoNewline
-        Write-Host $place.Label -ForegroundColor White -NoNewline
-        if ($place.Has) { Write-Host "  $Name$(if ($place.Has -ne 'yes') { " $($place.Has)" }) is in here" -ForegroundColor Green -NoNewline }
-        Say
-        Say "        $($place.Vise)" 'DarkGray'
+# The launchers, the one played last on top. Each can have VISE in more than one
+# folder. "Copy" marks the ones that are most likely a backup or a download.
+function Get-Entries {
+    $places = @($script:Vises | Select-Object -Unique | ForEach-Object { Get-Place $_ })
+    $entries = @(foreach ($group in $places | Group-Object Game) {
+        $all = @($group.Group | Sort-Object Vise)
+        $has = @($all | ForEach-Object { $_.Has } | Where-Object { $_ } | Sort-Object)
+        [pscustomobject]@{
+            Label = $all[0].Label; Known = $all[0].Known; Game = $all[0].Game; Places = $all
+            Has = $(if ($has) { $has[0] }); Played = @($all | ForEach-Object { $_.Played } | Sort-Object)[-1]; Copy = $false
+        }
+    })
+    $aside = @($env:LOCALAPPDATA, $env:APPDATA, $(if ($env:USERPROFILE) { Join-All $env:USERPROFILE 'Downloads' }) | Where-Object { $_ } | ForEach-Object { $_.TrimEnd('\', '/') + $Slash })
+    foreach ($entry in $entries) { $entry.Copy = -not $entry.Known -or [bool]@($entry.Places[0].Vise.Split([char[]]'\/') | Where-Object { $_ -match $PutAside }) }
+    # Launchers do live in AppData or Downloads, but then it's the only one of its kind, or the one that is played.
+    foreach ($kind in $entries | Where-Object { -not $_.Copy } | Group-Object Label) {
+        $best = @($kind.Group | Sort-Object Played -Descending)[0]
+        $firm = @($kind.Group | Where-Object { $game = $_.Game + $Slash; -not @($aside | Where-Object { $game.StartsWith($_, 'OrdinalIgnoreCase') }) })
+        if ($firm -and $best.Played -eq [DateTime]::MinValue) { $best = $firm[0] }
+        foreach ($entry in $kind.Group) { $entry.Copy = $entry -ne $best -and $firm -notcontains $entry }
     }
+    # Better all of them than none.
+    if ($entries -and -not @($entries | Where-Object { -not $_.Copy })) { foreach ($entry in $entries) { $entry.Copy = $false } }
+    @($entries | Sort-Object @{ Expression = 'Played'; Descending = $true }, Label, Game)
+}
+
+function Get-When([DateTime]$Then) {
+    if ($Then -eq [DateTime]::MinValue) { return '' }
+    $days = ([DateTime]::Today - $Then.Date).Days
+    if ($days -le 0) { 'played today' } elseif ($days -eq 1) { 'played yesterday' } elseif ($days -lt 60) { "played $days days ago" } else { "played $($Then.ToString('yyyy-MM-dd'))" }
+}
+
+function Get-State([object]$Entry) {
+    if (-not $Entry.Has) { return '' }
+    if ($Uninstall) { return "$Name$(if ($Entry.Has -ne 'yes') { " $($Entry.Has)" })" }
+    if ($Entry.Has -eq 'yes') { 'installed' } elseif ($Entry.Has -eq $Version) { "$Version is installed" } else { "update $($Entry.Has) to $Version" }
+}
+
+function Write-Entry([object]$Entry, [int]$Number, [string]$Lead, [string]$Color, [int]$Width) {
+    $when, $state = (Get-When $Entry.Played), (Get-State $Entry)
+    $used = $Lead.Length + 4 + $Entry.Label.Length + 2 + $when.Length + 2 + $state.Length
+    Write-Host $Lead -ForegroundColor $Color -NoNewline
+    Write-Host ('{0,2}  ' -f $Number) -ForegroundColor Yellow -NoNewline
+    Write-Host "$($Entry.Label)  " -ForegroundColor White -NoNewline
+    Write-Host "$when  " -ForegroundColor DarkGray -NoNewline
+    Write-Host ($state + ' ' * [Math]::Max(0, $Width - $used)) -ForegroundColor Green
+    $path = $Entry.Game
+    $room = $Width - $Lead.Length - 4
+    if ($Width -and $path.Length -gt $room) { $path = $path.Substring(0, 12) + '...' + $path.Substring($path.Length - $room + 15) }
+    Say (' ' * ($Lead.Length + 4) + $path + ' ' * [Math]::Max(0, $room - $path.Length)) 'DarkGray'
+}
+
+# The list to go through with the arrow keys. Gives back the chosen ones, or a
+# letter for something else.
+function Read-Choice([object[]]$Entries, [string]$Verb, [string[]]$Keys) {
+    $width = [Math]::Min([Console]::WindowWidth - 1, 100)
+    $ticked = New-Object 'Collections.Generic.HashSet[int]'
+    if (-not $Uninstall) { for ($i = 0; $i -lt $Entries.Count; $i++) { if ($i -eq 0 -or ($Entries[$i].Has -and -not $Entries[$i].Copy)) { $null = $ticked.Add($i) } } }
+    $here = 0
+    $first = $true
+    $rows = $Entries.Count * 2 + 3
+    try { [Console]::CursorVisible = $false } catch { }
+    try {
+        while ($true) {
+            if (-not $first) { [Console]::SetCursorPosition(0, [Console]::CursorTop - $rows) }
+            $first = $false
+            for ($i = 0; $i -lt $Entries.Count; $i++) {
+                $lead = '  ' + $(if ($i -eq $here) { $Mark.here } else { ' ' }) + $(if ($ticked.Contains($i)) { ' [x]' } else { ' [ ]' })
+                Write-Entry $Entries[$i] ($i + 1) $lead $(if ($i -eq $here) { 'Cyan' } else { 'Gray' }) $width
+            }
+            Say
+            foreach ($help in "Up/Down  move   Space  tick   Enter  $Verb   Esc  quit", ($Keys -join '   ')) { Say "    $help".PadRight($width).Substring(0, $width) 'Cyan' }
+            $key = [Console]::ReadKey($true)
+            switch ($key.Key) {
+                'UpArrow' { $here = ($here + $Entries.Count - 1) % $Entries.Count; break }
+                'DownArrow' { $here = ($here + 1) % $Entries.Count; break }
+                'Spacebar' { if (-not $ticked.Remove($here)) { $null = $ticked.Add($here) }; break }
+                'Enter' {
+                    if (-not $ticked.Count) { $null = $ticked.Add($here) }
+                    return @(0..($Entries.Count - 1) | Where-Object { $ticked.Contains($_) } | ForEach-Object { $Entries[$_] })
+                }
+                'Escape' { return 'q' }
+                default {
+                    $letter = ([string]$key.KeyChar).ToLowerInvariant()
+                    if ($letter -match '[1-9]' -and [int]$letter -le $Entries.Count) { $here = [int]$letter - 1; if (-not $ticked.Remove($here)) { $null = $ticked.Add($here) } }
+                    elseif ($letter -match '^[a-z]$' -and @($Keys | Where-Object { $_.ToLowerInvariant().StartsWith($letter) })) { return $letter }
+                }
+            }
+        }
+    } finally { try { [Console]::CursorVisible = $true } catch { } }
 }
 
 function Show-Without {
     # A launcher that VISE isn't in, neither beside its program nor below it.
     $prefix = @($script:Vises | ForEach-Object { $_ + $Slash })
-    $without = @($script:Games | Where-Object { $game = $_ + $Slash
-        -not @($prefix | Where-Object { $_.StartsWith($game, 'OrdinalIgnoreCase') -or $game.StartsWith($_, 'OrdinalIgnoreCase') }) } | Select-Object -Unique -First 8)
+    $without = @($script:Games | Where-Object { $_ -notmatch '[\\/]Downloads[\\/]' } | Where-Object { $game = $_ + $Slash
+        -not @($prefix | Where-Object { $_.StartsWith($game, 'OrdinalIgnoreCase') -or $game.StartsWith($_, 'OrdinalIgnoreCase') }) } | Select-Object -Unique -First 5)
     if (-not $without) { return }
     Say
     Say '    Without VISE, so this mod can''t run there yet:' 'DarkGray'
@@ -276,51 +411,91 @@ function Read-Folder {
 function Use-Folder([string]$Path) {
     $script:Vises.Clear(); $script:Seen.Clear(); $script:Games.Clear()
     Add-Place $Path
-    if (-not $script:Vises.Count -and (Test-Folder $Path.Trim().Trim('"'))) { $null = Search-Below @($Path.Trim().Trim('"')) 4 10 }
-    $places = @(Get-Places)
-    if (-not $places) { Say; Say-Note "There is no VISE in $Path"; Offer-Vise; Stop-Here 'Install VISE there first, then start this again. Nothing was changed.' }
-    $places
+    if (-not $script:Vises.Count -and (Test-Folder $Path.Trim().Trim('"'))) { $null = Search-Below @($Path.Trim().Trim('"')) 4 10 -Copies; Show-Looking -Done }
+    if (-not $script:Vises.Count) { Say; Say-Note "There is no VISE in $Path"; Offer-Vise; Stop-Here 'Install VISE there first, then start this again. Nothing was changed.' }
+    @(Get-Entries)
 }
+
+function Limit-Entries([object[]]$Entries) { if ($Uninstall) { @($Entries | Where-Object { $_ -and $_.Has }) } else { @($Entries | Where-Object { $_ }) } }
 
 # The places to work on.
 function Select-Places {
-    if ($Folder) { $places = @(Use-Folder $Folder) } else {
-        Say '    One moment, this takes up to half a minute...' 'DarkGray'
-        $through = Find-All
-        $places = @(Get-Places)
-        if (-not $through) { Say '    There are too many folders here to look into all of them.' 'DarkGray' }
+    $everywhere = [bool]$Everywhere
+    if ($Folder) { $entries = @(Limit-Entries (Use-Folder $Folder)) } else {
+        Find-Quick
+        $entries = @(Limit-Entries (Get-Entries))
+        if ($everywhere -or -not $entries) {
+            Say '    Looking through all drives, this takes up to half a minute...' 'DarkGray'
+            Find-All
+            $everywhere = $true
+            $entries = @(Limit-Entries (Get-Entries))
+        }
     }
-    if ($Uninstall) { $places = @($places | Where-Object { $_.Has }) }
-    if (-not $places) {
+    if (-not $entries) {
         if ($Uninstall) { Say-Note "$Name isn't in any of the places I know." } else {
             Say-Note 'I can''t find VISE on this computer.'
             Show-Without
             Offer-Vise
         }
         if ($Yes) { Stop-Here 'Nothing was changed.' }
-        $places = @(Use-Folder (Read-Folder))
-        if ($Uninstall) { $places = @($places | Where-Object { $_.Has }) }
-        if (-not $places) { Stop-Here "$Name isn't in there. Nothing was changed." }
+        $entries = @(Limit-Entries (Use-Folder (Read-Folder)))
+        if (-not $entries) { Stop-Here "$Name isn't in there. Nothing was changed." }
+        $Folder = 'typed'
     }
-    $verb = if ($Uninstall) { 'Uninstall from' } else { 'Install for' }
-    Show-Places $places
-    if (-not $Uninstall) { Show-Without }
-    Say
-    if ($All -or ($Yes -and $places.Count -eq 1)) { return $places }
-    if ($Yes) { Stop-Here 'There is more than one place. Say which one with -Folder, or -All for all of them.' }
-    if ($places.Count -eq 1) {
-        if (Confirm-Yes "$verb $($places[0].Label)?") { return $places }
-        $answer = 'f'
-    } else {
-        $answer = (Ask "$verb which? A number, several (1,2), A for all, F for a folder:").Trim()
-    }
+    $verb = if ($Uninstall) { 'uninstall' } else { 'install' }
+    $copies = $again = $false
+    $keyboard = -not [Console]::IsInputRedirected -and -not [Console]::IsOutputRedirected
     while ($true) {
-        if ($answer -match '^a') { return $places }
-        if ($answer -match '^f') { $Folder = Read-Folder; $places = @(Use-Folder $Folder); return $places }
-        if (-not $answer) { Stop-Here 'Nothing was changed.' }
+        $main = @($entries | Where-Object { -not $_.Copy })
+        $more = @($entries | Where-Object { $_.Copy })
+        if (-not $main) { $main, $more = $more, @() }
+        $list = @(if ($copies) { $main + $more } else { $main })
+        if ($All) { return $main | ForEach-Object { $_.Places } }
+        Say
+        $keys = @('A  all')
+        if ($more -and -not $copies) { $keys += 'M  copies' }
+        if (-not $everywhere -and -not $Folder) { $keys += 'S  search everywhere' }
+        $keys += 'F  other folder'
+        $hidden = if ($more -and -not $copies) { "    Not shown: $($more.Count) other $(if ($more.Count -eq 1) { 'copy' } else { 'copies' }) of VISE, most likely backups or downloads." }
+        if ($keyboard -and -not $Yes -and $list.Count * 2 + 7 -lt [Console]::WindowHeight) {
+            if (-not $Uninstall) { Show-Without }
+            if ($hidden) { Say $hidden 'DarkGray' }
+            Say
+            $answer = Read-Choice $list $verb $keys
+            if ($answer -isnot [string]) { return $answer | ForEach-Object { $_.Places } }
+        } else {
+            if (-not $again) {
+                for ($i = 0; $i -lt $list.Count; $i++) { Write-Entry $list[$i] ($i + 1) '  ' 'Gray' 0 }
+                if ($hidden) { Say; Say $hidden 'DarkGray' }
+                if (-not $Uninstall) { Show-Without }
+                Say
+            }
+            if ($Yes -and $list.Count -eq 1) { return $list[0].Places }
+            if ($Yes) { Stop-Here 'There is more than one launcher. Say which one with -Folder, or -All for all of them.' }
+            $answer = (Ask "Which to $($verb)? A number, several (1,2), $(@($keys | ForEach-Object { $_ -replace '  ', ' for ' }) -join ', '):").Trim().ToLowerInvariant()
+        }
+        if (-not $answer -or $answer[0] -eq 'q') { Stop-Here 'Nothing was changed.' }
         $numbers = @([regex]::Matches($answer, '\d{1,3}') | ForEach-Object { [int]$_.Value } | Select-Object -Unique)
-        if ($numbers -and -not @($numbers | Where-Object { $_ -lt 1 -or $_ -gt $places.Count })) { return @($numbers | ForEach-Object { $places[$_ - 1] }) }
-        $answer = (Ask "Type a number from 1 to $($places.Count), A or F:").Trim()
+        if ($numbers -and -not @($numbers | Where-Object { $_ -lt 1 -or $_ -gt $list.Count })) { return $numbers | ForEach-Object { $list[$_ - 1].Places } }
+        switch ($answer[0]) {
+            'a' { return $list | ForEach-Object { $_.Places } }
+            'm' { $copies = $true; $again = $false }
+            's' {
+                Say
+                Say '    Looking through all drives, this takes up to half a minute...' 'DarkGray'
+                Find-All
+                $everywhere = $true
+                $again = $false
+                $entries = @(Limit-Entries (Get-Entries))
+            }
+            'f' {
+                $Folder = Read-Folder
+                $entries = @(Limit-Entries (Use-Folder $Folder))
+                if (-not $entries) { Stop-Here "$Name isn't in there. Nothing was changed." }
+                return $entries | ForEach-Object { $_.Places }
+            }
+            default { Say-Note 'That isn''t one of them.'; $again = $true }
+        }
     }
 }
 

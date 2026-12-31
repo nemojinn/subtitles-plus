@@ -4,7 +4,7 @@
 
 ### New
 
-- New installer. It finds VISE with any launcher, such as Vodka, Vodka Continued, Tequila, LMB, Darner and Suspect, and can install to several at once.
+- New installer. It finds VISE with any launcher, such as Vodka, Vodka Continued, Tequila, LMB, Darner and Suspect, and can install to several at once. The one you played last is on top, and backups and downloads stay out of the list.
 - Installer for Linux, for launchers that use Proton such as PengVIn.
 - Portuguese (Brazil) for the radio, podcasts, TV, phone videos and police radio, and for about 101,000 lines of street talk.
 - Two languages at once: when somebody on the radio or TV speaks Spanish, the Spanish is in grey and its translation underneath. A setting in the menu shows both, only the Spanish or only the translation.
