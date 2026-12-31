@@ -16,7 +16,7 @@
 
 ### Changed
 
-- Shorter names for the notification settings in the menu.
+- Shorter names for the notification settings and for two sections of the menu.
 
 ### Fixed
 

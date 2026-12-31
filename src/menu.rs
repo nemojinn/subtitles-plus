@@ -121,7 +121,7 @@ const PAGE: &[(&CStr, &[Row])] = &[
         ],
     ),
     (
-        c"How soon they go when you walk away",
+        c"Cutoff",
         &[
             (
                 "tv_cutoff",
@@ -175,7 +175,7 @@ const PAGE: &[(&CStr, &[Row])] = &[
         ],
     ),
     (
-        c"While the game has a subtitle up",
+        c"Game subtitles",
         &[
             (
                 "hide_for_game_lines",
