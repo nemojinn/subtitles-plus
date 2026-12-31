@@ -435,11 +435,10 @@ impl Game {
     /// Handles of the lines in the game's subtitle box; 0 is a free place.
     pub fn subtitle_handles(&self) -> Option<[u32; 3]> {
         let queue = pointer(self.at(SUBTITLES))?;
-        let mut handles = [0; 3];
-        for (handle, place) in handles.iter_mut().zip(SUBTITLE_PLACES) {
-            *handle = read(queue + place + SUBTITLE_HANDLE)?;
-        }
-        Some(handles)
+        // All three at once: this runs in every frame that has a line of ours.
+        let first = SUBTITLE_PLACES[0];
+        let mut words = [0u32; (SUBTITLE_PLACES[2] - SUBTITLE_PLACES[0]) / 4 + 1];
+        copy(queue + first + SUBTITLE_HANDLE, &mut words).then(|| SUBTITLE_PLACES.map(|p| words[(p - first) / 4]))
     }
 
     /// What the line with this handle says, marks and all.

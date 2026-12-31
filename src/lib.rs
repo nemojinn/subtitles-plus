@@ -16,6 +16,7 @@
 #![cfg_attr(not(windows), allow(dead_code))]
 
 mod clips;
+mod cost;
 mod director;
 mod ears;
 #[cfg(windows)]

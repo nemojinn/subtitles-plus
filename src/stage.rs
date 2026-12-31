@@ -141,6 +141,10 @@ impl Stage {
             }
             stays
         });
+        // Most of the time there's nothing to do, and this is the game's own thread.
+        if want.is_empty() && shown.is_empty() {
+            return;
+        }
         let up = screen.handles();
         self.same_handles |= up.is_some_and(|up| shown.iter().any(|s| s.handle != 0 && up.contains(&s.handle)));
         if self.retry.is_some_and(|t| now < t) {

@@ -166,6 +166,10 @@ impl Ears {
         std::mem::take(&mut *lock(&self.news))
     }
 
+    pub fn has_news(&self) -> bool {
+        !lock(&self.news).is_empty()
+    }
+
     /// Clips playing right now, on any radio in the world.
     pub fn heard(&self, now: Instant) -> Vec<Heard> {
         let mut all = self.streams();

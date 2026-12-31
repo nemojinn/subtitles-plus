@@ -15,6 +15,7 @@ use windows_sys::Win32::System::Threading::CreateMutexW;
 use windows_sys::core::w;
 
 use crate::clips::{Clip, Kind, Library};
+use crate::cost;
 use crate::director::{AT_ONCE, Director, Nearby, ONLY_SPOKEN, Radio, SETTLED_MS, THEIRS, Track, View, Why};
 use crate::ears::{Ears, Heard};
 use crate::game::{Game, Options};
@@ -33,6 +34,11 @@ use crate::window::{self, Look};
 use crate::{hook, paint, update};
 
 const TICK: Duration = Duration::from_millis(15);
+/// With nothing to show or to follow, it does a whole round this often. Each one
+/// reads the game's memory a few dozen times, which takes far longer on Linux.
+const QUIET: Duration = Duration::from_millis(90);
+/// How often to look at the game's options.
+const OPTIONS: Duration = Duration::from_millis(250);
 /// VISE loads along with Vodka; if it isn't here by now it isn't coming.
 const WAIT_FOR_VISE: Duration = Duration::from_secs(20);
 /// Lines may go unseen for this long before our window takes over: with our
@@ -269,6 +275,11 @@ fn work(module: usize, dir: &Path) {
         song: songs::Follower::default(),
         looked_at_songs: None,
         started: Instant::now(),
+        round: Instant::now(),
+        took: TICK,
+        quiet: false,
+        options: None,
+        looked_at_options: None,
         videos: false,
         hook: Hook::Absent,
         script_runs: false,
@@ -344,6 +355,13 @@ struct Worker {
     songs: Names,
     song: songs::Follower,
     looked_at_songs: Option<Instant>,
+    /// When the last round began, how long after the one before, and whether
+    /// there was nothing to do.
+    round: Instant,
+    took: Duration,
+    quiet: bool,
+    options: Option<Options>,
+    looked_at_options: Option<Instant>,
     started: Instant,
     /// We follow the videos, or have given up on that.
     videos: bool,
@@ -376,12 +394,19 @@ struct Worker {
 impl Worker {
     fn run(mut self) {
         loop {
-            self.find_the_videos();
-            self.find_a_screen();
-            self.follow_the_language();
-            self.follow_the_menu(Instant::now());
-            self.follow_the_file(Instant::now());
-            self.tick(Instant::now());
+            if self.quiet && self.round.elapsed() < QUIET && !self.ears.has_news() {
+                std::thread::sleep(TICK);
+                continue;
+            }
+            self.took = std::mem::replace(&mut self.round, Instant::now()).elapsed().min(2 * QUIET);
+            cost::ROUNDS.measure(|| {
+                self.find_the_videos();
+                self.find_a_screen();
+                self.follow_the_language();
+                self.follow_the_menu(Instant::now());
+                self.follow_the_file(Instant::now());
+                self.tick(Instant::now());
+            });
             std::thread::sleep(TICK);
         }
     }
@@ -618,7 +643,10 @@ impl Worker {
         let around = if radio.on { None } else { self.radio_around(now, &heard) };
         let words = &self.words[self.language].1;
         let library = &words.library;
-        let options = self.game.options();
+        if passed(&mut self.looked_at_options, now, OPTIONS) {
+            self.options = self.game.options();
+        }
+        let options = self.options;
         if let Some(near) = around {
             radio = Radio { on: true, station: Some(near.name), away: Some(near.meters), ..Radio::default() };
         }
@@ -728,13 +756,15 @@ impl Worker {
         self.follow_the_songs(now, &view, fresh, &mut want);
         self.mind_the_silence(now, &view);
         self.say(now, &view, &mut want);
+        self.quiet =
+            want.is_empty() && self.street.quiet() && playing.is_none() && (!view.radio.on || heard.is_empty());
         if !view.paused {
             let mut stage = stage();
             if stage.runs && !std::mem::replace(&mut self.script_runs, true) {
                 self.unseen = Duration::ZERO;
             } else if self.hook == Hook::Ready && !stage.window && !want.is_empty() {
                 let unseen = !stage.runs || stage.refused > 0;
-                self.unseen = if unseen { self.unseen + TICK } else { Duration::ZERO };
+                self.unseen = if unseen { self.unseen + self.took } else { Duration::ZERO };
             }
             stage.set(want);
         }
@@ -768,7 +798,7 @@ impl Worker {
         if view.subtitles {
             self.off = Duration::ZERO;
         } else if view.playing && !view.paused && self.off < OFF {
-            self.off += TICK;
+            self.off += self.took;
             if self.off >= OFF {
                 log!("The game's subtitles are off or only on for missions, so nothing shows. Set them to On");
                 if self.settings.warn_if_off {
@@ -1037,8 +1067,12 @@ impl Diary {
 
     /// How late lines have been lately.
     fn sum_up(&mut self, now: Instant) {
+        let last = self.summed_up;
         if !passed(&mut self.summed_up, now, SUM_UP) {
             return;
+        }
+        if let Some(last) = last {
+            log!("{}", cost::sum_up(now.saturating_duration_since(last)));
         }
         self.counted.clear();
         let topics = ["radio", "TV", "street", "police radio"].iter().zip(&mut self.late);

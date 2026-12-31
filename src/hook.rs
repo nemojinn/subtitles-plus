@@ -22,6 +22,7 @@ use windows_sys::Win32::System::Memory::{
 };
 use windows_sys::Win32::System::Threading::GetCurrentProcess;
 
+use crate::cost::{SOUND, VIDEOS};
 use crate::ears::Ears;
 use crate::game::{ENQUEUE_SLOT, Game, NATIVE_CONNECTED, NATIVE_OPUS, SIZE, STAMP, VIDEO_SLOTS};
 use crate::log::log;
@@ -93,7 +94,8 @@ unsafe extern "system" fn enqueue(connection: usize, command: *const Command, to
                         let p = command.cast::<Process>().read_unaligned();
                         let (input, length) = (p.input, p.input_length as usize);
                         if !input.is_null() && (1..=0x1_0000).contains(&length) {
-                            ears.packet(connection, c.stream, std::slice::from_raw_parts(input, length));
+                            let packet = std::slice::from_raw_parts(input, length);
+                            SOUND.measure(|| ears.packet(connection, c.stream, packet));
                         }
                     }
                     ACTIVATE | DEACTIVATE | RESET => ears.reset(connection, c.stream),
@@ -177,7 +179,8 @@ unsafe extern "system" fn decode(request: *const Request) {
                     && !r.packet.is_null()
                     && (1..=0x1_0000).contains(&length)
                 {
-                    ears.packet(NATIVE, stream, std::slice::from_raw_parts(r.packet.add(HEAD), length));
+                    let packet = std::slice::from_raw_parts(r.packet.add(HEAD), length);
+                    SOUND.measure(|| ears.packet(NATIVE, stream, packet));
                 }
             }
         });
@@ -225,13 +228,13 @@ unsafe extern "system" fn open_video(name: usize, options: usize, flags: u32) ->
 
 unsafe extern "system" fn close_video(video: usize) {
     // Before it's gone: the worker reads the video's memory under this lock.
-    let _ = std::panic::catch_unwind(|| screens().closed(video));
+    let _ = std::panic::catch_unwind(|| VIDEOS.measure(|| screens().closed(video)));
     // SAFETY: as above.
     unsafe { std::mem::transmute::<usize, CloseVideo>(REAL_VIDEO[1].load(Ordering::Acquire))(video) }
 }
 
 unsafe extern "system" fn set_volume(video: usize, track: u32, level: i32) {
-    let _ = std::panic::catch_unwind(|| screens().level(video, track, level));
+    let _ = std::panic::catch_unwind(|| VIDEOS.measure(|| screens().level(video, track, level)));
     // SAFETY: as above.
     unsafe { std::mem::transmute::<usize, SetVolume>(REAL_VIDEO[2].load(Ordering::Acquire))(video, track, level) }
 }

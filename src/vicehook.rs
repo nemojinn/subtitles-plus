@@ -11,6 +11,7 @@ use windows_sys::Win32::Foundation::HMODULE;
 use windows_sys::Win32::System::LibraryLoader::{GetModuleHandleW, GetProcAddress};
 use windows_sys::core::w;
 
+use crate::cost::FRAMES;
 use crate::game::Game;
 use crate::stage::{Screen, Stage};
 
@@ -104,7 +105,7 @@ extern "C" fn script() {
                 // The worker is in there; the next frame will do.
                 Err(TryLockError::WouldBlock) => return,
             };
-            stage.turn(Instant::now(), &mut Box3 { api, game });
+            FRAMES.measure(|| stage.turn(Instant::now(), &mut Box3 { api, game }));
         });
         // SAFETY: gives the rest of the frame back to the game.
         unsafe { (api.wait)(0) };

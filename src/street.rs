@@ -667,6 +667,11 @@ impl Street {
         self.count
     }
 
+    /// Nobody says anything.
+    pub fn quiet(&self) -> bool {
+        self.speeches.is_empty()
+    }
+
     /// There is nothing to show and nobody to follow.
     pub fn clear(&mut self) {
         self.speeches.clear();
