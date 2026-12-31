@@ -5,7 +5,7 @@ import os, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
-work = Path(tempfile.mkdtemp(dir=Path.home()))  # not in /tmp, which counts as a place for copies
+work = Path(tempfile.mkdtemp(prefix="games", dir=Path.home()))  # not in /tmp, which counts as a place for copies
 package, home = work / "package", work / "home"
 local, roaming = home / "Local", home / "Roaming"
 
