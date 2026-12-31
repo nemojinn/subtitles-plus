@@ -48,10 +48,10 @@ WHAT GETS SUBTITLES
     Street         Passers-by, clerks, gangs, the police, Jason and Lucia.
     Police radio   Dispatch, helicopters, and officers who call in.
 
-The text is in English, Spanish, Russian, French and Portuguese (Brazil), and
-follows the game's language. You can also choose one in the menu. Street talk is
-in English, Spanish and Portuguese, and not in Russian or French yet. What isn't
-translated shows in English. Most of the street lines were written down by a
+The text is in English, Spanish, Russian, French, Portuguese (Brazil) and
+Italian, and follows the game's language. You can also choose one in the menu.
+Street talk is in English, Spanish and Portuguese, and not in Russian, French or
+Italian yet. What isn't translated shows in English. Most of the street lines were written down by a
 machine, so expect a wrong word now and then.
 
 When a song starts, you see its name. Lyrics aren't in it, but you can add your

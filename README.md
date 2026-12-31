@@ -4,7 +4,7 @@
 
 Adds the subtitles GTA VI is missing: radio, podcasts, TV, phone videos, police radio and street talk. Same look as the game's own.
 
-**Supported languages:** English, Spanish, Russian, French, Portuguese (Brazil)
+**Supported languages:** English, Spanish, Russian, French, Portuguese (Brazil), Italian
 
 ## What's new in 1.3
 
@@ -29,24 +29,20 @@ The full list is in the [changelog](CHANGELOG.md).
 
 ## Supported languages
 
-| | English | Spanish | Russian | French | Portuguese (Brazil) |
-| --- | :---: | :---: | :---: | :---: | :---: |
-| Radio and podcasts | 100% | 100% | 100% | 99% | 99% |
-| TV and phone | 100% | 100% | 100% | 99% | 99% |
-| Police radio | 100% | 100% | 100% | 99% | 99% |
-| [Street](#street-talk) | 100% | 100% | 0% | 0% | 99% |
+| | English | Spanish | Russian | French | Portuguese (Brazil) | Italian |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Radio and podcasts | 100% | 100% | 100% | 99% | 99% | 99% |
+| TV and phone | 100% | 100% | 100% | 99% | 99% | 97% |
+| Police radio | 100% | 100% | 100% | 99% | 99% | 100% |
+| [Street](#street-talk) | 100% | 100% | 0% | 0% | 99% | 0% |
 
 That's how much of the text is translated. What isn't shows in English.
 
 The mod follows the game's language. You can also pick one in the menu. When somebody on the radio or TV speaks Spanish, you see the Spanish in grey and what it means underneath. [The menu](#settings) can show only one of the two. In the Spanish version they keep their original words.
 
-Song lyrics aren't included, but the mod can show [your own](#your-own-lyrics). Most of the street lines were transcribed by a machine, so expect a wrong word now and then. Most of the Spanish was translated by an AI, and not all of it has been checked, the French is a first version completed by an AI, most of the Portuguese was made with the help of an AI, and [corrections are welcome](#help-improve-the-mod).
+Song lyrics aren't included, but the mod can show [your own](#your-own-lyrics). Most of the street lines were transcribed by a machine, so expect a wrong word now and then. Most of the Spanish was translated by an AI, and not all of it has been checked, the French is a first version completed by an AI, most of the Portuguese was made with the help of an AI, the Italian was translated by an AI, and [corrections are welcome](#help-improve-the-mod).
 
-### Future languages
-
-- **Italian**
-
-Missing yours? [Help translate it](#help-improve-the-mod).
+Missing your language? [Help translate it](#help-improve-the-mod).
 
 ### Videos still without subtitles
 
@@ -60,9 +56,9 @@ Found another one? Fan-made subtitles are welcome: open an [issue](https://githu
 
 ### Street talk
 
-Spanish and Portuguese have it all. In Russian and French it's still in English. It's by far the biggest part of the mod: about 418,000 lines, against 31,000 for all of the radio and podcasts. Translating it well takes a long time.
+Spanish and Portuguese have it all. In Russian, French and Italian it's still in English. It's by far the biggest part of the mod: about 418,000 lines, against 31,000 for all of the radio and podcasts. Translating it well takes a long time.
 
-**Want to help?** Translate [`data/street.txt`](data/street.txt) into Russian, French or another language and send it in, and it goes into the next version with your name in the credits. It doesn't have to be complete: lines you leave out stay in English, so even a few thousand are useful.
+**Want to help?** Translate [`data/street.txt`](data/street.txt) into Russian, French, Italian or another language and send it in, and it goes into the next version with your name in the credits. It doesn't have to be complete: lines you leave out stay in English, so even a few thousand are useful.
 
 - Open an [issue](https://github.com/nemojinn/subtitles-plus/issues/new) before you start, so two people don't translate the same lines. Russian and French versions are already in the works.
 - Change only the text. Keep the number at the start of each line, and the tabs and times.

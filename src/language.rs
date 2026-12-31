@@ -9,13 +9,14 @@ use crate::menu::Texts;
 use crate::talk::Talk;
 
 /// What the setting can be, the way the file has it, and what the menu calls it.
-pub const CHOICES: [(&str, &std::ffi::CStr); 6] = [
+pub const CHOICES: [(&str, &std::ffi::CStr); 7] = [
     ("auto", c"Same as the game"),
     ("en", c"English"),
     ("es", c"Spanish"),
     ("ru", c"Russian"),
     ("fr", c"French"),
     ("pt", c"Portuguese"),
+    ("it", c"Italian"),
 ];
 pub const ENGLISH: &str = "en";
 
@@ -68,6 +69,9 @@ pub fn subtitles_are_off(language: &str) -> [&'static str; 2] {
         Some("fr") => {
             ["Subtitles Plus : sous-titres du jeu pas réglés sur Oui.", "Mettez-les sur Oui dans les réglages du jeu."]
         }
+        Some("it") => {
+            ["Subtitles Plus: i sottotitoli del gioco non sono su Sì.", "Mettili su Sì nelle impostazioni del gioco."]
+        }
         Some("pt") => [
             "Subtitles Plus: as legendas do jogo não estão ativas.",
             "Ative todas as legendas nas configurações do jogo.",
@@ -82,6 +86,7 @@ pub fn it_runs(language: &str, version: &str) -> String {
     match language.split('-').next() {
         Some("es") => format!("Subtitles Plus {version} está activo. Ajustes: F4"),
         Some("fr") => format!("Subtitles Plus {version} est actif. Réglages : F4"),
+        Some("it") => format!("Subtitles Plus {version} è attivo. Impostazioni: F4"),
         Some("pt") => format!("Subtitles Plus {version} está ativo. Ajustes: F4"),
         Some("ru") => format!("Subtitles Plus {version} работает. Настройки: F4"),
         _ => format!("Subtitles Plus {version} is running. Settings: F4"),
@@ -93,6 +98,7 @@ pub fn there_is_a_new_one(language: &str, version: &str) -> String {
     match language.split('-').next() {
         Some("es") => format!("Ya salió Subtitles Plus {version}. Está en GitHub."),
         Some("fr") => format!("Subtitles Plus {version} est sorti. Voir GitHub."),
+        Some("it") => format!("È uscito Subtitles Plus {version}. È su GitHub."),
         Some("pt") => format!("Saiu o Subtitles Plus {version}. Está no GitHub."),
         Some("ru") => format!("Вышла Subtitles Plus {version}. Она на GitHub."),
         _ => format!("Subtitles Plus {version} is out. Get it on GitHub."),

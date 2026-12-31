@@ -1,0 +1,13 @@
+# Subtitles Plus: the names it gives people itself, in Italian.
+#
+# Each line is a name in English, a tab and the name to show. Change the second one as you like.
+Dispatch	Centrale
+Helicopter	Elicottero
+Police	Polizia
+Tower	Torre
+Officer	Agente
+Woman	Donna
+Man	Uomo
+Jason	Jason
+Lucia	Lucia
+Announcement	Annuncio

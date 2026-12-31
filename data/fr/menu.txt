@@ -21,6 +21,7 @@ language=es	Espagnol
 language=ru	Russe
 language=fr	Français
 language=pt	Portugais
+language=it	Italien
 foreign_languages	Autres langues	Quand quelqu'un parle une autre langue. Les deux : l'original en gris, la traduction dessous. Pour l'instant, l'espagnol à la radio et à la télé.
 foreign_languages=both	Les deux
 foreign_languages=original	Original seulement

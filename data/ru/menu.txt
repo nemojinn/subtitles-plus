@@ -21,6 +21,7 @@ language=es	Испанский
 language=ru	Русский
 language=fr	Французский
 language=pt	Португальский
+language=it	Итальянский
 foreign_languages	Другие языки	Если говорят на другом языке. «Оба»: оригинал серым, перевод под ним. Пока только испанский по радио и ТВ.
 foreign_languages=both	Оба
 foreign_languages=original	Только оригинал

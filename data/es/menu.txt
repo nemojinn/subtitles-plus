@@ -21,6 +21,7 @@ language=es	Español
 language=ru	Ruso
 language=fr	Francés
 language=pt	Portugués
+language=it	Italiano
 foreign_languages	Otros idiomas	Qué mostrar cuando alguien habla otro idioma. Ambos pone el original en gris y debajo la traducción. Por ahora, el español de la radio y la TV.
 foreign_languages=both	Ambos
 foreign_languages=original	Solo el original
