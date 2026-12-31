@@ -85,6 +85,11 @@ matveef2016-hash - the Russian translation
 https://github.com/nemojinn/subtitles-plus/pull/2
     What the radio, TV, phone videos and police radio say, in Russian.
 
+JGtm - the settings in the game's own menu
+https://github.com/nemojinn/subtitles-plus/pull/10
+    The section for Native Settings, and changes in SubtitlesPlus.ini that work
+    while the game runs.
+
 0xAuro - NativeQuit (GPL-3.0)
 https://github.com/0xAuro/NativeQuit
     How the game says which language it's in, and how to ask GitHub for the

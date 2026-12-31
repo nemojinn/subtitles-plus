@@ -1,0 +1,84 @@
+<!-- Subtitles Plus in the game's own settings, with Native Settings 0.2.2 or later.
+     Close the game, move SubtitlesPlus.ini one folder up, next to SubtitlesPlus.asi,
+     and then copy the section below into your NativeSettings.xml, into a tab of its own:
+       <tab type="custom" label="Mods"> the section </tab>
+     right above the last line there. If there is such a tab already, put it in that one.
+     The other way round, all settings would start again at their defaults. Changes work right
+     away: "restart" is only what Native Settings calls every row of a mod. -->
+    <section label="Subtitles Plus">
+      <row label="Subtitle language" help="What isn't translated yet stays in English."
+           mode="restart" file="SubtitlesPlus.ini" key="language" kind="choice" default="auto">
+        <choice value="auto" label="Same as the game" />
+        <choice value="en" label="English" />
+        <choice value="es" label="Spanish" />
+        <choice value="ru" label="Russian" />
+        <choice value="fr" label="French" />
+        <choice value="pt" label="Portuguese" />
+      </row>
+      <row label="When they speak Spanish" help="On the radio and TV. Both has the Spanish in grey, and what it means underneath."
+           mode="restart" file="SubtitlesPlus.ini" key="spanish" kind="choice" default="both">
+        <choice value="both" label="Both languages" />
+        <choice value="spoken" label="Only what's spoken" />
+        <choice value="translation" label="Only the translation" />
+      </row>
+      <row label="Podcasts" help="All 20 podcast episodes."
+           mode="restart" file="SubtitlesPlus.ini" key="podcasts" kind="choice" default="yes">
+        <choice value="no" label="No" />
+        <choice value="yes" label="Yes" />
+      </row>
+      <row label="Talk shows" help="Talk shows and phone-ins on the radio."
+           mode="restart" file="SubtitlesPlus.ini" key="talk_shows" kind="choice" default="yes">
+        <choice value="no" label="No" />
+        <choice value="yes" label="Yes" />
+      </row>
+      <row label="DJs" help="DJs and hosts, between songs and over them."
+           mode="restart" file="SubtitlesPlus.ini" key="djs" kind="choice" default="yes">
+        <choice value="no" label="No" />
+        <choice value="yes" label="Yes" />
+      </row>
+      <row label="Station jingles" help="The short clips that tell you which station it is."
+           mode="restart" file="SubtitlesPlus.ini" key="jingles" kind="choice" default="yes">
+        <choice value="no" label="No" />
+        <choice value="yes" label="Yes" />
+      </row>
+      <row label="News" help="The news on the radio."
+           mode="restart" file="SubtitlesPlus.ini" key="news" kind="choice" default="yes">
+        <choice value="no" label="No" />
+        <choice value="yes" label="Yes" />
+      </row>
+      <row label="Ads" help="Ads on the radio."
+           mode="restart" file="SubtitlesPlus.ini" key="ads" kind="choice" default="yes">
+        <choice value="no" label="No" />
+        <choice value="yes" label="Yes" />
+      </row>
+      <row label="Radios around you" help="Like the one in a safehouse, while your own is off. Not those of other cars."
+           mode="restart" file="SubtitlesPlus.ini" key="other_radios" kind="choice" default="yes">
+        <choice value="no" label="No" />
+        <choice value="yes" label="Yes" />
+      </row>
+      <row label="TV" help="TVs and other screens that talk, in the house or in a bar."
+           mode="restart" file="SubtitlesPlus.ini" key="tv" kind="choice" default="yes">
+        <choice value="no" label="No" />
+        <choice value="yes" label="Yes" />
+      </row>
+      <row label="Phone videos" help="The videos on your phone."
+           mode="restart" file="SubtitlesPlus.ini" key="phone_videos" kind="choice" default="yes">
+        <choice value="no" label="No" />
+        <choice value="yes" label="Yes" />
+      </row>
+      <row label="People in the street" help="What people around you say, with Jason and Lucia themselves."
+           mode="restart" file="SubtitlesPlus.ini" key="street" kind="choice" default="yes">
+        <choice value="no" label="No" />
+        <choice value="yes" label="Yes" />
+      </row>
+      <row label="Police radio" help="Dispatch, police helicopters, and officers who call in."
+           mode="restart" file="SubtitlesPlus.ini" key="police_radio" kind="choice" default="yes">
+        <choice value="no" label="No" />
+        <choice value="yes" label="Yes" />
+      </row>
+      <row label="Speaker names" help="Who is talking. The game's own Speaker Name option has to be on too."
+           mode="restart" file="SubtitlesPlus.ini" key="names" kind="choice" default="yes">
+        <choice value="no" label="No" />
+        <choice value="yes" label="Yes" />
+      </row>
+    </section>

@@ -18,7 +18,7 @@ $Name = 'Subtitles Plus'
 $Version = '1.3.0'
 $Data = 'SubtitlesPlus'
 $Asi = 'SubtitlesPlus.asi'
-$Settings = 'SubtitlesPlus\SubtitlesPlus.ini'   # made by the mod itself, in the plugins folder
+$Settings = @('SubtitlesPlus\SubtitlesPlus.ini', 'SubtitlesPlus.ini')   # made by the mod itself, in the plugins folder; some move it there
 $Logs = @('SubtitlesPlus\SubtitlesPlus.log')
 $Clashes = @('Overheard.asi', 'radio-subs.asi')    # mods that do the same job, and older versions
 $ViseLink = 'https://github.com/letilav0/VISE/releases'
@@ -510,6 +510,8 @@ function Test-Closed([object[]]$Places) {
     Say-Good 'The game is closed'
 }
 
+function Test-Settings([object]$Place) { [bool]@($Settings | Where-Object { Test-File (Join-All $Place.Plugins $_) }) }
+
 # Moves a mod into the .disabled folder next to it, where nothing loads it.
 function Disable-Mod([string]$Path) {
     $off = Join-Path (Split-Path -Parent $Path) '.disabled'
@@ -550,7 +552,7 @@ function Install-To([object]$Place, [object[]]$Files) {
 
 function Uninstall-From([object]$Place, [object[]]$Files, [bool]$Keep) {
     foreach ($file in $Files) { $at = Join-All $Place.Plugins $file.Path; if (Test-File $at) { Remove-Item -LiteralPath $at -Force } }
-    if (-not $Keep) { foreach ($own in @($Settings) + $Logs) { $at = Join-All $Place.Plugins $own; if (Test-File $at) { Remove-Item -LiteralPath $at -Force } } }
+    if (-not $Keep) { foreach ($own in $Settings + $Logs) { $at = Join-All $Place.Plugins $own; if (Test-File $at) { Remove-Item -LiteralPath $at -Force } } }
     # The folders that are empty now, the deepest first.
     $ours = Join-All $Place.Plugins $Data
     if (Test-Folder $ours) {
@@ -572,7 +574,7 @@ try {
     if ($Uninstall) {
         Show-Step 'Checking'
         Test-Closed $places
-        $own = @($places | Where-Object { Test-File (Join-All $_.Plugins $Settings) })
+        $own = @($places | Where-Object { Test-Settings $_ })
         $keep = -not $own -or (Confirm-Yes 'Keep your settings, in case you come back?')
         Show-Step "Taking $Name out"
         foreach ($place in $places) { Uninstall-From $place $files $keep }
@@ -585,7 +587,7 @@ try {
     Test-Closed $places
     foreach ($place in $places) { Test-Clashes $place }
     Say-Good 'No other mod is in the way'
-    if (@($places | Where-Object { Test-File (Join-All $_.Plugins $Settings) })) { Say-Good 'Your settings stay as they are' }
+    if (@($places | Where-Object { Test-Settings $_ })) { Say-Good 'Your settings stay as they are' }
 
     Show-Step "Copying $Name"
     foreach ($place in $places) { Install-To $place $files }

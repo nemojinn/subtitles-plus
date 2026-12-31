@@ -28,7 +28,8 @@ pub struct Table {
     /// Page, label, description, value.
     register_toggle: Option<unsafe extern "C" fn(Text, Text, Text, i32, OnChange, *mut c_void, *mut Handle) -> i32>,
     _unregister_item: usize,
-    _set_toggle_state: usize,
+    /// Row, value. So are the two at the end.
+    set_toggle: Option<SetValue>,
     _is_menu_open: usize,
     /// Page, label, description, value, least, most, step.
     register_int: Option<RegisterInt>,
@@ -37,7 +38,12 @@ pub struct Table {
     register_list: Option<RegisterList>,
     /// Page, label.
     register_header: Option<unsafe extern "C" fn(Text, Text, *mut Handle) -> i32>,
+    set_int: Option<SetValue>,
+    _set_float: usize,
+    set_list: Option<SetValue>,
 }
+
+type SetValue = unsafe extern "C" fn(Handle, i32) -> i32;
 
 type RegisterInt =
     unsafe extern "C" fn(Text, Text, Text, i32, i32, i32, i32, OnChange, *mut c_void, *mut Handle) -> i32;
@@ -237,6 +243,9 @@ extern "C" fn on_change(chosen: *mut c_void, value: i32) {
 /// The page, and what is chosen on it: a value for each of its rows.
 pub struct Menu {
     chosen: &'static [AtomicI32],
+    /// The menu's own number for each row, 0 if it didn't take that one, and
+    /// what changes the value that the row shows.
+    rows: Vec<(Handle, Option<SetValue>)>,
 }
 
 pub enum Search {
@@ -273,7 +282,7 @@ unsafe fn put_up(theirs: *const Table, settings: &Settings) -> Option<(Menu, usi
         return None;
     }
     let chosen: Vec<_> = keys().map(|key| AtomicI32::new(settings.get(key))).collect();
-    let menu = Menu { chosen: Box::leak(chosen.into_boxed_slice()) };
+    let mut menu = Menu { chosen: Box::leak(chosen.into_boxed_slice()), rows: Vec::new() };
     let mut chosen = menu.chosen.iter();
     let mut missing = 0;
     for (heading, rows) in PAGE {
@@ -283,12 +292,14 @@ unsafe fn put_up(theirs: *const Table, settings: &Settings) -> Option<(Menu, usi
         for (key, label, about) in *rows {
             let user = std::ptr::from_ref(chosen.next()?).cast_mut().cast();
             let (label, about, value) = (label.as_ptr(), about.as_ptr(), settings.get(key));
+            handle = 0;
             if let Some(all) = Settings::choices(key) {
                 let names: Vec<_> = all.iter().map(|(_, name)| name.as_ptr()).collect();
                 let (names, count, out) = (names.as_ptr(), all.len() as u32, &mut handle);
                 let put =
                     |list: RegisterList| unsafe { list(page, label, about, names, count, value, on_change, user, out) };
                 missing += usize::from(table.register_list.map(put) != Some(OK));
+                menu.rows.push((handle, table.set_list));
                 continue;
             }
             let there = match (Settings::range(key), table.register_int) {
@@ -301,6 +312,7 @@ unsafe fn put_up(theirs: *const Table, settings: &Settings) -> Option<(Menu, usi
                 (Some(_), None) => false,
             };
             missing += usize::from(!there);
+            menu.rows.push((handle, if Settings::range(key).is_some() { table.set_int } else { table.set_toggle }));
         }
     }
     Some((menu, missing))
@@ -339,6 +351,21 @@ impl Menu {
         }
         changed
     }
+
+    /// Goes along with settings that came from the file. `before` is what they
+    /// were: a row that somebody has changed since then stays that way.
+    pub fn follow(&self, before: &Settings, settings: &Settings) {
+        for ((key, chosen), &(row, set)) in keys().zip(self.chosen).zip(&self.rows) {
+            let (old, new) = (before.get(key), settings.get(key));
+            if old == new || chosen.compare_exchange(old, new, Relaxed, Relaxed).is_err() {
+                continue;
+            }
+            if let Some(set) = set.filter(|_| row != 0) {
+                // SAFETY: a row that the menu gave us, and it's there for good.
+                unsafe { set(row, new) };
+            }
+        }
+    }
 }
 
 #[cfg(test)]
@@ -357,6 +384,22 @@ mod tests {
     }
     thread_local! {
         static UP: RefCell<Vec<Up>> = const { RefCell::new(Vec::new()) };
+        static SET: RefCell<Vec<(char, Handle, i32)>> = const { RefCell::new(Vec::new()) };
+    }
+
+    /// Which kind of row now shows this.
+    fn set(kind: char, row: Handle, value: i32) -> i32 {
+        SET.with_borrow_mut(|set| set.push((kind, row, value)));
+        OK
+    }
+    unsafe extern "C" fn set_toggle(row: Handle, value: i32) -> i32 {
+        set('t', row, value)
+    }
+    unsafe extern "C" fn set_int(row: Handle, value: i32) -> i32 {
+        set('i', row, value)
+    }
+    unsafe extern "C" fn set_list(row: Handle, value: i32) -> i32 {
+        set('l', row, value)
     }
 
     fn put(
@@ -365,37 +408,41 @@ mod tests {
         value: i32,
         range: Option<(i32, i32, i32)>,
         call: Option<(OnChange, usize)>,
+        out: *mut Handle,
     ) -> i32 {
         let text = |t: Text| unsafe { CStr::from_ptr(t) }.to_str().unwrap().to_owned();
-        UP.with_borrow_mut(|up| up.push(Up { page: text(page), label: text(label), value, range, call }));
+        UP.with_borrow_mut(|up| {
+            up.push(Up { page: text(page), label: text(label), value, range, call });
+            unsafe { *out = up.len() as Handle };
+        });
         OK
     }
-    unsafe extern "C" fn submenu(page: Text, title: Text, _: Text, _: *mut Handle) -> i32 {
-        put(page, title, 0, None, None)
+    unsafe extern "C" fn submenu(page: Text, title: Text, _: Text, out: *mut Handle) -> i32 {
+        put(page, title, 0, None, None, out)
     }
     unsafe extern "C" fn no_submenu(_: Text, _: Text, _: Text, _: *mut Handle) -> i32 {
         5
     }
-    unsafe extern "C" fn header(page: Text, label: Text, _: *mut Handle) -> i32 {
-        put(page, label, 0, None, None)
+    unsafe extern "C" fn header(page: Text, label: Text, out: *mut Handle) -> i32 {
+        put(page, label, 0, None, None, out)
     }
-    unsafe extern "C" fn toggle(p: Text, l: Text, _: Text, v: i32, f: OnChange, u: *mut c_void, _: *mut Handle) -> i32 {
-        put(p, l, v, None, Some((f, u as usize)))
+    unsafe extern "C" fn toggle(p: Text, l: Text, _: Text, v: i32, f: OnChange, u: *mut c_void, o: *mut Handle) -> i32 {
+        put(p, l, v, None, Some((f, u as usize)), o)
     }
     #[rustfmt::skip]
     unsafe extern "C" fn int(
-        p: Text, l: Text, _: Text, v: i32, least: i32, most: i32, step: i32, f: OnChange, u: *mut c_void, _: *mut Handle,
+        p: Text, l: Text, _: Text, v: i32, least: i32, most: i32, step: i32, f: OnChange, u: *mut c_void, o: *mut Handle,
     ) -> i32 {
-        put(p, l, v, Some((least, most, step)), Some((f, u as usize)))
+        put(p, l, v, Some((least, most, step)), Some((f, u as usize)), o)
     }
 
     #[rustfmt::skip]
     unsafe extern "C" fn list(
-        p: Text, l: Text, _: Text, all: *const Text, n: u32, v: i32, f: OnChange, u: *mut c_void, _: *mut Handle,
+        p: Text, l: Text, _: Text, all: *const Text, n: u32, v: i32, f: OnChange, u: *mut c_void, o: *mut Handle,
     ) -> i32 {
         let last = unsafe { CStr::from_ptr(*all.add(n as usize - 1)) };
         assert!([c"Portuguese", c"Only the translation", c"Large", c"Dark", c"Shadow", c"Top"].contains(&last));
-        put(p, l, v, Some((0, n as i32 - 1, 1)), Some((f, u as usize)))
+        put(p, l, v, Some((0, n as i32 - 1, 1)), Some((f, u as usize)), o)
     }
 
     fn table() -> Table {
@@ -408,12 +455,15 @@ mod tests {
             _register_action: 0,
             register_toggle: Some(toggle),
             _unregister_item: 0,
-            _set_toggle_state: 0,
+            set_toggle: Some(set_toggle),
             _is_menu_open: 0,
             register_int: Some(int),
             _register_float: 0,
             register_list: Some(list),
             register_header: Some(header),
+            set_int: Some(set_int),
+            _set_float: 0,
+            set_list: Some(set_list),
         }
     }
 
@@ -459,6 +509,17 @@ mod tests {
         assert_eq!(menu.changes(&mut settings), ["language", "news", "street_distance"]);
         assert_eq!(settings, Settings { language: 3, tv_distance: 20, street_distance: 25, ..Settings::default() });
         assert!(menu.changes(&mut settings).is_empty());
+        // The file says something else, while a row changes in the menu.
+        let before = settings;
+        settings = Settings { tv: false, tv_distance: 30, size: 2, ..settings };
+        let (call, user) = row("DJs").call.unwrap();
+        call(user as *mut c_void, 0);
+        menu.follow(&before, &settings);
+        assert_eq!(menu.changes(&mut settings), ["djs"]);
+        assert_eq!((settings.tv, settings.tv_distance, settings.size, settings.djs), (false, 30, 2, false));
+        // The rows show it, too.
+        let at = |label: &str| up.iter().position(|row| row.label == label).unwrap() as Handle + 1;
+        assert_eq!(SET.take(), [('t', at("TV"), 0), ('i', at("TV distance, meters"), 30), ('l', at("Size"), 2)]);
     }
 
     #[test]

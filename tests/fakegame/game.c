@@ -377,6 +377,13 @@ int main(int argc, char **argv) { // game.exe <mod.asi> <lines|videos|street|cha
             if (i == 4) speaks(0xcf079985);
             if (i == 5) press("Background", 1), press("Background", 1);
             wait(3); SAY("SHOT spanish%d", i); wait(1); close_video(); wait(.6); }
+        // Another mod's menu writes into the file next to the .asi, and VISE's menu goes along; then the other way round.
+        speaks(0); static char ini[600], text[9000]; snprintf(ini, sizeof ini, "%.*sSubtitlesPlus.ini", (int)(strrchr(argv[1], '\\') + 1 - argv[1]), argv[1]);
+        play(0, 1233, 18.4); wait(1.5); SAY("podcasts off in another menu");
+        FILE *f = fopen(ini, "rb"); text[fread(text, 1, sizeof text - 1, f)] = 0; fclose(f); char *at = strstr(text, "podcasts = yes"); if (!at) return puts("NO PODCASTS IN THE FILE"), 6;
+        f = fopen(ini, "wb"); fprintf(f, "%.*spodcasts = no%s", (int)(at - text), text, at + 14); fclose(f); wait(4);
+        SAY("and on again in VISE's"); press("Podcasts", 1); wait(2);
+        f = fopen(ini, "rb"); text[fread(text, 1, sizeof text - 1, f)] = 0; fclose(f); SAY("the file says %s", strstr(text, "podcasts = yes") ? "yes, too" : "NO");
         puts("END"); return 0; }
     if (!strcmp(argv[2], "lost")) { // the list of people isn't where it should be
         G64(0x099fb640) = 0; for (int i = 0; i < 12; i++) { SAY("line %d", i + 1); play(i % 4, i % 2 ? 2001 : 2002, 0); wait(.6); } wait(1.5);

@@ -13,6 +13,7 @@ cp "$1" "$work/plugins/SubtitlesPlus.asi"
 mkdir "$work/plugins/SubtitlesPlus"
 cp "$root"/data/*.bin "$root"/data/*.txt "$work/plugins/SubtitlesPlus/"
 for language in "$root"/data/*/; do cp -r "${language%/}" "$work/plugins/SubtitlesPlus/"; done
+crlf "$root/NativeSettings-SubtitlesPlus.xml" "$work/NativeSettings-SubtitlesPlus.xml"
 crlf "$root/README.txt" "$work/README.txt"
 crlf "$root/credits.txt" "$work/credits.txt"
 crlf "$root/LICENSE" "$work/LICENSE.txt"
@@ -23,4 +24,4 @@ cp "$root/installer/install.sh" "$work/install.sh"
 cd "$work"
 rm -f "$root/dist/SubtitlesPlus-$version.zip" "$root/dist/SubtitlesPlus-$version-vise-manager.zip"
 zip -qrX "$root/dist/SubtitlesPlus-$version.zip" .
-zip -qrX "$root/dist/SubtitlesPlus-$version-vise-manager.zip" plugins README.txt credits.txt LICENSE.txt
+zip -qrX "$root/dist/SubtitlesPlus-$version-vise-manager.zip" plugins NativeSettings-SubtitlesPlus.xml README.txt credits.txt LICENSE.txt

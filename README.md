@@ -102,7 +102,9 @@ Under **Look of these subtitles** you can choose the size, background, edge and 
 
 When you start to play, a note says that the mod runs, and another one if there's a newer version. For that the mod asks GitHub once per start. It never downloads or installs anything, and both notes can be switched off. With **Say when there's a new version** off, the mod doesn't go online at all.
 
-Changes work right away. The same settings are in `SubtitlesPlus\SubtitlesPlus.ini`, which the mod makes at its first start.
+Changes work right away. The same settings are in `SubtitlesPlus\SubtitlesPlus.ini`, which the mod makes at its first start. What you change in the file works while the game runs, too, except for the check for a new version.
+
+**In the game's own settings:** with [Native Settings](https://gitlab.com/rdtg/native-settings) 0.2.2 or later you can have them there as well. Close the game, move `SubtitlesPlus.ini` one folder up, next to `SubtitlesPlus.asi`, and only then copy the section from `NativeSettings-SubtitlesPlus.xml` into your `NativeSettings.xml`, the way the first lines of that file say. Both menus share the same settings: what you change in one shows in the other.
 
 To keep the screen calm, TVs and people only count within 4 meters. The police, Jason, Lucia and anybody who shouts count from 8, and megaphones from anywhere. A radio around you, like the one in a safehouse, counts within 8 meters and while your own is off. The radios of other cars never count. Want more on the screen? Raise the street distance and the TV distance, up to 100 meters. Want less? Switch off People in the street or Police radio. Do subtitles stay too long when you walk or drive away? Set a cutoff in meters for TVs, people, shouts or the police radio.
 

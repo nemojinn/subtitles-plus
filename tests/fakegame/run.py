@@ -130,6 +130,8 @@ def data(out):
         ini = default_ini.read_text(encoding="utf-8")
         ini = ini.replace("tv_distance = 4", "tv_distance = 12").replace("street_distance = 4", "street_distance = 15")
         (out / "SubtitlesPlus.ini").write_text(ini, encoding="utf-8")
+        if name == "language":  # there it's next to the .asi, for the menus of other mods
+            (out / "SubtitlesPlus.ini").replace(out.parent / "SubtitlesPlus.ini")
     shutil.copy(shipped / "tv.txt", out)
     # What is said in Spanish, and as if one line of a trailer was, too: the game has its own line for that.
     spoken = (shipped / "spoken.txt").read_text(encoding="utf-8")

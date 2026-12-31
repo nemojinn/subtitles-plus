@@ -19,7 +19,7 @@ use crate::language::{self, Words};
 use crate::log::{self, log};
 use crate::menu::{self, Menu, Search};
 use crate::screens::Playing;
-use crate::settings::{self, Draw, Settings, spanish};
+use crate::settings::{self, Draw, Settings, Watch, spanish};
 use crate::stage::Want;
 use crate::street::{Screen, Street, bare};
 use crate::talk::{Book, Talk};
@@ -151,16 +151,21 @@ fn load(dir: &Path) -> Result<(Library, Talk), String> {
 }
 
 fn work(module: usize, dir: &Path) {
-    let file = dir.join("SubtitlesPlus.ini");
+    let file = settings::place(dir);
+    let mut watch = Watch::new(&file);
     let (settings, wrong) = match std::fs::read_to_string(&file) {
         Ok(text) => Settings::read(&text),
         // The package has no settings file, so that updates never touch it.
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
             let wrong = std::fs::write(&file, settings::FILE.replace('\n', "\r\n")).err();
+            watch = Watch::new(&file);
             (Settings::default(), wrong.map(|e| format!("can't write it: {e}")).into_iter().collect())
         }
         Err(e) => (Settings::default(), vec![format!("{e}; using the defaults")]),
     };
+    if file.parent() != Some(dir) {
+        log!("The settings are those in the SubtitlesPlus.ini next to SubtitlesPlus.asi");
+    }
     wrong.iter().for_each(|w| log!("SubtitlesPlus.ini, {w}"));
     let own: Vec<_> = menu::keys().filter(|key| settings.get(key) != Settings::default().get(key)).collect();
     if !own.is_empty() {
@@ -193,6 +198,8 @@ fn work(module: usize, dir: &Path) {
         module,
         settings,
         file,
+        watch,
+        watched: Instant::now(),
         menu: None,
         look: Some(Instant::now()),
         looks: 0,
@@ -245,6 +252,9 @@ struct Worker {
     settings: Settings,
     /// Where they come from.
     file: PathBuf,
+    /// Whether somebody else has changed them there, and when we last looked.
+    watch: Watch,
+    watched: Instant,
     /// Our page in VISE's menu, once it's there.
     menu: Option<Menu>,
     /// When to look for that menu, if we still have to, and how often we have.
@@ -300,6 +310,7 @@ impl Worker {
             self.find_the_videos();
             self.find_a_screen();
             self.follow_the_menu(Instant::now());
+            self.follow_the_file(Instant::now());
             self.follow_the_language();
             self.tick(Instant::now());
             std::thread::sleep(TICK);
@@ -364,6 +375,31 @@ impl Worker {
                     log!("From the menu, but only until the game closes: {list}. Can't save SubtitlesPlus.ini: {e}")
                 }
             }
+        }
+    }
+
+    /// Takes over what somebody has changed in the file, by hand or from the
+    /// menu of another mod. What was chosen in VISE's menu and isn't in there
+    /// yet counts for more.
+    fn follow_the_file(&mut self, now: Instant) {
+        if self.save.is_some() || now.saturating_duration_since(self.watched) < LOOK {
+            return;
+        }
+        self.watched = now;
+        let Some(text) = self.watch.look() else {
+            return;
+        };
+        let (mut settings, wrong) = Settings::read(&text);
+        wrong.iter().for_each(|w| log!("SubtitlesPlus.ini, {w}"));
+        self.unsaved.iter().for_each(|key| settings.set(key, self.settings.get(key)));
+        let before = std::mem::replace(&mut self.settings, settings);
+        if let Some(menu) = &self.menu {
+            menu.follow(&before, &settings);
+        }
+        let changed: Vec<_> = menu::keys().filter(|key| settings.get(key) != before.get(key)).collect();
+        if !changed.is_empty() {
+            stage().renamed |= changed.iter().any(|key| matches!(*key, "names" | "name_colors" | "spanish"));
+            log!("From SubtitlesPlus.ini: {}", settings.list(&changed));
         }
     }
 

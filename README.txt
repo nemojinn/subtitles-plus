@@ -93,6 +93,12 @@ TVs, people, shouts or the police radio.
 The same settings are in SubtitlesPlus\SubtitlesPlus.ini, which the mod makes
 the first time the game starts. Updates leave it alone.
 
+With Native Settings 0.2.2 or later you can have them in the game's own settings
+as well: close the game, move SubtitlesPlus.ini one folder up, next to
+SubtitlesPlus.asi, and only then copy the section from
+NativeSettings-SubtitlesPlus.xml into your NativeSettings.xml, the way its first
+lines say. Both menus share the same settings.
+
 
 IF SOMETHING LOOKS OFF
 
