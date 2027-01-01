@@ -63,7 +63,7 @@
 18280	24121		L'Angstapam est une pilule qui ne crée généralement pas de dépendance qui apaise votre esprit et vous met dans l'euphorie.
 24121	29600		Parlez à votre médecin dès aujourd’hui de la possibilité de commencer Angstapam et reprenez le contrôle de votre vie.
 @f2fabc03	tv	2714	1920x1080		Missiles anti-aériens pour les citoyens : publicité politique
-200	6820		L’Amérique est attaquée par de nouvelles menace les salles du ciel.
+200	6820		L’Amérique est attaquée par de nouvelles menaces venues du ciel.
 6820	10480		Drones, chemtrails et cigognes transportant des bébés ancres.
 10480	15660		C'est pourquoi nous devons armer nos citoyens patriotes d'armes de défense anti-aérienne,
 15660	20138		Parce que la seule chose qui peut arrêter un méchant avec un missile, c'est un gentil avec un missile.
@@ -193,7 +193,7 @@
 5340	8440		Les chiots étaient chers, mais vous en avez pour votre argent.
 8440	12180		Alors ça a fait un paquet de fric, parce que ces chiots sont plus grands qu'un pitbull.
 12180	15544		Bon, avec l'argent que j'ai gagné grâce à Esperanza Insurance,
-15544	19160		Je suis devenue une grand danoise, mija. Nada de petits chihuahuas ici.
+15544	19160		Je suis devenue une grande danoise, mija. Nada de petits chihuahuas ici.
 19160	22960		Et maintenant, sont-ils bien élevés ?
 22960	26500		Oui, non. Chuchi et Puchi se comportent souvent mal.
 26500	28000		Sont-ils amis ?
@@ -279,7 +279,7 @@
 49120	50060		Pas de contact, Hank.
 50060	53700		Je respire juste l’odeur du rêve américain.
 53700	57960		L'hygiène est au cœur de tout ce que nous faisons ici chez Hank's.
-58480	60440		Ah. Quoi ? Qu'est-ce qui se passe, Hank ?
+58480	60440		Ah. C'est quoi, ça ? Qu'est-ce qui se passe, Hank ?
 60440	63100		N'oubliez pas de vous laver les mains.
 63100	64080		Fluage.
 64080	68940		Alors venez chez Hank's Waffles pour la famille et l'amitié à chaque bouchée.
@@ -369,7 +369,7 @@
 13240	14840		Des moments que vous voudrez oublier.
 14840	16300		Vous ne pouvez pas frapper les clients.
 16300	17240		On doit te laisser partir.
-17240	18320		Bon a chanté.
+17240	18320		Bon sang.
 18320	21920		Mais en fin de compte, chaque instant est un moment Patriote.
 21920	24920		Buvez. Patriote.
 26080	29680		Bière Patriote. Boire à chaque instant
@@ -450,7 +450,7 @@
 23000	26120		Salope, tu viens de me sauver la mise.
 26900	30000		Secret. Soyez méchant avec cette fraîcheur.
 @151e2b45	tv	1350			Annonce de carburant Sprunk
-0	3540		Courtisan !
+0	3540		Wouh !
 3540	5520		Très bien.
 5520	12400		Boit frère, boit frère, boit frère, boit frère, boit frère.
 12400	14080		Restez éveillé.
@@ -535,7 +535,7 @@
 23220	24900		De nouvelles extensions de cheveux ? Claquer.
 24900	27720		Un affidavit notarié pour les papiers d'immigration de votre cousin ?
 27720	30540		Boum. Oh, et nous avons aussi des ping-pong.
-30540	34100		Ouais. Aïe. Besoin d'une nouvelle pièce d'identité et d'un jeu de jantes 26 pouces ?
+30540	34100		Oye. Aïe. Besoin d'une nouvelle pièce d'identité et d'un jeu de jantes 26 pouces ?
 34100	38760		Appelez-moi, je connais un gars. Si c'est louche, c'est fait à Vice City.
 38760	39900		En espèces seulement, les amis.
 39900	42720		Besoin d'avoir l'air plus éclatant qu'un bébé cubain lors d'un baptême ?
@@ -594,7 +594,7 @@
 35440	37520		Moi et l'officier Whiskers sont en patrouille.
 37520	40980		J'espère que nous pourrons briser quelques crânes et forcer quelques aveux.
 40980	45680		Oh, Jackie, notre travail consiste à construire des ponts, pas à les brûler.
-45680	47980		Aide. Je m'appelle Patty Beef.
+45680	47980		Au secours. Je m'appelle Patty Beef.
 47980	50100		Mon sabot est coincé dans cette grille.
 50100	52380		Hmm, quelque chose ne va pas ici.
 52380	56080		Nous devrions vérifier l'identité de Patty pour voir si elle a déjà été condamnée.
@@ -795,7 +795,7 @@
 152700	155220		Cette barbe ne va pas se redresser toute seule.
 155980	160280		Hé, Rochelle, vois peut-être si tu peux redresser son attitude pendant que tu y es.
 160280	162860		Excusez-moi, euh, chef de la police Dan B.
-162860	165920		Hoofer, brièvement-nous avoir un moment de votre temps, s'il vous plaît ?
+162860	165920		Hoofer, pouvons-nous avoir un moment de votre temps, s'il vous plaît ?
 165920	170660		Eh bien, eh bien. Si ce n'est pas mon vieil ami, l'officier Harry Whiskers.
 170660	172020		Comment allez-vous?
 172020	173520		Comme si tu t'en foutais.
@@ -848,7 +848,7 @@
 47820	50300		L’un des agneaux a tellement ri qu’il a fait un petit cri.
 50300	53100		Eh bien, je devrais peut-être leur donner une leçon.
 54460	60540		Maintenant, Jackie, je sais. Je devrais toujours essayer de résoudre les situations de manière pacifique en premier.
-60540	66707		Non, assurez-vous-vous toujours de définir dans votre rapport que vous avez émis un avertissement avant de leur faire parvenir.
+60540	66707		Non, assurez-vous toujours de définir dans votre rapport que vous avez émis un avertissement avant de leur faire parvenir.
 66707	69940		Maintenant, emmenons ces deux hors-la-loi en cellule.
 69940	71480		Tu veux que je leur lise ça ?
 71480	74620		Bien sûr, après avoir obtenu les aveux.
@@ -910,7 +910,7 @@
 271060	275320		Je me demande ce que je découvrirai la prochaine fois sur Barnyard Blue.
 @7116ac9b	tv	13385	1920x1080		Excursion en bateau à fumée magique de Macca — partie 1 : journée de location
 26820	28920		Whoo.
-37980	40300		Macca, Macca. Il.
+37980	40300		Macca, Macca. Hé.
 41240	42640		Macca, Macca, Macca, Macca.
 42640	44360		Ah, putain ? Ah.
 44360	45760		Macca, c'est moi.
@@ -1011,7 +1011,7 @@
 343900	346100		Pas de soucis les potes, on trouvera un autre endroit.
 346100	347720		Il y a plein de drogués dans ce marais.
 347720	352600		Mec, où est notre bateau fumigène ?
-352600	356080		Poutain. Tu penses que cette merde s'est évaporée à cause de la chaleur ?
+352600	356080		Putain. Tu penses que cette merde s'est évaporée à cause de la chaleur ?
 356080	357460		Je leur ai demandé de remorquer ton fouet, mec.
 357460	359620		Ce truc était vraiment moche.
 362940	364620		Ils ont pris notre travail.
@@ -1060,14 +1060,14 @@
 70740	74240		Mon effet s'estompe et je réalise à quel point je pourrais être foutu.
 74240	75680		Hé, peut-être que ces chats peuvent nous aider.
 75680	83480		Joli fouet,
-83480	84680		chienne.
+83480	84680		salope.
 84040	86820		Bonne soirée, monsieur. Euh, j'ai une proposition à vous faire.
 86820	91899		Vous voyez, il y a un hydroglisseur vert géant dans la fourrière avec environ 30 livres d'herbe à l'intérieur.
 91899	95600		Si tu nous voles ça, je te donnerai un livre entier.
 95600	96960		Une affaire ?
 103880	105040		Ah.
 105040	107080		C'est de cela que je parle. Cela a fonctionné.
-108380	109320		Poutain ?
+108380	109320		Putain ?
 109320	111080		Vous lui avez demandé de le voler.
 111080	114160		Pouah. Il n'aura certainement pas le kilo d'herbe que je lui ai promis.
 114160	116140		Je pense qu'il l'a déjà, parce que.
@@ -1175,7 +1175,7 @@
 13160	15020		Pas pour moi.
 15020	17660		Nom de famille Sam, prénom Grand-Oncle.
 17660	21440		J'ai besoin de pilules pour me donner une érection dure comme de la pierre.
-21440	23940		Euh. D'accord, une seconde.
+21440	23940		Beurk. D'accord, une seconde.
 23940	26760		Dans un bouleversement stupéfiant, la chef du parti libéral Rebecca Quinn
 26760	29580		a battu le président Tim Blunt lors des élections d'hier. Quoi ?
 29580	33040		... ouvrant la voie à une nouvelle ère de politiques progressistes.
@@ -1311,7 +1311,7 @@
 106280	108780		Oui, monsieur, je suis plein de préjugés extrêmes.
 108780	114840		Désormais, je vais donner du pouvoir à chaque femme de cette planète jusqu'à ce que l'égalité des sexes règne.
 114840	117260		Okay, chérie, donne du pouvoir à ça.
-117260	122540		Qu'est-ce que c'est ?
+117260	122540		C'est quoi ce bordel ?
 122540	126600		Votre masculinité toxique s'arrête ici, cerveau d'oiseau.
 126600	130140		Est-ce vrai ? Mais alors qui va nous faire des sandwichs ?
 130140	131000		Attends, quoi ?
@@ -1324,7 +1324,7 @@
 145679	149020		mais parfois ils essaient de s'en débarrasser ?
 149020	152940		La supercherie féminine. Qu'est-ce que les hommes ont que les femmes n'ont pas pas ?
 152940	155000		Je sais, l'assurance automobile.
-155680	156880		Bon a chanté.
+155680	156880		Bon sang.
 157160	158580		Ne vous en faites pas, RW.
 158580	161380		C'est une bonne énigme. Ooh, je l'ai eu.
 161380	163740		Des érections meurtrières. Vous savez, comme quand vous tuez...
@@ -1365,7 +1365,7 @@
 246900	248660		J'ai une énigme pour toi maintenant.
 248660	251980		Qu'est-ce qui a des ailes et qui va te botter le cul ?
 251980	253180		Rah.
-253980	257700		Bon a chanté. J'ai... Bon sang, je ne peux pas supporter ça.
+253980	257700		Bon sang. J'ai... Bon sang, je ne peux pas supporter ça.
 257700	262420		Et, euh, et, ah, ça, prends ça.
 262420	263620		Ah.
 264140	265820		Il y en a un plus d'où ça vient,
@@ -1488,7 +1488,7 @@
 237200	239540		La répression forge le caractère, bon sang.
 239540	242960		Pas sous ma montre.
 242960	244720		Mm, tu es quelque chose.
-244720	246380		Qu'est-ce que c'est ?
+244720	246380		C'est quoi ce bordel ?
 246380	250200		Enlevez vos mains magnifiquement manucurées du président, Flamer.
 250200	251940		C'est trop tard, aile droite.
 251940	253500		Il a fait son annonce.
@@ -1543,7 +1543,7 @@
 19180	20260		Il vaudrait mieux que ce soit bon.
 20260	21460		J'ai eu mieux.
 20840	22660		Qui traite-tu de fou, salope ?
-22660	24720		Ah. Il. Bon sang, j'aurais dû écouter maman.
+22660	24720		Ah. Hé. Bon sang, j'aurais dû écouter maman.
 24720	26660		Fais attention à ce que tu souhaites, Tyrone.
 26660	30966		C'est de cela que je parle. Alors je pensais, passe directement aux applaudissements.
 @80f35df1	tv	900			Publicité Southern Fried de Pee Wee : « Les Peewees provoquent la fusion des sandwichs »
@@ -1609,12 +1609,12 @@
 68600	72160		Ce n’est que lorsque nous avons monté la vidéo que nous avons remarqué de quoi elle agissait.
 72160	77543		Nous préparons des bouchées de poulet jerk épicé, mais avant d'aller plus longe,
 77543	84340		voyez ce qui se passe avec notre arme du jour, un micro SMG.
-84340	86300		Courtisan.
+84340	86300		Wouh.
 86300	91460		C'est ma femme. Nous ne pouvions pas vraiment comprendre ce que c'était au début- Euh, euh
 91460	96220		... mais c'est à ce moment-là qu'on a vu les yeux rouges comme ceux d'un diable, dans ces arbres juste derrière toi là-
 96220	100800		Euh, ça, c'est... juste en train de nous regarder. J'ai réalisé que ce devait être M.
 100800	102480		Mangrove dont nous avons entendu parler.
-102480	103680		Euh-huh.
+102480	103680		Mm-hmm.
 102620	105300		Peut-être qu'il était attiré par le bruit des coups de feu.
 105880	107820		Ou peut-être qu'il aime les vibrations de poulet.
 107820	111060		Ouais, ouais, et, aimez et abonnez-vous pour plus de Gun and Gun.
@@ -1781,7 +1781,7 @@
 1878	3387		Je suis sur le point de le dire à ma mère.
 3387	4840		Je suis mort, mon frère. Je suis mort.
 4840	6220		Je t'avais prévenu, n'est-ce pas ?
-6220	7420		Poutain ?
+6220	7420		Putain ?
 6780	9580		Merde, ils t'ont eu le cul.
 10700	11580		Attends, était-il...
 11580	12780		Mort.
@@ -1844,7 +1844,7 @@
 @25a5e8e4	phone	552	720x1280		Vidéo téléphonique : « QUAND VOUS AVEZ MENTI SUR VOTRE CV MAIS OBTENEZ TOUJOURS LE TRAVAIL »
 0	3100		Ouais, tu n'as rien à craindre, évidemment.
 3100	6220		D'accord, j'aimerais que vous visiez droit devant vous et que vous tiriez ce panneau pour moi, compris ?
-6220	7580		C'est vrai.
+6220	7580		C'est ça.
 7580	8821		Arrêtez-vous ! Arrêtez-vous! Arrêtez-vous !
 8821	9952		Oh mon Dieu !
 9952	10989		Non, non, non, non, non.
@@ -1854,7 +1854,7 @@
 @4bb25f74	phone	484	720x1280		Vidéo téléphonique : "Eh bien, qu'est-ce que c'était que ça ?"
 60	1740		Donc un tatouage sur le visage.
 1740	3580		Vraiment un signal d'alarme ou est-ce qu'il...
-3580	4940		Qu'est-ce que c'est ?
+3580	4940		C'est quoi ce bordel ?
 4940	7260		Tu ne t'en sortiras pas, salope !
 9020	11260		Les gens disent que les oiseaux ne sont pas réels ?
 12220	14460		Eh bien, c'était quoi, ce bordel ?
@@ -1868,7 +1868,7 @@
 5180	7633		Merde ! C'est quoi ce bordel ?
 @b7bbe9f8	phone	246	720x1280		Vidéo téléphonique : "Tout le monde se fout de la merde ici"
 380	2220		Cette merde est à moi ! Ah merde !
-2220	6380		Poutain ? Tout le monde est un putain de salaud ici !
+2220	6380		Putain ? Tout le monde est un putain de salaud ici !
 @28edcf33	phone	282			Vidéo du téléphone : panneau "La vie est une plage"
 0	2380		Ocean Beach, bébé !
 2940	4380		Regarde cette merde.
@@ -1987,18 +1987,18 @@
 1660	3580		Yo, il est présent. Je dois voir ça.
 3580	5100		Regarde ton corps, salope.
 5100	8220		Euh-huh, comme nous l'avons pratiqué.
-8220	8833		Poutain.
+8220	8833		Putain.
 @5cb9e2b9	phone	537	720x1280		Vidéo téléphonique : voiture de police avec des emojis rieurs
 0	2220		Prends ta putain de gueule !
 3900	5180		Allons-y !
 5180	6940		Stupide salope !
 9820	11180		Accrochez-vous à lui !
-11180	13420		Courez ! Courir!
+11180	13420		Courez ! Courez !
 14700	16140		Yo.
 16140	17900		Il est parti, mon frère.
 @5b3a86d2	phone	400	720x1280		Vidéo téléphonique : hydravion au coucher du soleil (@have.a.vice.day)
 2540	5820		Si tu attrapes cette merde, je vais montrer ma putain de chat.
-5820	8700		Hé! Bon chanté !
+5820	8700		Hé ! Bon sang !
 11580	13333		Tu es tellement foutu, frérot.
 @4ee97094	phone	997	720x1280		Vidéo téléphonique : bagarre sur les trottoirs (@have.a.vice.day)
 3260	4620		J'adore l'encre, bébé.
@@ -2015,9 +2015,9 @@
 18140	19660		Espèce d'enfoiré !
 20540	22129		Qui est le vrai maintenant, salope ?
 22129	23500		Enlevez-leur les faux tatouages.
-23500	24860		Hé! Il! C'est quoi ce bordel ?
+23500	24860		Hé ! Hé ! C'est quoi ce bordel ?
 24860	26300		Attends, hé, hé, tais-toi, mec !
-28700	30411		Poutain. Il l'a commencé.
+28700	30411		Putain. Il l'a commencé.
 30411	32203		Ce n'est pas un vrai bébé.
 32203	33233		C'est l'IA.
 @26fca9ff	phone	435	720x1280		Vidéo téléphonique : taxi de nuit (@have.a.vice.day)
@@ -2034,9 +2034,9 @@
 3580	5020		En ce moment !
 5020	6780		Dispatch, où est ce putain de renfort ?
 6780	7980		Non !
-9660	10780		Poutain.
+9660	10780		Putain.
 10780	11740		Allez en enfer !
-11740	15420		Officier à terre ! Dépêchez-vous, officier à terre !
+11740	15420		Agent à terre ! Dépêchez-vous, officier à terre !
 15420	16633		Ah, putain.
 @0c5a80ad	tv	1163	1920x1080		Leonida PSA : "1-999-VEHICULE"
 0	4420		Attention, ceci est un message pour tous les touristes de Leonida.
@@ -2731,7 +2731,7 @@
 23480	28120		Hé, ce n'est pas mon bébé. Très bien, nous revenons, bébé.
 28120	31680		Le Dr Ray DeAngelo Harris est de retour dans cette salope.
 31680	32880		Allons-y.
-33400	35060		Bon retour, bon chanté. Je suis le Dr.
+33400	35060		Bon retour, bon sang. Je suis le Dr.
 35060	37840		Ray DeAngelo Harris, et quoi, mesdames ?
 37840	39860		Le médecin va vous voir maintenant.
 39860	42460		Vous avez raison, vous le ferez. Fais ça, bébé.
@@ -2787,7 +2787,7 @@
 161340	164820		Et toi là-bas, tu regardes des vidéos de gens tombant de foutus scooters.
 164820	167040		Désolé, je vis juste un sale divorce.
 167040	168240		Ooh.
-167680	170240		Bon chanté, Kenny. Baïse-moi.
+167680	170240		Bon sang, Kenny. Baïse-moi.
 170240	171380		C'est moi, Cheryl ?
 171380	173880		Tu ne veux pas me demander.
 173880	175080		Ah.
@@ -2803,7 +2803,7 @@
 192040	196126		Je ne veux pas faire preuve de sincérité envers vous, mais vous violez l'ordonnance du tribunal en ce moment, Cheryl.
 196126	198480		Si je plaisante en ce moment, tu es trop proche de...
 198480	199680		Ouais.
-199000	201060		Bon a chanté. D'abord Kenny, et maintenant toi.
+199000	201060		Bon sang. D'abord Kenny, et maintenant toi.
 201060	202960		Personne, personne ne m'entend.
 202960	205200		Mesdames, vous m'entendez ? Est-ce moi ?
 205760	207560		Non, ce docteur.
@@ -2953,7 +2953,7 @@
 304140	308540		Continuez trois miles et ne venez pas à mon putain de travail.
 308540	309740		Ouais.
 309140	315240		Tournez à gauche. Accrochez-vous, accrochez-vous bien à gauche pour ne pas regarder ou aimer aucun de mes foutus messages.
-315240	316440		C'est vrai.
+315240	316440		C'est ça.
 316440	317640		Ouais.
 316480	322000		Et regarde-toi. Vous venez juste d'arriver à moi foutre le camp.
 322000	323960		Allez maintenant.
@@ -2995,7 +2995,7 @@
 63480	64560		Faites-moi visiter.
 64560	67300		Oh, fais-le. Oh, mais je n'ai pas ma voiture.
 67300	68340		J'ai fait du jogging ici.
-68340	70800		C'est bien. Je me suis garé juste là, M.
+68340	70800		C'est bon. Je me suis garé juste là, M.
 70800	71700		Passionné de remise en forme.
 71700	75042		Eh bien, putain. C'était facile. N- je ne dis pas que c'est facile ou rien,
 75042	78260		mais bon, hé, yo, mais tu n'es pas fou ou rien, n'est-ce pas ?
@@ -3017,7 +3017,7 @@
 107940	110680		Ooh. Elle n'a pas d'enfants.
 110680	112700		Oh mon Dieu, entre.
 112700	119360		C'est une belle voiture.
-119360	120560		Bon chanté !
+119360	120560		Bon sang !
 120020	121940		Alors, qu'est-ce qui se passe ? Qu'essayez-vous de voir en premier ?
 121940	125540		J'entends constamment parler de ce bar sur le toit avec ces vues imprenables sur la ville.
 126380	127680		Ouais, c'est le Fluvia.
@@ -3025,7 +3025,7 @@
 129120	130140		Allons-y.
 130140	133060		Très bien. À coup sûr. Je veux dire, bien sûr.
 133060	134220		Prends ça juste ici.
-134220	135720		Vous l'avez.
+134220	135720		D'accord.
 135720	140020		Ah ! Oh, ce n'est pas le cas. Assiste, assiste.
 140020	142080		Oh merde. Ça va ?
 142080	144080		Tu leur brises les freins.
@@ -3046,7 +3046,7 @@
 177820	181320		Cette voiture s'est arrêtée juste là. Mon Dieu, tu es vraiment stupide ?
 181320	182520		Ah.
 181340	183360		Qu'est-ce que tu fais, bordel ?
-183360	184340		Il. Poutain.
+183360	184340		Hé. Putain.
 184340	185540		Ah.
 186040	187240		Hé.
 186420	190040		Putain de connard de pute, regarde où tu vas la prochaine fois.
@@ -3156,7 +3156,7 @@
 180760	181960		Non.
 180800	182760		Tu es fou. Va te faire foutre.
 182760	184640		Qui traite-tu de fou, salope ?
-184640	186040		Oh merde. Il.
+184640	186040		Oh merde. Hé.
 186040	187040		Ah.
 186420	187620		Ah.
 187040	188240		Ah.
@@ -3178,7 +3178,7 @@
 209820	211440		Quoi de neuf ? Tu veux y aller ?
 211440	212680		Je suis sur le point de te donner ces mains, pute.
 212680	214200		Ouais, ouais, allons droit au mais.
-214200	216160		Oh merde. Bon a chanté.
+214200	216160		Oh merde. Bon sang.
 216160	217380		Ah. Hé, assiste. Attendez.
 217380	219680		Allez, OG. Vraiment ?
 219680	221580		Oh, elle te bat le cul.
@@ -3381,7 +3381,7 @@
 111520	113800		Je paierai le dîner et tu n'auras pas à payer mon vol de retour.
 113800	117060		Okay, ouais, c'est... Enfoiré, parce que tu vis ici.
 117060	119420		Et non, vous payez aussi l'hôtel.
-119420	120620		Pas de question.
+119420	120620		Pas question.
 120120	121840		Alors je reste dans cette salope ce soir.
 121840	124720		Très bien, je vais baiser D-Mack dans son manoir de 10 chambres.
 124720	128900		Attendez, attendez, attendez. Écoute, cinq minutes de photos, et j'ai au moins un peu de tête.
@@ -3409,7 +3409,7 @@
 173800	175000		Je t'ai eu.
 175580	177000		Ouais, je t'ai eu, d'accord.
 177520	180360		Récupérer ce qui est à moi. Cela m'a foutu en l'air.
-181160	183280		Euh-huh. Ooh.
+181160	183280		Mm-hmm. Ooh.
 183280	185760		Hé, Tyrone, nous avons besoin d'une autre photo ici.
 185760	186960		Fromages.
 186380	187620		Tyrone.
@@ -3443,10 +3443,10 @@
 55520	56920		Battre. Ne voulez-vous pas m'aider, Dr Beat ? Doc, Doc, Doc, Doc, Dr.
 56920	58120		Battre.
 60000	62200		Je suis si en retard. Je suis si en retard.
-62200	63400		Oui.
+62200	63400		Hé.
 64480	65680		Oh, oh.
 65100	67280		Ah.
-67280	68200		Oui.
+67280	68200		Hé.
 68200	69120		Excusez-moi.
 69120	70240		Carajo.
 70240	72460		Moi, je, j'ai perdu un de mes contacts au club.
@@ -3486,7 +3486,7 @@
 163960	166280		Nous y retournons.
 166280	167460		Dehors,
 167460	168320		maintenant.
-167980	169180		Oui.
+167980	169180		Hé.
 168320	170780		À moins que vous ne vouliez que je publie également un message pour votre travail.
 170780	172780		Désolé pour ma copine, Dr Dominguez.
 172780	175280		Elle a un grand cœur et une plus grande bouche quand elle est excitée.
@@ -3498,11 +3498,11 @@
 181540	183320		Je peux y aller ?
 184100	185300		Pouah.
 @83d39a8e	tv	11043	1920x1080		Où est-ce que ça fait mal ? — épisode 2 : le coma de l'iguane enragé
-0	1500		Oui.
+0	1500		Hé.
 1500	3959		Oui, bébé.
 3959	4320		Mm-hmm.
 4080	5200		Non.
-4320	5200		Oui.
+4320	5200		Hé.
 5200	8460		S'il vous plaît.
 8460	12460		Eh bien, c'est une morsure d'iguane enragé, et
 13120	14680		ça l'a mise dans le coma.
@@ -3517,7 +3517,7 @@
 41620	42820		Andréine.
 42400	46760		Merci pour votre aide, mais c'est mon patient.
 46760	49200		Tanto temps. C'est bon de te voir.
-49200	50400		Oui.
+49200	50400		Hé.
 49560	52860		Suzette a de la chance que tu prennes soin d'elle.
 52860	56420		Vous avez toujours été premier du cours d’hygiène des bassins au Collège Polytech E.
 56420	62740		Los buenos tiempos, moi qui paye nos professeurs et toi qui me dis que tu n'étais pas obligé de le faire.
@@ -3561,7 +3561,7 @@
 200260	201460		treinta et siete.
 205400	206600		Treinta et ocho.
 210700	212200		Non, non, non.
-213200	215640		Oui.
+213200	215640		Hé.
 215640	216840		Elle est vivante.
 216200	218020		Oh mon Dieu, Suzette.
 218020	219420		Oh, bébé.
@@ -3594,7 +3594,7 @@
 293620	295440		Juan Carlos.
 295440	296840		Vous êtes le flic à louer ?
 296840	297640		Responsable de la sécurité.
-297640	298840		C'est vrai.
+297640	298840		C'est ça.
 298200	303100		Quoi qu'il en soit, après que tu m'as abandonné au bal, j'ai canalisé tout ce machisme toxique dans un badge et une arme à feu.
 303100	306860		Excusez-moi. Hola, mon amour.
 306860	310380		Je nous ai réservé une table à la Churrasquería de la High Society.
@@ -4768,7 +4768,7 @@
 5700	7700		Hé, t'as entendu ça, hein ?
 7700	9900		Chut, détends-toi, mec. C'est sûrement qu'un raton laveur.
 9900	11500		C'est pas un raton laveur, mec. C'était un...
-11500	13900		Oh mon... C'est quoi ce...
+11500	13900		Oh mon Dieu... C'est quoi ce...
 @6e4a0f40	phone	509	720x1280		Phone video: how to connect wires
 0	3300		Rebonjour, tout le monde. Je vais vous montrer comment raccorder ces fils.
 7800	9900		Oh, c'est le plus important.

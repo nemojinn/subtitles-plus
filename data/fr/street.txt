@@ -7395,7 +7395,7 @@
 7389	Central, vol présumé en cours.
 7390	Merde ! Je suis touché.
 7391	Ne tirez pas avant qu'elle ne fasse une pause.
-7392	Mais qu'est-ce que ? Vous agressez un officier.
+7392	C'est quoi, ça ? Vous agressez un officier.
 7393	Hé, laisse tomber. Lâchez-le !
 7394	Très bien madame, cela vous dérangerait-il de me dire ce qui se passe ici aujourd'hui ?
 7395	Ah ! Lâchez ça tout de suite.
@@ -9822,7 +9822,7 @@
 9816	C'est comme ça que tu tires, putain ?
 9817	Whoa, whoa, whoa, whoa.
 9818	Bonjour ?
-9819	Mais qu'est-ce que ? Oh merde.
+9819	C'est quoi, ça ? Oh merde.
 9820	Hé, hé, ne me touche pas, putain.
 9821	Tu es une merde.
 9822	Putain, écoute, je n'essaie pas de gérer ça le premier jour.
@@ -10544,7 +10544,7 @@
 10538	Euh-huh, ouais.
 10539	Lâchez-le ! Posez l'arme au sol maintenant !
 10540	846, sujet direction nord à pied !
-10541	Huit, quatre, six. Des tonnes de sang ici. Quelqu'un a peut-être perdu son chanté.
+10541	Huit, quatre, six. Des tonnes de sang ici. Quelqu'un s'est peut-être vidé de son sang.
 10542	Central, suis-je autorisé à les percuter ?
 10543	Pas de parking là-bas, vous devez le déplacer.
 10544	Hé ! Je te connais ! Ne bouge pas !
@@ -13222,7 +13222,7 @@
 13216	Hé, tu vois ça ?
 13217	Yo, tu réalises ce que ça va me coûter ? Frère.
 13218	Au diable. J'ai des endroits où aller.
-13219	Mais qu'est-ce que ?
+13219	C'est quoi, ça ?
 13220	Lâche-moi déjà. Arrêtez de me suivre.
 13221	Tu as besoin d'aide, yo. Je sors d'ici.
 13222	Hé, j'essaie de faire une vidéo de moi faisant un backflip pendant le coucher du soleil. Une vraie ambiance.	5540	Tu es cool de tenir la caméra ? Je veux dire, tu ne peux évidemment pas y participer.	8740	Mes abonnés le découvrent. Je sors avec quelqu'un. Je recevrai des menaces de mort.
@@ -31157,7 +31157,7 @@
 31151	Attends, attends, c'est mon gars.
 31152	Aww, tu es si gentille.
 31153	Je le jure devant Dieu, je ferais mieux de ne pas voir Serenity ici.	2800	Je n'ai pas entendu une seule fois quel est son problème avec moi. Pas une seule fois.	6620	Elle se comporte comme un âne dès que je suis là et j'essaie de désamorcer la situation.	10140	tu sais ce que je dis ? Genre, salope, quel est ton problème ?	13820	Soyez grand à ce sujet.
-31154	Quoi ? Mais qu'est-ce que ? Quoi ?
+31154	Quoi ? C'est quoi, ça ? Quoi ?
 31155	Nous devrions manger après ça. Comme, euh, ce restaurant chez Rosita ?	4140	Ces tamales s'affairent.
 31156	Debout avec toi donc.
 31157	Alors je me dis, merde. Je mets ma main dans son pantalon et me mets au travail.	4620	Square to God, je lui pompais la bite si vite que j'ai sorti mon épaule.	8873	Nous avons terminé. Je suis sur le point de m'en aller.
@@ -31764,7 +31764,7 @@
 31758	Hé, assis là, ce sont nos limites.
 31759	Hé, maman.
 31760	La meilleure sélection de la ville.
-31761	Mais qu'est-ce que ? Oh, tu as baisé avec le mauvais gars.
+31761	C'est quoi, ça ? Oh, tu as baisé avec le mauvais gars.
 31762	Maman, quoi de neuf ? Vous étiez à l'époque du papillon de nuit ou quelque chose comme ça ?
 31763	Cuidado.
 31764	Allez suivre quelqu'un d'autre. Sérieusement.
@@ -33876,7 +33876,7 @@
 33870	Reculez, d'accord ?
 33871	Oh, allez, mec !
 33872	Oh mon Dieu ! Comment as-tu pu ?!
-33873	Mais qu'est-ce que ? Que s'est-il passé ?
+33873	C'est quoi, ça ? Que s'est-il passé ?
 33874	Est-ce que quelqu'un d'autre est tombé malade littéralement partout où nous avons mangé jusqu'à présent ?	5220	Ce truc cubain, c'est authentique, non ?	8900	Mais ça ne tient pas bien dans mon ventre.	11340	Je dois me trouver des nouilles beurrées au plus vite.
 33875	Eh bien, faites attention, madame.
 33876	Putain ouais !
@@ -34056,7 +34056,7 @@
 34050	Pas le moment.
 34051	F ceci. Nous sommes sortis d'ici.
 34052	Ça va ? Je vous le dis, ces locaux sont fous.
-34053	Mais qu'est-ce que ? Qui es-tu ? Excuse.
+34053	C'est quoi, ça ? Qui es-tu ? Excuse.
 34054	Nous oh.
 34055	Qu'est-ce que tu fais, hein ?
 34056	Ouais, c'est vrai.
@@ -34893,7 +34893,7 @@
 34887	C'est une salope folle.
 34888	Regarde ce connard.
 34889	Et alors ?
-34890	Mais qu'est-ce que ? Il se passe quelque chose d'étrange ici.
+34890	C'est quoi, ça ? Il se passe quelque chose d'étrange ici.
 34891	Quoi qu'il en soit, laissez-moi essayer de récupérer ce qui reste de ces vacances foutues.
 34892	Hé ! Vous n'entendez rien ?
 34893	Hé, tu vas te faire écraser, espèce d'idiot.
@@ -40268,7 +40268,7 @@
 40262	Stupide salope.
 40263	Allez ! Je n'essaie pas de refaire ça !
 40264	Mec, ça va ?
-40265	Mais qu'est-ce que ? Tu ferais mieux d'espérer que cet écran n'est pas fissuré.
+40265	C'est quoi, ça ? Tu ferais mieux d'espérer que cet écran n'est pas fissuré.
 40266	Écoute, je ne sais pas ce que tu possèdes, mais tu dois arrêter de me suivre. Maintenant !
 40267	C'est quoi ce bordel ? Ramasse cette merde !
 40268	Ouais, ouais, ce n'est pas ce que ta mère a dit, cependant.
@@ -41499,7 +41499,7 @@
 41493	Toi, je vais te gifler tes petits seins dans le dos, je le jure devant Dieu.
 41494	Euh, je vais bien.
 41495	Bon sang ! Merde.
-41496	Mais qu'est-ce que ? Tu vois ça ?
+41496	C'est quoi, ça ? Tu vois ça ?
 41497	Vous devez nous laisser tranquilles.
 41498	L'enfer s'est emparé de toi, mon garçon.
 41499	Je te jure que tu ferais mieux de sortir ton cul d'ici.
@@ -43778,7 +43778,7 @@
 43772	Laissez-moi vous dire quelque chose. Toute la classe du monde ne fera pas	4068	tu es moins foutu quand les vrais gens de ce pays reprennent le contrôle.
 43773	S'il vous plaît. Arrête, putain de psychopathe !
 43774	Ils ne doivent pas être américains.
-43775	Mais qu'est-ce que ? Donne-moi ton permis de conduire !
+43775	C'est quoi, ça ? Donne-moi ton permis de conduire !
 43776	Hé. Mm-hmm. Je sais ce que vous faites ici, en surveillant les reptiliens mondialistes.	5902	Eh bien, je connais ton genre, et tu ferais mieux d'arrêter, espèce de monstre ! Nous sommes sur vous !
 43777	Hé, qu'est-ce qui s'est passé avec le fait de rester ici à crier dessus ? C'est la manière américaine !
 43778	Officier, tenez votre serment !
@@ -46905,7 +46905,7 @@
 46899	Il veut continuer à m'emmener aux mêmes buffets de conneries	3260	et des spots de narguilé avec de la fumée bon marché et des sols collants.	7440	Je suis fait pour la grandeur, tu me sens ?
 46900	Attendez que les flics arrivent !
 46901	Bruh, détends-toi !
-46902	Mais qu'est-ce que ? Dégagez-vous !
+46902	C'est quoi, ça ? Dégagez-vous !
 46903	C'est vrai de la merde.
 46904	Je t'avais dit que j'allais jouer avec toi, chatte. Mec, cours !
 46905	Hé, éloigne-toi avant de ne plus pouvoir...
@@ -51721,7 +51721,7 @@
 51716	Revenez-y comme un élastique.
 51717	Hé, arrête ça ! Allez !
 51718	Regardez, regardez, regardez !
-51719	Mais qu'est-ce que ? Qui diable es-tu ?
+51719	C'est quoi, ça ? Qui diable es-tu ?
 51720	Ouais, euh-huh.
 51721	Hé ! Revenez ici !
 51722	Rien à dire ? Nous sommes bien ici alors.
@@ -52875,7 +52875,7 @@
 52870	Non merci ! Pas intéressé ! Mort.
 52871	Sortez ! Sortez !
 52872	Trop proche ! Trop proche ! Trop proche !
-52873	Quoi ? Mais qu'est-ce que ? C'est quoi ce bordel ?
+52873	Quoi ? C'est quoi, ça ? C'est quoi ce bordel ?
 52874	Si nous voulons faire la fête, nous devrions simplement retourner chez moi.	2920	J'ai eu des bonbons pendant des jours. Oh, et de l'herbe, si vous préférez la salade.
 52875	Eh bien, merde. Tu m'as fait peur.
 52876	Hé, avant que je parte, tu as un dollar ? En fait, non, tant pis.
@@ -56155,7 +56155,7 @@
 56150	Je vais te dire cette merde maintenant et garder ça réel avec toi, je ne le ferai pas	3633	laisse-toi partir après tout ça. Tu as baisé avec le mauvais aujourd'hui.
 56151	Hé, je me demande si elle serait prête à collaborer avec ça.
 56152	Faux cul de dupe.
-56153	Mais qu'est-ce que ? C'est vraiment bizarre, frérot.
+56153	C'est quoi, ça ? C'est vraiment bizarre, frérot.
 56154	Je suis comme ça.
 56155	Je me trompe si tu penses que je vais rester ici et laisser	2256	vous dites toutes ces conneries comme si je n'étais pas un putain de G, vous me sentez ?
 56156	Oh mon Dieu, tu ferais mieux de bouger, mon frère.
@@ -57570,7 +57570,7 @@
 57565	Je continue d'envoyer des messages à Peacock sur Life Invader disant qu'ils doivent y mettre un décor patriotique.	5260	où vous ne voyez que du vrai contenu américain.
 57566	Enfoiré, je te l'ai dit.
 57567	Je pense que tu peux ranger ça maintenant.
-57568	Mais qu'est-ce que ? Je devrais te casser la gueule.
+57568	C'est quoi, ça ? Je devrais te casser la gueule.
 57569	Vous entendez quelque chose ?
 57570	Je suis sur le point de te donner le cul. Je le jure devant Dieu.
 57571	Je me fiche de ce qu'ils disent.	1860	Il existe une chose telle qu'être trop diversifié.	4660	Maintenant, si je veux seulement être avec des hommes hétérosexuels, c'est ma prérogative.
@@ -60167,7 +60167,7 @@
 60163	Il a besoin d'une sieste.
 60164	Ugh, Leah, elle est juste ennuyeuse.	3340	Tout ce dont elle parle, c'est de sa mère à l'hôpital.	6420	Genre, as-tu au moins une vie ?	9160	Je perds littéralement connaissance en ce moment en pensant à elle qui se rend au travail en voiture.	12700	et nourrir sa mère avec du pudding.
 60165	Les salopes basiques comme toi ne grandissent jamais. J'en ai tellement fini.
-60166	Mais qu'est-ce que ? Est-ce que c'est ce que tu aimes ?
+60166	C'est quoi, ça ? Est-ce que c'est ce que tu aimes ?
 60167	Je peux littéralement te revoir là-bas.
 60168	Honnêtement, je suis sur le point de dire encore un putain de mot.
 60169	MERDE ! Qu'est-ce que...
@@ -60484,7 +60484,7 @@
 60480	Tu vas t'arracher le crâne si tu ne t'éloignes pas de moi, putain.
 60481	C'est parti...
 60482	J'ai juste besoin de foutre le camp d'ici comme Like.
-60483	Mais qu'est-ce que ? D'où viens-tu, putain ?
+60483	C'est quoi, ça ? D'où viens-tu, putain ?
 60484	Êtes-vous vraiment à ce point privé d'attention ?
 60485	Je suis littéralement un démon pour toi. Pouvez-vous arrêter ?
 60486	Je savais juste.	1680	Je pouvais voir qu'il était déséquilibré.	6620	C'est tellement épuisant et je dois tout recommencer demain.
@@ -61543,7 +61543,7 @@
 61539		460	Honnêtement, je n'arrive pas à croire que tu sois sérieux en ce moment.	3300	Vous me copiez littéralement.	5660	D'accord, peut-être pas en termes d'apparence, mais mes vibrations sont partout sur toi, salope. Rendez-les.
 61540	Pouah, oui.
 61541	Ugh, vous savez quoi, madame ? Le simple fait d'être près de ton cul flasque me fait me sentir mal.	5332	Je dois y aller avant de prendre 10 kilos par putain d'osmose.
-61542	Mais qu'est-ce que ? Ne le faites pas !
+61542	C'est quoi, ça ? Ne le faites pas !
 61543	D'accord, il n'y a aucune chance que nous suivions le même itinéraire. Que fais-tu ?
 61544	Pourquoi fais-tu ça ? Je vais littéralement craquer !
 61545	Je m'accroche. Il se passe quelque chose de mieux ici.
@@ -67642,7 +67642,7 @@
 67638	Je ne veux pas faire cette merde. S'il vous plaît, ne m'y obligez pas !
 67639	Tu ne peux pas ? Je passe vraiment un mauvais moment en ce moment.
 67640	Pouah, allons-y.
-67641	Mais qu'est-ce que ? Foutez le camp d'ici !
+67641	C'est quoi, ça ? Foutez le camp d'ici !
 67642	Allez-y fort, les gars. Je vous salue.
 67643	Vous passez par là ?
 67644	Très bien, tu sais quoi ? Boeuf écrasé.
@@ -68055,7 +68055,7 @@
 68051	Yo, on ferait mieux de plonger.
 68052	Eh bien, tu voulais mon attention.
 68053	Yo, tu veux que je publie des conneries méchantes sur ce connard ?
-68054	Mais qu'est-ce que ? Maman ! Au secours !
+68054	C'est quoi, ça ? Maman ! Au secours !
 68055	Le seul problème, c'est qu'il a réduit mon allocation le mois dernier.	3460	Il a dit que je devais arrêter d'acheter des baskets et commencer à travailler ou aller à l'université.
 68056	Pourquoi es-tu si extra ?
 68057		1810	Je suis tellement mort.
@@ -71057,7 +71057,7 @@
 71054	Tu veux arrêter cette merde ?
 71055	Tu m'entends ? Arrêtez cette merde.
 71056	Qu'est-ce que tu crois faire en tapant sur mon téléphone comme ça ?
-71057	Mais qu'est-ce que ? Tu ferais mieux de ramasser cette merde.
+71057	C'est quoi, ça ? Tu ferais mieux de ramasser cette merde.
 71058	Oh, ferme ta bouche !"
 71059	Waouh, fais attention.
 71060	Qu'est-ce que tu fais ? Lâchez-moi.
@@ -72064,7 +72064,7 @@
 72061	Tu es si proche, mec. Pour de vrai.
 72062	Ah, putain ! Ça fait putain de mal !
 72063	Non, je ne laisse pas les conneries matérielles me contrôler. Je suis hétéro.
-72064	Mais qu'est-ce que ? C'est ma voiture, mec ! C'est quoi cette merde ?
+72064	C'est quoi, ça ? C'est ma voiture, mec ! C'est quoi cette merde ?
 72065	Bébé, peux-tu te détendre ? Juste, genre, respire.
 72066	Eh bien, je pense que mon travail ici est terminé.
 72067	Pourquoi me suis-tu ? Arrête, mec.
@@ -73831,7 +73831,7 @@
 73828	Cette putain de crédibilité est réelle.
 73829	Mec, de toute façon, qu'est-ce que tu disais ?
 73830	Pshh, je le sais déjà.
-73831	Mais qu'est-ce que ? Ouais, enfoiré.
+73831	C'est quoi, ça ? Ouais, enfoiré.
 73832	Bébé, je ne parle pas beaucoup. Alors maintenant, c'est votre seule opportunité de dire ce que vous faites.
 73833	Ouais, excuse-moi, c'est un vrai négro.
 73834	N'est-ce pas toi qui vends de la poudre pour bébé à des enfoirés	3375	tu parles de son crack ? Va te faire foutre d'ici, suis-moi, mec.
@@ -79833,7 +79833,7 @@
 79831	Tu penses qu'une arme à feu te rend dur ici ?
 79832	Putain de pauvres gens, frérot.
 79833	Non, j'ai fini. Quoi ? Que veux-tu ?
-79834	Mais qu'est-ce que ? Je le jure, j'ai vu quelque chose.
+79834	C'est quoi, ça ? Je le jure, j'ai vu quelque chose.
 79835	Vingt mille en avance !	1180	Sortez simplement une autre carte de crédit, j'ai une carte pour chaque fille que j'amène !
 79836	Prends soin de toi, mon frère.
 79837	Oh merde, je ne l'ai même pas fait.
@@ -79905,7 +79905,7 @@
 79903	Putain, tu viens de faire une grosse erreur.
 79904	Très bien, très bien. Mais je suis dans un endroit super liquide en ce moment et	3620	Si je dois prendre une carte de crédit pour ça, il vaut mieux qu'elle soit allumée.
 79905	Il suffit d'ouvrir le registre et personne ne sera blessé.
-79906	Mais qu'est-ce que ? Chut. Tu entends ça ?
+79906	C'est quoi, ça ? Chut. Tu entends ça ?
 79907	Yo, c'est une soirée à six chiffres au coffre-fort demain soir.	3560	J'ai quelqu'un qui s'est porté garant de nous. Allons-y.
 79908	Allons-y. J'ai besoin d'évacuer un peu de stress.
 79909	Ce type m'a dit que c'était difficile de gagner un million de dollars. C'est comme, frérot,	3180	le premier million ne représente littéralement que vingt cartes de crédit.	6740	Tu veux voir fort ? Parlons des centaines de millions.
@@ -82325,7 +82325,7 @@
 82323	Mmm, c'est vrai, ouais.
 82324	Merde, tout le monde va bien ? Ouais ?
 82325	Regarde ça, c'est gentil.
-82326	Mais qu'est-ce que ? Tu es sérieux ?
+82326	C'est quoi, ça ? Tu es sérieux ?
 82327	Ouais. Eh bien, au revoir.
 82328	Oh, merde. Et nous sommes jolies.
 82329	Ouais, pourquoi n'y allons-nous pas ?
@@ -82368,7 +82368,7 @@
 82366	Il y a une femelle crypto-reptilienne par là, attention.
 82367	Qui est cette dame ?
 82368	Ah, écoute, tu sais que je ne peux pas.
-82369	Mais qu'est-ce que ? Ne me touche pas !
+82369	C'est quoi, ça ? Ne me touche pas !
 82370	Euh, alors c'est quoi ton putain de problème ?
 82371	Sainte Mère de Dieu !
 82372	Tu sais quoi ? Je vais le laisser tomber aussi.
@@ -88432,7 +88432,7 @@
 88432	Oh, il trébuche.
 88433	Attends, qu'allais-tu dire ?
 88434	Bébé, je veux plus pour toi. Tu as juste besoin d'en vouloir plus pour toi, mes chéries. Bonne chance avec ça.
-88435	Mais qu'est-ce que ? Ouais, merde, cette merde.
+88435	C'est quoi, ça ? Ouais, merde, cette merde.
 88436	Yo, fluage. Vous n'avez pas besoin de me suivre.	1900	Je peux juste vous donner le lien vers mon cours de mécanique de la motivation. Facile.
 88437	Calme-toi, maintenant. Parce qu'une fois que tu m'emmènes là-bas, je baise là-bas. Ne me pousse pas.
 88438	Ouais, j'ai un joli téléphone, salope. J'ai plein de belles merdes. Les enfoirés d'ici me remarquent.	4308	Putain, tu m'as remarqué ? C'est pourquoi vous êtes ici. Parce que tu es jaloux et que tu ne peux pas le supporter.
@@ -91925,7 +91925,7 @@
 91926	Voici le suspect !
 91927	Non, c'est fini. Bon, sors. Allez.
 91928	Disregard n'a pas pu obtenir une pièce d'identité sur lui.
-91929	Mais qu'est-ce que ? Comment des conneries pareilles peuvent-elles arriver ici, entre autres ?
+91929	C'est quoi, ça ? Comment des conneries pareilles peuvent-elles arriver ici, entre autres ?
 91930	Nous devons juste faire tomber cette racaille.
 91931	Ah, ça suffit. Bon travail.
 91932	Cinq huit cinq. Le commandement veut nous informer sur l'usage excessif de la force demain matin.
@@ -94997,7 +94997,7 @@
 94998	Je n'aime pas vraiment l'attitude que je reçois de ta part. Tu caches quelque chose ?
 94999	L'agent de répartition pourrait avoir des yeux sur un suspect connu.
 95000	Avez-vous déjà mis votre doigt dans une douille ? C'est bien pire.
-95001	Quoi ? Quoi ? Mais qu'est-ce que ?
+95001	Quoi ? Quoi ? C'est quoi, ça ?
 95002	Waouh, arrête là ! Plus un geste !
 95003	Véhicules échangés par un suspect, soyez averti !
 95004	Très bien. Je m'en fiche. Tu viens avec moi.
@@ -95438,7 +95438,7 @@
 95439	Visuel perdu sur le suspect, je vais continuer à chercher...
 95440	Ce type est plutôt vague. C'est peut-être notre suspect. Je vais vérifier.
 95441	Y a-t-il une chance que notre criminel ait atteint l'eau ? Ils pourraient être sur un bateau à mi-chemin des Keys à présent.
-95442	Waouh ! Merde ! Mais qu'est-ce que ?
+95442	Waouh ! Merde ! C'est quoi, ça ?
 95443	Merde, ils sont là ! Nous sommes brisés !
 95444	Très bien, ça suffit, je t'accueille.
 95445	Hé, bureau du shérif du comté de Lummox, j'ai besoin de vous parler...
@@ -100814,7 +100814,7 @@
 100815	Oh, tu penses qu'on déconne ?
 100816	Hé, je m'en fous. J'appellerai les flics.
 100817	Reculez-vous, frérot, pour de vrai.
-100818	Mais qu'est-ce que ? Hé ! Hé !
+100818	C'est quoi, ça ? Hé ! Hé !
 100819	Très bien, je dois aller voir ce qui se passe avec la fosse septique.
 100820	La fosse septique a creusé la fosse septique parce que tu sais que je pensais faire du bruit avec le métal,	5340	n'est-ce pas ?
 100821	Nous devrions le faire souffler contre nous.
@@ -106921,7 +106921,7 @@
 106922	Comment as-tu appris à la ramener, hein ? Eh bien, je ne t'ai certainement pas appris.
 106923	Trois décennies sur le LCPD.	2060	Et est-ce que quelqu'un me l'a déjà demandé ? Suis-je détenu ?	5540	De quel crime m'accusez-vous maintenant, putain	9500	parce qu'ils savaient que le crime m'énervait.
 106924	Nous avions cette dépêcheuse dont la voix, oh, whoa,	4220	quelle voix, comme du glaçage chaud sur un beignet.	7820	Ouais, je vais être honnête. J'ai eu une petite aventure avec elle.
-106925	Mais qu'est-ce que ? Qui es-tu ? Qu'est-ce que tu crois faire chez moi ?
+106925	C'est quoi, ça ? Qui es-tu ? Qu'est-ce que tu crois faire chez moi ?
 106926	Je ne fais pas trop chaud. Je pourrais avoir besoin d'une assistance médicale.	6157	Oh, désolé. Discussion de flic. A passé 28 ans dans la force. Un...
 106927	Un tas de conneries. C'est ce que c'est.
 106928	Rien à dire ? Putain de dégénéré.
@@ -111776,7 +111776,7 @@
 111777	Je vais appuyer sur cette gâchette maintenant. Qu'est-ce que ça va être ?
 111778	Partons d'ici.
 111779	Merde. Ça va ? Pourquoi ?
-111780	Mais qu'est-ce que ? Sortez votre cul d'ici !
+111780	C'est quoi, ça ? Sortez votre cul d'ici !
 111781	Maintenant, à quoi ça sert d'aboyer autant ?
 111782	Je passe. Excusez-nous.
 111783	C'est un enfoiré qui le demande.
@@ -114366,7 +114366,7 @@
 114367	Hé, si c'est comme ça que tu veux agir, alors nous pourrions plutôt parler dans la voiture de police.
 114368	Quatre sept six. Je pourrais avoir des yeux sur un suspect ici.
 114369	Reculez ! Je vais te frapper avec le pistolet paralysant.
-114370	Hé ! Mais qu'est-ce que ? Arrêtez-vous là ! Montre-moi ces mains.
+114370	Hé ! C'est quoi, ça ? Arrêtez-vous là ! Montre-moi ces mains.
 114371	Le suspect change de véhicule.
 114372	Il va falloir que tu laisses tomber ce couteau.
 114373	Merde, ça fait mal. À quel point est-ce grave ? Non attends, ne me le dis pas. Je ne veux pas savoir. Putain.
@@ -115548,7 +115548,7 @@
 115549	Je vais le faire. Je m'en fiche. Essayer !
 115550	D'accord, il est temps de m'écouter. Nous partons.
 115551	Hum. Parfait.
-115552	Oh mon Dieu. Mais qu'est-ce que ? Est-ce que ça va ?
+115552	Oh mon Dieu. C'est quoi, ça ? Est-ce que ça va ?
 115553	Excusez-moi ? Qu'est-ce que tu fais ici, bordel ?
 115554	Ce genre de merde. C'est pourquoi l'Amérique n'est plus ce qu'elle était.
 115555	Excusez-la, je passe.
@@ -117567,7 +117567,7 @@
 117568	Voilà. Facile. Vous voyez ?
 117569	Je vais demander aux flics de frapper cette grosse tête.
 117570	Putain de débile.
-117571	Mais qu'est-ce que ? Putain, arrête.
+117571	C'est quoi, ça ? Putain, arrête.
 117572	Tout va bien ici ?
 117573	On dirait que c'est à peu près à ce moment-là.
 117574	Reculez ou je vous colle.
@@ -117772,7 +117772,7 @@
 117773	Oh, on refait cette merde ?
 117774	Maintenant tu as un avant-goût, salope.
 117775	Il était temps ?
-117776	Mais qu'est-ce que ? Hein ?
+117776	C'est quoi, ça ? Hein ?
 117777	Je n'y connais rien.
 117778	Vous aussi, vous en avez marre de ces connards ?
 117779	Attrapez ces aviateurs !
@@ -120610,7 +120610,7 @@
 120611	Oh, la vie est une douleur, je te le dis.
 120612	Et vous vous demandez tous pourquoi je ne suis jamais marié.
 120613	Boiteux, connard, ingrat.
-120614	Hein ? Mais qu'est-ce que ?
+120614	Hein ? C'est quoi, ça ?
 120615	Oh, tu ne peux pas discuter avec des stupides.
 120616	Bon sang, tu es un mignon patootie.
 120617	Hé, j'ai un problème à résoudre avec toi.
@@ -126329,7 +126329,7 @@
 126330	Seigneur, j'ai besoin d'un foutu Pino pour gérer tout ça.
 126331	C'est un moment et un lieu, chérie. Un temps et un lieu.
 126332	Enfoiré poussiéreux.
-126333	Mais qu'est-ce que ? Je sais que je ne suis pas fou.
+126333	C'est quoi, ça ? Je sais que je ne suis pas fou.
 126334	Au diable cette merde. Je ne suis pas sur le point de le faire.
 126335	Tu veux être une quille de bowling, enfoiré ? Je suis sur le point de faire grève.
 126336	Euh-euh, cet enfoiré là-bas, sur le point de vous allumer le cul.
@@ -131617,7 +131617,7 @@
 131618	En fait, on devrait y aller, comme maintenant.
 131619	Cela n'arrive pas.
 131620	J'obtiens définitivement une ordonnance restrictive contre vous !
-131621	Mais qu'est-ce que ? Littéralement deux de plus, mon frère !
+131621	C'est quoi, ça ? Littéralement deux de plus, mon frère !
 131622	Je ne peux pas être vu avec quelqu'un comme toi. Cela affaiblirait mon profil.
 131623	Non, je vais bien.
 131624	Police ! Venez ici immédiatement !
@@ -137425,7 +137425,7 @@
 137426	Moi une seconde, d'accord.
 137427	Il ne peut pas être sérieux, oh.
 137428	Mon Dieu, tu te moques de moi, pas pourquoi Salut !
-137429	Merde. Mais qu'est-ce que ?
+137429	Merde. C'est quoi, ça ?
 137430	S'il te plaît, dis-moi pourquoi tu me fais ça, parce que je suis littéralement si gentille. Genre, je ne comprends pas.
 137431	Tu dois attendre ton tour, bébé. Sois patient.
 137432	Tu devrais te faire refaire les seins. Tu gagneras tellement plus	2633	de l'argent une fois que tu auras obtenu ton diplôme du comité des petits seins.
@@ -140502,7 +140502,7 @@
 140503	Ils vont contre les préjugés anti-badass,	2260	je préviens toujours les gens de ne pas faire des conneries cool comme agrafer tes fesses ensemble	6860	ou rouler sur une voiture en mouvement	8860	mais putain de Juliana Lopez, la nana qu'ils ont fait faire la météo. Elle est en feu.
 140504	Sortez de là, j'ai compris.
 140505	Dernière chance. Je vais le faire.
-140506	Hé, et si tu essayais ça avec le Dr Hurricane ? Courtiser !
+140506	Hé, et si tu essayais ça avec le Dr Hurricane ? Wouh !
 140507	Ma faute. Quoi ?
 140508	Tu vas juste t'attarder ? C'est ennuyeux, mec.
 140509	Hé, ne t'inquiète pas trop pour ça. S'il roule, il prospère, n'est-ce pas ?
@@ -151674,7 +151674,7 @@
 151678	Je suppose. Revenons-y.
 151679	Hé, tu ferais mieux d'arrêter !
 151680	Frère, regarde ça.
-151681	Mais qu'est-ce que ? Yo, sors d'ici !
+151681	C'est quoi, ça ? Yo, sors d'ici !
 151682	Ou oh, je suis ici avec mes parents	2820	et dis à ton père de regarder ce putt.	4620	C'est comme ça qu'on les obtient vraiment.
 151683	Oh, bien sûr, chien.
 151684	Non ! Oh !
@@ -154091,7 +154091,7 @@
 154095	Attends, attends, que se passe-t-il ?
 154096	Hé, mec, tu ne peux pas lui cracher ta négativité comme ça.
 154097	Ah, ne me touche pas.
-154098	Mais qu'est-ce que ? Pourquoi ferais-tu ça ?
+154098	C'est quoi, ça ? Pourquoi ferais-tu ça ?
 154099		620	Il fait beau dehors, hein ?
 154100	Oh, mon Dieu. Whoa, whoa, whoa !
 154101	C'est le soleil, pour l'amour de Dieu !	2940	Bien sûr, j'ai doublé la mise,	4260	au minimum quatre heures d'exposition de mon périnée à la lumière ultraviolette par jour.	7940	Je ne me suis jamais senti mieux.
@@ -154508,7 +154508,7 @@
 154512	Nous devrions probablement y aller. On ne sait jamais qui nous regarde.
 154513	Waouh ! Waouh ! Pourquoi tu dis ça ?
 154514	Je ne sais pas qui t'a envoyé, mais je vais m'approvisionner en	2355	des pierres de sang pour se protéger après cela. Tu ferais mieux d'y croire.
-154515	Waouh ! Mais qu'est-ce que ? Attendez !
+154515	Waouh ! C'est quoi, ça ? Attendez !
 154516	Le sans-abri peut paraître gentil,	1580	mais c'est en fait un agent du gouvernement placé ici pour	3974	observez les gens qui n'acceptent pas leur tyrannie spirituelle.	6460	Et la femme du café pourrait vous offrir des petites friandises,	8900	mais elle a choisi une vie de service comme carrière,	11660	ce qui signifie que ses niveaux vibratoires sont inférieurs aux vôtres.
 154517	C'est bien, tout va bien, c'est...
 154518	Cela ne nous laisse plus seuls, ma fille.
@@ -155905,7 +155905,7 @@
 155909	Et quand je me suis finalement retiré, je jure que j'étais couvert d'épines. Elle m'a trompé !
 155910	Tu sais que les médecins ne vont pas t'aider. Ils suivent tous leurs propres agendas.	4284	Vous avez besoin d'une véritable guérison. J'ai de la rhodonite brute qui pourrait vous épater. Personnes.
 155911	Les gens disent que vos conditions matérielles provoquent la dépression, mais ce n'est pas vrai.	3900	Juste un autre gros mensonge hydratant qu'ils ont lubrifié	6860	et s'est glissé dans notre pensée sociétale de victimisation.
-155912	Aïe ! Mais qu'est-ce que ? Aïe !
+155912	Aïe ! C'est quoi, ça ? Aïe !
 155913	C'est toxique, mec.
 155914	Oh, déesse, mon karma ne se rétablira jamais.
 155915	Tout pour toi, mon amoureux.
@@ -158178,7 +158178,7 @@
 158182	Ça sent la salope, mon frère, et ça m'énerve, je m'en vais.
 158183	Non, je parie que tu ne feras pas cette merde avec moi.
 158184	Sec, salope Coño.
-158185	Mais qu'est-ce que ? Tu n'en avais pas assez avant, hein ?
+158185	C'est quoi, ça ? Tu n'en avais pas assez avant, hein ?
 158186	Ouais, va te faire foutre.
 158187	Coño, maman huevo, j'ai été avec toi.
 158188	Eh bien, tu l'es, mon pote.
@@ -158753,7 +158753,7 @@
 158757	Si vous pensez que je ne le ferai pas, vous êtes plus stupide que vous n'en avez l'air.
 158758	Ugh, c'est des conneries. Allons-y !
 158759	Tout le monde ici, bande de connards. Je le jure devant Dieu.
-158760	Mais qu'est-ce que ? Putain, qui es-tu ?
+158760	C'est quoi, ça ? Putain, qui es-tu ?
 158761	L'éclairage est bizarre, mais peu importe.
 158762	Oh, allez. Ne fais plus cette merde.
 158763	Quoi ? As-tu peur ? Vous avez l'air effrayé.
@@ -169274,7 +169274,7 @@
 169279		1700	Des idiots, tous.
 169280	Ah, ils l'auront un jour.	2780	Ces fédéraux à lèvres, ils sont au bas de la chaîne alimentaire ici.
 169281	Il vous en faut plus, faites-le-moi savoir.
-169282	Mais qu'est-ce que ? Oh non. J'en ai marre.
+169282	C'est quoi, ça ? Oh non. J'en ai marre.
 169283	Alors euh, de quoi parlons-nous, ouais.
 169284	Est-ce qu'elle fait ça prend une éternité qu'est-ce que...
 169285	Ouais, oh, putain, ouais.
@@ -169562,7 +169562,7 @@
 169567	Allez, montre à papa ce que tu as !
 169568	Attends, attends, cette merde vient de sortir de ta bouche !
 169569	Ce n'est pas fait ! Je vais te traquer !
-169570	Mais qu'est-ce que ? Merde !
+169570	C'est quoi, ça ? Merde !
 169571	Ooh, tu as quelque chose ?
 169572	Awww, cette salope a l'air confuse.
 169573	C'est lui là !
@@ -170961,9 +170961,9 @@
 170966	Hé, tu la fermes quand tu me parles.
 170967	Tu pensais pouvoir baiser ça ?
 170968	Loin de moi, salope.
-170969	Mais qu'est-ce que ? C'est quoi ce bordel ?
+170969	C'est quoi, ça ? C'est quoi ce bordel ?
 170970	Vérifiez la merde.
-170971	Mais qu'est-ce que ? Hé, fous le camp !
+170971	C'est quoi, ça ? Hé, fous le camp !
 170972	Tu veux vraiment jouer ?
 170973	Attends, attends, laisse-moi gérer ça.
 170974		420	Tu vois ce mec dans le coin ? Tu ferais mieux de me le faire savoir.	3420	Il remet le pied sur ce bloc. Je veux en entendre parler aujourd'hui.	7260	Tu sais ce que je dis ? Aujourd'hui.
@@ -175495,7 +175495,7 @@
 175500	Ce n'est pas une merde de dessin animé ici.
 175501	Ouais, putain.
 175502	Yo, tu penses que c'est un jeu ?
-175503	Mais qu'est-ce que ? Yo, comment êtes-vous entrés ici, bordel ?
+175503	C'est quoi, ça ? Yo, comment êtes-vous entrés ici, bordel ?
 175504	J'ai besoin d'une baise de nichons en ce moment.
 175505	Yo, c'était quoi ce bordel ?
 175506	Ouais, j'ai des affaires importantes à régler. Tu n'en sais rien, mec.
@@ -180829,7 +180829,7 @@
 180834	J'ai des choses plus importantes à faire en ce moment, d'accord ?
 180835	Je le pense ! Allez !
 180836	Tu dois me donner un peu d'espace.
-180837	Mais qu'est-ce que ? COMMENT POUVEZ-VOUS FAIRE CELA ? C'est quoi ce bordel ?
+180837	C'est quoi, ça ? COMMENT POUVEZ-VOUS FAIRE CELA ? C'est quoi ce bordel ?
 180838	OH DIEU ! Que s'est-il passé ?
 180839	OUH ! HA HA ! SALUT !
 180840	VOUS AVEZ ABSOLUMENT ÉCRASÉ CET HOMME !
@@ -181071,7 +181071,7 @@
 181076	Les flics viennent vous chercher maintenant. Tu ferais mieux de courir, connard !
 181077	Il est temps d'arrêter, d'accord ?
 181078	Hé ! Regardez !
-181079	Mais qu'est-ce que ? Vous ne pouvez pas être ici. Vous devez partir.
+181079	C'est quoi, ça ? Vous ne pouvez pas être ici. Vous devez partir.
 181080	Et puis c'est le PDG du capital-investissement dans la chambre cryogénique qui est jeté par-dessus bord.	6060	Alors maintenant, la Garde côtière est impliquée.	7500	Il y a une chance qu'il soit encore en vie. C'est une chambre cryogénique hermétique.	10880	Je viens de vérifier et il lui reste encore 15 minutes d'air.
 181081	Bébé, ça va ? Je réserverai une séance de spa médical pour toi demain. N'importe quel traitement que tu veux, d'accord ?
 181082	Je fais toujours du sauna puis de la cryothérapie après mon entraînement.	3220	La clé de la santé réside dans les changements rapides de température.
@@ -183031,7 +183031,7 @@
 183036	J'ai besoin de parler russe ou quelque chose comme ça. C'est ça ? Allez, dos vidaña.
 183037	Yo, le bingo.
 183038	Bueno, dile que me cago en su madre y ya.
-183039	Mais qu'est-ce que ? Qu'est-ce que tu as fait ?
+183039	C'est quoi, ça ? Qu'est-ce que tu as fait ?
 183040	Il est trop mignon. Me puis gana de chocarle la cara.
 183041	Vous faites du désordre ici, les gars.
 183042	A llorar qui se perdit la tête.
@@ -189699,7 +189699,7 @@
 189704	Pourquoi as-tu un problème à régler avec moi ? Je ne te connais même pas.
 189705	Regardez,	760	Je ne vais pas continuer à t'emmener pêcher si tu fais des conneries à chaque fois qu'on trouve des restes humains.	6620	Je veux dire, parfois tu as un crapet bleu, parfois tu as une main humaine.	10780	Tu es un peu une petite garce.
 189706	Bébé, on peut y aller ?
-189707	Mais qu'est-ce que ? Hé, tu ne peux pas être là.
+189707	C'est quoi, ça ? Hé, tu ne peux pas être là.
 189708	J'ai toujours su que quelque chose n'allait pas chez ce type.	2980	Il n'a pas l'air d'un bon gars. Vous pouvez simplement le dire.
 189709	Au diable cette merde, j'appelle les flics.
 189710	Allez. Où es-tu ? Mieux vaut ne pas être un autre raton laveur, ils deviennent trop intelligents, attendez.
@@ -189830,7 +189830,7 @@
 189835	Je vais bien, je vais bien. J'ai juste besoin de me calmer.
 189836	Whoa, hé, vous avez dû nous confondre avec une paire de connards.	4584	Nous sommes décontractés comme l'enfer. Laissons ça tranquille, d'accord ?
 189837	Hé, tu as déjà rencontré la nouvelle fille ? Elle a une grosse bosse	3603	dans sa tête à cause d'un accident de moto tout-terrain. Ça a l'air cool comme de la merde.
-189838	Mais qu'est-ce que ? Où descends-tu en me parlant comme ça ?
+189838	C'est quoi, ça ? Où descends-tu en me parlant comme ça ?
 189839	Hé, allez, ce n'est pas nécessaire.
 189840	Whoa whoa whoa attends une seconde, qu'est-ce que tu fais, d'accord.
 189841	Ok, attends.
@@ -190108,7 +190108,7 @@
 190113	Très bien. Si tu veux être un idiot, alors je m'en vais.
 190114	Quoi, tu m'ignores maintenant ? Vous avez les manières d'un chien, mais pas un des plus intelligents non plus.
 190115	Jésus-Christ, tu es défoncé ou quoi ? Hors de cette foutue route !
-190116	Mais qu'est-ce que ? Je ne pense pas que tu sois censé être ici.
+190116	C'est quoi, ça ? Je ne pense pas que tu sois censé être ici.
 190117	Je veux dire,	180	ils doivent avoir une sorte d'ingénieurs de l'orgasme de génie anatomique qui préparent ces choses.
 190118	Quel putain d'idiot Jésus.
 190119	Putain, qu'est-ce que c'est, merci.
@@ -192450,7 +192450,7 @@
 192455	Tellement ennuyeux.
 192456	Super, super, bon choix.
 192457	Tu es sérieux en ce moment ? Très bien, bien.
-192458	Mais qu'est-ce que ? J'emmerde cette merde.
+192458	C'est quoi, ça ? J'emmerde cette merde.
 192459	Yo, madame, qu'est-ce que tu bois ?
 192460	Euh, de quoi on parle, fils ?
 192461	Yo, euh, tu as gagné beaucoup là-bas, juste pour que tu le saches.
@@ -192818,7 +192818,7 @@
 192823	Yo, les mecs sont putains de chode, mec.	3180	Acceptez-le simplement. Acceptez le chodeness.
 192824	Que fais-tu ? Laisse ce mec tranquille.
 192825	Elle grossira probablement un jour et alors tu gagneras.
-192826	Mais qu'est-ce que ? De quoi s'agissait-il ?
+192826	C'est quoi, ça ? De quoi s'agissait-il ?
 192827	Voici un chèque. Pas de précipitation.
 192828	Vous y êtes maintenant. Ils vont vous arrêter si durement.
 192829	Frère, arrête. Putain, yo.
@@ -193460,7 +193460,7 @@
 193465	C'est comme si tu ne me laissais pas y glisser un doigt, à quoi ça servirait,	3980	tu sais ? Genre, personne ne sait comment s'amuser dehors.
 193466	Pouvez-vous compter ? Compte à rebours à partir d'un pour moi. Allons-y.
 193467	Ne bougez pas.
-193468	Mais qu'est-ce que ? OMS ? Hein ?
+193468	C'est quoi, ça ? OMS ? Hein ?
 193469	Ouais, assez parlé.
 193470	Ooh, je vois. Je l'ai eu, toutou.
 193471	Tu sais, merde. Va te faire foutre. Putain, fais-le alors, chatte.
@@ -194483,7 +194483,7 @@
 194488	Ouais, le mangeur de pus.
 194489	Cette merde est réelle ici.
 194490	Partez ! Jure devant Dieu !
-194491	Mais qu'est-ce que ? Comment êtes-vous arrivés ici ?
+194491	C'est quoi, ça ? Comment êtes-vous arrivés ici ?
 194492	Cette ruelle était fermée depuis avant que je sois enfermé. Tu vois ce que je dis ?
 194493	Putain avec ça.
 194494	De toute façon, tu as de la chance que je sois en route pour un rendez-vous avec mon agent de probation.
@@ -196470,7 +196470,7 @@
 196475	Nous allons partir maintenant oh.
 196476	Encore une chose mon pote quand ma boutique en ligne décolle et que je suis	3707	ce type riche et confiant qui a beaucoup de succès et tu veux	7321	essaie d'être ami avec moi, je vais vraiment devoir y penser.	11671	Et c'est uniquement parce que tu es incroyablement cool !
 196477	Tu tiens le coup ? Comment ça va ?
-196478	Mais qu'est-ce que ? Cela arrivait toujours.
+196478	C'est quoi, ça ? Cela arrivait toujours.
 196479	Est-ce que tu m'écoutes au moins ? Pourquoi personne ne m'écoute, ah.
 196480	Bon sang, bien sûr, tu vois.
 196481	La prochaine fois, ouais.
@@ -201103,7 +201103,7 @@
 201108	Exactement. Calme-toi, maman. Ouais. Emmène ton cul quelque part.
 201109	Ouais. Marche, chatte.
 201110	Ouais. Je peux l'emmener là-bas si tu veux, mec.
-201111	Mais qu'est-ce que ? Non, pas encore toi.
+201111	C'est quoi, ça ? Non, pas encore toi.
 201112	Vous avez erré là où vous n'aviez aucune sorte d'affaires. Vous l'avez fait ?
 201113	Hé, yo. J'ai besoin d'aide dès que possible. Bougez.
 201114	Aqui, pour de vrai.
@@ -206530,7 +206530,7 @@
 206536	C'est vrai, enfoiré ! Retournez vers votre gestionnaire et	3708	dis-lui que tu t'es fait baiser par la longue bite de la liberté aujourd'hui !
 206537	Ah, tu es de retour ? J'aimerais te voir réessayer cette merde, connard !
 206538	Regardez cette salope qui adore les Illuminati ! S'il vous plaît, gouvernement, mettez mes organes génitaux dans une cage ! Putain d'idiot.
-206539	Oh putain ! Mais qu'est-ce que ? Bébé ! Bébé ! Comment as-tu pu faire ça ?
+206539	Oh putain ! C'est quoi, ça ? Bébé ! Bébé ! Comment as-tu pu faire ça ?
 206540	C'est vrai, mon garçon. Il y a ici un mondialiste défenseur de la liberté.	3229	Vous savez quoi faire aux mondialistes défenseurs de la liberté.
 206541	Aaron Hanshaw va sauver Ambrosia,	2700	et Ambrosia est menacée,	4900	et ce sont les mêmes choses qui ont toujours menacé la liberté américaine.
 206542	Hé, tu ne peux pas la traiter comme ça. C'est ma copine, ma propriété.
@@ -212947,7 +212947,7 @@
 212953		860	C'est autre chose.
 212954	Tu dois m'écouter, d'accord ? Arrêtez.
 212955	Tu me suis encore ? Qu'est-ce que tu as ?
-212956	Mais qu'est-ce que ? Je n'en avais pas fini avec ça.
+212956	C'est quoi, ça ? Je n'en avais pas fini avec ça.
 212957	C'est tout. Je demande aux flics de s'occuper de ton pauvre cul.
 212958	Hé, je suis un putain de vétéran. Lâche-moi.
 212959	Les choses semblent toujours bonnes ici ?
@@ -218866,7 +218866,7 @@
 218873	C'est de la merde stupide !
 218874	On dirait qu'ils sont sur le point de se chier dessus !
 218875	Sortez, putain de chatte !
-218876	Mais qu'est-ce que ? Il est de retour ?
+218876	C'est quoi, ça ? Il est de retour ?
 218877	Merde qui arrive !
 218878	La police arrive !
 218879	Hé ! Des conneries se sont faufilées ici !
@@ -222269,7 +222269,7 @@
 222276	Hé, quelqu'un baise dehors.
 222277	Montrez à ces clowns que nous ne sommes pas le cirque.
 222278	Ma mère m'a élevé, alors je vais être gentil et te laisser partir.
-222279	Mais qu'est-ce que ? Oh, non.
+222279	C'est quoi, ça ? Oh, non.
 222280	Continue de conduire, imbécile.
 222281	C'est fini pour toi, ma fille.
 222282	Allez le faire foutre. Hé !
@@ -224718,7 +224718,7 @@
 224725	Bon sang, hé, tu es bon.
 224726	Je suis sérieux. Putain, arrête avec cette merde.
 224727	Hé, pourquoi tu fais ça, bordel ?
-224728	Mais qu'est-ce que ? Tu ferais mieux de ramasser ça.
+224728	C'est quoi, ça ? Tu ferais mieux de ramasser ça.
 224729	Frère, tais-toi.
 224730	Reculez, connard.
 224731	Comment ça va ?
@@ -225745,7 +225745,7 @@
 225752	Détendons-nous une seconde maintenant.
 225753	Hé, tu n'es pas censé être sur cette scène. Baisse ton cul.
 225754	Oh, hé. Ça va ? Parce que c'était fou.
-225755	Mais qu'est-ce que ? Oh, putain non. Toutes mes chansons dessus.
+225755	C'est quoi, ça ? Oh, putain non. Toutes mes chansons dessus.
 225756	Parlez de Scooter Bros à vos amis.
 225757	Salope, tu vas ramasser cette merde et me la donner comme un adulte ?
 225758	Détends-toi avec cette merde. Tu sais que j'ai du caractère.
@@ -225955,7 +225955,7 @@
 225962	Vous partez.
 225963	Ça a l'air bien, ma fille.
 225964	Hé, laisse cet homme tranquille.
-225965	Mais qu'est-ce que ? Oh, je te connais.
+225965	C'est quoi, ça ? Oh, je te connais.
 225966	Je n'y reviens pas.
 225967	Mec, mec, tu peux arrêter cette merde ?
 225968	Euh, tu as encore besoin de quelque chose ?
@@ -228323,7 +228323,7 @@
 228330	Que penses-tu qu'il allait se passer, hein ?
 228331	Faisons ça, montons.
 228332	Allez, on va la trouver.
-228333	Mais qu'est-ce que ? Non ! Revenez ici !
+228333	C'est quoi, ça ? Non ! Revenez ici !
 228334	Okay, ne bouge pas d'un putain de pouce !
 228335	Ouais, c'est eux. Central, j'interviens pour arrêter...
 228336	Central, nous avons, euh, une personne décédée ici...
@@ -230816,7 +230816,7 @@
 230823	Oh, très sympa !"
 230824	Un connard américain.
 230825	Faire quoi ?
-230826	Mais qu'est-ce que ? Êtes-vous aveugle ?
+230826	C'est quoi, ça ? Êtes-vous aveugle ?
 230827	Armigiano.
 230828	Pouvez-vous simplement me mettre sur la liste ? Je suis un VIP. Une personne très italienne.
 230829	D'accord, cet endroit est chic.
@@ -235678,7 +235678,7 @@
 235685	Hé, on a des conneries ici.
 235686	Femme, tu es morte.
 235687	Il est mentalement débile comme une merde.
-235688	Mais qu'est-ce que ? Où sont-ils allés ?
+235688	C'est quoi, ça ? Où sont-ils allés ?
 235689	Quelque chose t'énerve. Calme maintenant.
 235690	Frappez-la dans ses parties féminines.
 235691	Putain, mec. Nous devons changer de cap sur ce sujet. J'ai besoin d'une pause.
@@ -242994,7 +242994,7 @@
 243001	Soup, Lucia ?
 243002	J'en ai marre de voir ton visage. Va te faire foutre.
 243003	C'est quoi ce bordel ? Un gars ne peut pas s'amuser ?
-243004	Mais qu'est-ce que ? Non ! Quoi ? Va te faire foutre !
+243004	C'est quoi, ça ? Non ! Quoi ? Va te faire foutre !
 243005	Dar... Que s'est-il passé ?
 243006		860	Vous venez tous manger des tacos à l'iguane demain ?	3940	Citron vert frais, un peu de sauce au jacquier sur les drageons.
 243007	Ouais, ton...
@@ -243052,7 +243052,7 @@
 243060	J'ai choisi le mauvais type.
 243061	Là, elle souffle.
 243062	Mec, tu le gardes serré, mec. Je parie que tu manges des salades et tout ça.
-243063	Mais qu'est-ce que ? Peu importe.
+243063	C'est quoi, ça ? Peu importe.
 243064	Tu veux me montrer de quoi tu es fait, je...
 243065	Je pense que je vais te renvoyer assez petit Porgy.
 243066	Assez bien, hé.
@@ -243169,7 +243169,7 @@
 243177	Ou je tirerai, viens.
 243178	Ne laissez pas ce navire gâcher notre bon temps ?
 243179	Eh bien, c'était nul, mais ce n'est rien, une douzaine de bières et quelques heures sur le bateau ne peuvent pas arranger.
-243180	Mais qu'est-ce que ? Sortez d'ici !
+243180	C'est quoi, ça ? Sortez d'ici !
 243181	Madame, vous êtes plus jolie qu'un poisson-ange.
 243182	Ça te dérange si on s'en sort ?
 243183	Qu'est-ce que tu fous, Jason ?
@@ -243710,7 +243710,7 @@
 243718	Tu sais quoi ? J'en ai fini. Je pars. Tu l'as, frérot.
 243719	Vraiment chic, vraiment putain de classe.
 243720	Non, si tu veux vraiment savoir ce qu'est le street style, tu dois être au courant de ce qui se passe là-bas.	5140	Cela signifie marcher dans la rue, être en public parmi les gens, tu me sens ?	9220	Enjamber des flaques de liquide étrange pour pouvoir acheter des bottes.
-243721	Mais qu'est-ce que ? Bien. Très bien, d'accord ? Bon sang.
+243721	C'est quoi, ça ? Bien. Très bien, d'accord ? Bon sang.
 243722	La fille est folle.
 243723	New Eris est une poubelle.	1980	C'est censé être ce genre de look rétro aux premiers arts, mais c'est tout simplement chuggy,	7100	mec.	7980	On dirait une merde que mon oncle sort du placard et qui dit, hé,	10980	c'était la bonne merde quand j'avais ton âge.
 243724	C'est pas un maillot de bain, mec.
@@ -244993,7 +244993,7 @@
 245001	Hé, vérifie ça. Tu vois cet idiot ?
 245002	Ce n'est pas l'endroit idéal pour se faufiler, yo.
 245003	Rien pour toi ici, mec.
-245004	Oh, merde ! Mais qu'est-ce que ?
+245004	Oh, merde ! C'est quoi, ça ?
 245005	Tu veux faire cette merde par ici ? Très bien, salope.
 245006	Hé, ouais, tu ne peux pas entrer ici.
 245007	Yo, qu'est-ce que tu veux ?
@@ -253583,7 +253583,7 @@
 253592	Dernière chance, enfoiré !
 253593	Merde, j'en ai perdu un !
 253594	Kiki ne sort jamais les poubelles	1980	et laisser cet endroit puant quand je prends mon service.	5740	Je peux encore le sentir. Putain, c'est vrai. Thon ?
-253595	Mais qu'est-ce que ? Arrêtez de jouer.
+253595	C'est quoi, ça ? Arrêtez de jouer.
 253596	Je parie que tu leur as vendu ces faux-culs d'angstapan la semaine dernière. Ils ne savent même pas d'où ils viennent.
 253597	En route !
 253598	Ouais, tu n'en veux pas, bébé. Genre, j'ai de sérieux problèmes. Confiance.
@@ -253890,7 +253890,7 @@
 253899	Ouais, ce n'est pas mon problème.
 253900	Ici, ma fille. Ha ha ha.
 253901	La prochaine fois, je t'envoie en enfer. Amusez-vous. C'est chaud là-bas.
-253902	Mais qu'est-ce que ? Détends-toi, d'accord ?
+253902	C'est quoi, ça ? Détends-toi, d'accord ?
 253903	Qu'est-ce qu'il y a maintenant ? Je vais perdre quelque chose avec toi.
 253904	Maintenant, va te faire foutre, ho.
 253905	Cette salope cherche à commencer la merde.
@@ -265024,7 +265024,7 @@
 265033	Le karma vient pour toi, connard. C'est moi. Je suis l'univers.	2873	S'il soufflait de la térébenthine et te disait que tu es un connard.
 265034	Putain, ok.
 265035	Arrêtez ! Ne fais pas cette merde !
-265036	Mais qu'est-ce que ? Partez ! Allez ! Dégage !
+265036	C'est quoi, ça ? Partez ! Allez ! Dégage !
 265037	Ouais. Oui.
 265038	Putain de mouvement. Je vais le faire.
 265039	C'est une bonne chose que j'ai brûlé mon odorat parce qu'il y en a trop	4968	ça sent putain ici. Des vaches, du sang, des cris. Ooh, je déteste sentir les cris.
@@ -269063,7 +269063,7 @@
 269072	Frère, j'aime bien, je ne les connais même pas.
 269073	Je vais le faire, putain, je m'en fous.
 269074	Leurs seins sentent les couilles Ou est-ce que c'est mes doigts ?
-269075	Mais qu'est-ce que ? Sortez d'ici.
+269075	C'est quoi, ça ? Sortez d'ici.
 269076	Je ne sais pas ce que tu fais ici, frérot.
 269077	Salve d'applaudissements pour ce connard ici.
 269078	Je ne pense pas que ce soit le vôtre.
@@ -269666,7 +269666,7 @@
 269675	Putain, et va te faire foutre !
 269676	Restez sur vos conneries. Je me casse.
 269677	Je suis cet enfoiré. Moi !
-269678	Mais qu'est-ce que ? Putain, qui as-tu ?
+269678	C'est quoi, ça ? Putain, qui as-tu ?
 269679	Je t'aurai la prochaine fois.
 269680	Ça n'a rien à voir avec moi.
 269681	Merde, on s'en sort bien.
@@ -274346,7 +274346,7 @@
 274355	Qu'est-ce qui te passe, enfoiré ?
 274356	Hé.
 274357	OK, tu m'appelles.
-274358	Mais qu'est-ce que ? Non.
+274358	C'est quoi, ça ? Non.
 274359	Tss, cool.
 274360	Ouvre les yeux, viens sonner.
 274361	Allez-y, Tamin !
@@ -274620,7 +274620,7 @@
 274629	Exactement comme je l'ai dit, vas-y, frère, vas-y.
 274630	J'utiliserai cette merde avec plaisir.
 274631	C'est la merde pour tout le monde.
-274632	Mais qu'est-ce que ? Quelque chose ne va pas chez toi, hein ? Allez !
+274632	C'est quoi, ça ? Quelque chose ne va pas chez toi, hein ? Allez !
 274633	Toi, allez.
 274634	Oh, mon bras !
 274635	Il n'y a plus personne !
@@ -274878,7 +274878,7 @@
 274887	Yo ! Bon sang ?
 274888	Putain ! Tu pensais que j'étais une chatte juste parce que j'en avais une ?
 274889	Cierren, Cierren, Cierren !
-274890	Mais qu'est-ce que ? Sortez !
+274890	C'est quoi, ça ? Sortez !
 274891	Je me fiche vraiment de ce que vous avez à dire. Allez-y.
 274892	Revenez ! On s'amuse !
 274893	Mira, mira, mira.
@@ -277794,7 +277794,7 @@
 277803	Je ne perds pas mon temps là-dessus.
 277804	LÂCHEZ L'ARME !
 277805	LÂCHEZ L'ARME OU NOUS VOUS Abattrons !
-277806	Mais qu'est-ce que ?
+277806	C'est quoi, ça ?
 277807	ON DOIT FEU !
 277808	VOUS AVEZ BESOIN DE SAUVEGARDER !
 277809	Espèce de merde !
@@ -283646,7 +283646,7 @@
 283655	Ce n'est pas possible. Comme ça, c'est fou.
 283656	Regarde cette merde.
 283657	Je dois ralentir. L'argent me fait mouiller. Je me sens un peu sec en ce moment.
-283658	Aïe ! Mais qu'est-ce que ?
+283658	Aïe ! C'est quoi, ça ?
 283659	Je suis content que vous ayez tous réussi. Vous êtes tous très amusants.
 283660	Bébé, tu as écrit VIP partout sur toi.
 283661	Tu veux me voir un peu plus ?
@@ -283931,7 +283931,7 @@
 283940	Tu veux que je sois vraiment en colère ?
 283941	Fou parce que je suis tes traces. Fille !
 283942	Je ne baise avec personne d'autre que toi.
-283943	Mais qu'est-ce que ? Impoli à souhait ?
+283943	C'est quoi, ça ? Impoli à souhait ?
 283944	Quoi de neuf, grand papa ?
 283945	Je dois aussi bénir les nouvelles filles, boo.	2620	Ça fait du bien de se sentir accueilli.	4660	Je ne suis pas un haineux, à moins que quelqu'un me déteste.
 283946	C'est si bon.
@@ -284956,7 +284956,7 @@
 284965	Vous êtes en présence d'une déesse.
 284966	Mm-hmm, j'ai été une vraie garce, ouais.
 284967	Attends, c'est ma confiture.
-284968	Mais qu'est-ce que ? Attention !
+284968	C'est quoi, ça ? Attention !
 284969	Oh, comme c'est gentil.
 284970	Oh mon Dieu, il t'a observé toute la nuit.	3260	Allez le chercher !
 284971	D'accord, je sais qu'on a dit non avant, mais et si on faisait tous du parachutisme ?	5620	Rendez-vous entre filles !
@@ -289684,7 +289684,7 @@
 289693	C'est quoi ton problème, monstre ?
 289694	Quel genre d'homme es-tu ?
 289695	Oh, ils ont choisi les mauvais enfoirés !
-289696	Mais qu'est-ce que ? Hé, regarde ça !
+289696	C'est quoi, ça ? Hé, regarde ça !
 289697	Vous n'avez rien vu. Shram !
 289698	C'est reparti !
 289699	Ils volent nos roues !
@@ -290883,7 +290883,7 @@
 290892	Hé... hé toi ! C'était une mauvaise décision, levez la main !
 290893	Ils viennent de changer de véhicule !
 290894	Confirmé, c'est notre gars ! J'emménage !
-290895	Mais qu'est-ce que ? Oh mon Dieu !
+290895	C'est quoi, ça ? Oh mon Dieu !
 290896	Reconnu. Reçu.
 290897	J'ai un visuel dessus !
 290898	N'oubliez pas que nous aurons cette formation sur l'étiquette radio plus tard. Vous feriez mieux d'être là.	4500	Vous êtes trop nombreux à draguer la répartitrice.
@@ -291392,7 +291392,7 @@
 291401	Hé, respecte les affaires d'un homme.
 291402	Réfléchissez à deux fois à ce que vous dites ensuite.
 291403	La dernière fois que je te le dis, arrête ces conneries.
-291404	Mais qu'est-ce que ? Hé, arrête, espèce de connard !
+291404	C'est quoi, ça ? Hé, arrête, espèce de connard !
 291405	Heureusement, pas de couverture aujourd'hui.
 291406	Ne tue personne d'autre, d'accord ?
 291407	Tu es cassé ?
@@ -291662,7 +291662,7 @@
 291671	Donnez-vous ce que vous voulez, même ma chemise et c'est ma putain de chemise préférée.
 291672	Vous essayez de me donner un ulcère ?
 291673	Laissez-moi tranquille. Bon sang.
-291674	Mais qu'est-ce que ? Arrêtez. Je vais te gâcher, merde.
+291674	C'est quoi, ça ? Arrêtez. Je vais te gâcher, merde.
 291675	Vous avez l'air pointu ?
 291676	Si l'un de ces types vous touche, faites-le-moi savoir.	2860	Je vais les emmener au parking et les toucher avec mon arme.
 291677	Qu'est-ce que tu fous ? Sortez.
@@ -295255,7 +295255,7 @@
 295264	Oh mon dieu. Est-ce que ça va ? C'était fou.
 295265	Faites-moi savoir si vous avez besoin de quelque chose.
 295266	Putain ? J'en ai besoin pour tout dans ma vie.
-295267	Mais qu'est-ce que ? Qui t'a élevé ?
+295267	C'est quoi, ça ? Qui t'a élevé ?
 295268	Eh bien, ce n'était pas sympa.
 295269	Va-t'en, bizarre !
 295270	Oh mon Dieu, je suis kidnappé !
@@ -298640,7 +298640,7 @@
 298649	Ne meurs pas, putain ! Tu m'entends ? Seuls les conneries meurent !
 298650	Hé, prends mes six !
 298651	Voyons cela alors.
-298652	Mais qu'est-ce que !
+298652	C'est quoi, ça !
 298653	Quoi que je trouve, je le garde...
 298654	Trouvons ce putain de gars...
 298655	Arrête ce putain de truc maintenant !
@@ -302648,7 +302648,7 @@
 302657	Oui, le cancer du poumon continue de progresser bébé, rends-le terminal oh.
 302658	Vous allez adorer ces flics, ils m'aiment.
 302659	Je ne perds pas celui-ci...
-302660	Mais qu'est-ce que ? C'est quoi ce bordel ?
+302660	C'est quoi, ça ? C'est quoi ce bordel ?
 302661	J'ai perdu les yeux sur la cible.
 302662	L'avion de la cible perd de l'altitude !
 302663	Têtes sur émerillons. La cible est toujours là...
@@ -304943,7 +304943,7 @@
 304952	Vous nous manquez de respect et nous allons avoir un problème.
 304953	Ouais, c'est ce que je dis depuis environ une heure maintenant.	2940	Il est solide.
 304954	Oh, wow. D'accord. Voyons où cela mène.
-304955	Mais qu'est-ce que ? Tu ne peux pas être là-haut. Baissez-vous le cul maintenant.
+304955	C'est quoi, ça ? Tu ne peux pas être là-haut. Baissez-vous le cul maintenant.
 304956	Et si j'épargnais aux flics le voyage jusqu'ici ?
 304957	Ouais,	326	nous avons fait une séance photo en pêchant dans le lac Leonida. Bonne presse pour le chapitre.	5100	Faites taire ces militants du poisson aussi.	7340	Allied Crystal les a simplement rendus plus doux.	9860	Quoi qu'il en soit, quelqu'un a repêché un bras.	12020	Tu te souviens de ce gars de M7 ? Ouais.
 304958	J'en ai un fougueux. Petit freeloader ici.
@@ -305117,7 +305117,7 @@
 305126	Chatte, allez !
 305127	Maintenant, que penses-tu qu'elle cherche ?
 305128	Je maintiens cela.
-305129	Mais qu'est-ce que ? Vous écoutez ?
+305129	C'est quoi, ça ? Vous écoutez ?
 305130	N'acceptez pas la merde de ce punk !
 305131	Est-ce que ça ressemble à une putain de propriété publique ?
 305132	Hé, j'ai des yeux dessus !
@@ -309116,7 +309116,7 @@
 309125	Vous avez l'air bien ensemble, ma fille. Deux idiots.
 309126	Hé, je pense que j'ai besoin d'une escorte pour celui-ci.
 309127	Bienvenue dans le quartier.
-309128	Mais qu'est-ce que ? Comment es-tu entré ici ?
+309128	C'est quoi, ça ? Comment es-tu entré ici ?
 309129	Elle s'en sort avec nos conneries !
 309130	C'est une occasion limitée dans le temps de se faire foutre.
 309131	Rappelez-moi d'organiser une maison hantée cette année.	2540	Il y a une fille dans le groupe de ma mère à qui je veux faire peur.
@@ -309829,7 +309829,7 @@
 309838	Eh bien, ouais. Vous en êtes sûr ?
 309839	Tu n'en prends rien.
 309840	Les alligators sentent la peur, vous savez.
-309841	Mais qu'est-ce que ? Qui vous a laissé entrer ?
+309841	C'est quoi, ça ? Qui vous a laissé entrer ?
 309842	Ils me trouvent toujours.
 309843	Tu n'en vaux pas la peine.
 309844	Hé ! Je sais que tu m'entends.
@@ -310341,7 +310341,7 @@
 310350	Hé, je n'aime pas que les gens traînent ma réputation.	2960	J'ai une réputation et un vrai boulot d'enfoiré.
 310351	Ouais, j'emmerde cette salope de bavarde.
 310352	C'est pas drôle ici. Vous comprenez ce que je dis ? Parfois, je ne ris même pas.
-310353	Mais qu'est-ce que ? Comment diable êtes-vous tous entrés ici ?
+310353	C'est quoi, ça ? Comment diable êtes-vous tous entrés ici ?
 310354	Léonida, mec.
 310355	L'allée est fermée depuis toujours. Allez-y.
 310356	Tu dois être en quelque sorte béni de savoir que je n'ai pas le temps de m'occuper de ton stupide cul.
@@ -320648,7 +320648,7 @@
 320657	Il y a une serviette dans mon sac, peux-tu la récupérer pour moi ?
 320658	J'essaie ! Mes mains tremblent !
 320659	Trois coups ! Putain !
-320660	Mais qu'est-ce que ? Ils sortent, hein ?
+320660	C'est quoi, ça ? Ils sortent, hein ?
 320661	Je fais mon cardio quotidien avec tous ces bagages.
 320662	Bon, si tu te fais piquer, je ne te pisse pas dessus.
 320663	Hum, cette mouture est trop grossière.
@@ -323792,7 +323792,7 @@
 323801	J'espère qu'aucun d'entre vous ne se présentera à la présidence !
 323802	J'ai dit que mon garçon passait. N'agissez pas comme si c'était nouveau.
 323803	C'est vrai. Nous les élus.
-323804	Mais qu'est-ce que ? Hé.
+323804	C'est quoi, ça ? Hé.
 323805	Si on regarde ça, je rebondis pour de vrai.
 323806	Qui se promène maintenant ?
 323807	Il vaudrait mieux que tout soit à niveau lorsque je ferai mes vérifications.
@@ -324781,7 +324781,7 @@
 324790	Je ne suis pas stupide, je sais que tu l'as pris.
 324791	Hé, tu vois ce connard qui me doit de l'argent ?
 324792	Comment ça, tu ne l'as pas vu ? Je viens de le mettre là.
-324793	Mais qu'est-ce que ? Putain de merde.
+324793	C'est quoi, ça ? Putain de merde.
 324794	Faisons simplement le mort.
 324795	Bon sang, j'ai mal au dos.
 324796	Merde ! Je ne t'ai pas vu depuis une minute !
@@ -332975,7 +332975,7 @@
 332984	Baise-les, chien, on doit y aller.
 332985	Non, cet imbécile ment.
 332986	Prenons de la hauteur et allons à l'aquarium, frérot, allez. Ne sois pas bizarre.
-332987	Mais qu'est-ce que ? Ils... ils ont tué cet imbécile !
+332987	C'est quoi, ça ? Ils... ils ont tué cet imbécile !
 332988	Venez pour le match. Je vais prendre des bières, des chips, des tacos. Je vais être malade.
 332989	La chota juste dehors !
 332990	Dites à votre primo que j'apprécie qu'il ait fait le lien avec ces billets, sérieusement.
@@ -336112,7 +336112,7 @@
 336121	Ne me touche pas ! J'ai dit non !
 336122	Bébé ! Hé ! Bébé, ton cul serait tellement plus beau dans une robe de lavement ! Je te le dis !
 336123	Mon frère, ce barman est tellement amoureux de toi qu'elle a pris une photo avec toi !	3277	Tu es tellement là-dedans, mon frère, parle-lui de ton groaty !
-336124	Mais qu'est-ce que ? Était-ce une sorte d'oiseau ?
+336124	C'est quoi, ça ? Était-ce une sorte d'oiseau ?
 336125	Waouh ! Quand est-ce que ta bite est devenue plus grosse que la mienne ? Attends une minute, as-tu pris ces pilules ?
 336126	Frère, je suis ton frère. Et en tant que frère, tu dois me faire confiance, frère. Okay, prends cette pilule avant d'y entrer.
 336127	Oh, putain, mon frère. Est-ce que tout est parti ? Putain. Quelle est la dernière fois que je m'approche de son cul, frère.
@@ -338363,7 +338363,7 @@
 338372	Tout le monde a été touché. Nous descendons.
 338373	Oh merde ! Dis-moi que tu as vu ça.
 338374	Unités déployées au sol maintenant.
-338375	Mais qu'est-ce que ? Nous prenons feu. Où est le tireur ?
+338375	C'est quoi, ça ? Nous prenons feu. Où est le tireur ?
 338376	Madame, ne bougez pas.
 338377	Ici Air Deux. Nous sommes presque à court de carburant. Je dois rentrer.
 338378	S'installer à proximité pour déployer des renforts.
@@ -341965,7 +341965,7 @@
 341974	Tu baises pour de vrai ?
 341975	Yo! C.
 341976	Hueputa ne peut pas être !
-341977	Ah ! Mais qu'est-ce que ?
+341977	Ah ! C'est quoi, ça ?
 341978	Yo ! Allez ! Pas cool !
 341979	Il y en a beaucoup !
 341980	Allez ! Arrêtez de jouer !
@@ -343856,7 +343856,7 @@
 343865	Hé, tu penses vraiment que tu allais me battre ?
 343866	Hé, je pensais juste à toi.
 343867	Aide-moi ! J'ai besoin d'aide, bon sang !
-343868	Mais qu'est-ce que ? Êtes-vous défoncé ?
+343868	C'est quoi, ça ? Êtes-vous défoncé ?
 343869	Avant que j'oublie, je m'en fiche si vous buvez ici, mais vous feriez mieux d'être sobre avant de partir.	4442	Je veux que tu puisses courir ici. Je ne peux pas faire ça avec une licence suspendue.
 343870	Bon sang, gamin, emmène cette merde ailleurs.
 343871	Je ne peux pas supporter cette merde.
@@ -347727,7 +347727,7 @@
 347736	Hé mec, tu peux reculer ?
 347737	Assez de ces conneries, j'en ai fini.
 347738	Ah, regarde ça !
-347739	Mais qu'est-ce que ? Lâchez-moi !
+347739	C'est quoi, ça ? Lâchez-moi !
 347740	Ah ! S'il te plaît !
 347741	Ah ! Sérieusement ?
 347742	H-Oh mon Dieu !
@@ -347840,7 +347840,7 @@
 347849	Tellement paisible. Ça doit être ce que Dobbs a ressenti quand il s'est évanoui dans les seins de cette strip-teaseuse.
 347850	Ah ! Pourquoi fais-tu ça ?
 347851	Mais vraiment, frérot, pourquoi as-tu besoin d'une femme ?	2087	Vous avez un peu d'argent et une bonne dose de coca. Les étudiantes adorent la merde.
-347852	Mais qu'est-ce que ? Êtes-vous fou ?
+347852	C'est quoi, ça ? Êtes-vous fou ?
 347853	Hé, tu as besoin de nous ou quelque chose comme ça ?
 347854	Euh, tu veux bouger, frérot ?
 347855	Frère, tu gâches l'ambiance. Allons-y !
@@ -348138,7 +348138,7 @@
 348147	Ils se sont sorti la tête du cul, hein ?
 348148	OK, fraîchement coupé. Ça a l'air bien.
 348149	Vous voyez, vous deux. On dirait que tu es là depuis toujours.
-348150	Mais qu'est-ce que ? Sortez votre cul d'ici.
+348150	C'est quoi, ça ? Sortez votre cul d'ici.
 348151	Mieux aujourd'hui, je vois.
 348152	Le couple le plus sexy que j'ai jamais vu. Après moi et Niecy, bien sûr.
 348153	Il est déjà heures ?
@@ -352360,7 +352360,7 @@
 352369	Mec, recule.
 352370	Hé, c'est bien trop près là.
 352371	Hé, qu'est-ce qui ne va pas chez toi ?
-352372	Mais qu'est-ce que ? Lâchez-moi !
+352372	C'est quoi, ça ? Lâchez-moi !
 352373	Oh peu importe.
 352374	Détends-toi, nous allons bien, nous allons bien, tu es...
 352375	Une petite salope ouais.
@@ -352915,7 +352915,7 @@
 352924	Hé, ouais, c'est l'esprit ! Rassemblez vos amis,	3486	pitchez comme un fou, et s'ils disent non, coupez-les.	6874	En fin de compte, les seules amies dont vous avez besoin sont vos sœurs Selerica, votre véritable tribu. D'accord, au revoir.
 352925	Putain, c'était ça ?
 352926	Sérieusement, s'il vous plaît, vous n'êtes pas obligé de faire ça.
-352927	Mais qu'est-ce que ? Pêche !
+352927	C'est quoi, ça ? Pêche !
 352928	Arrêtez ça s'il vous plaît, je...
 352929	Il m'a dit de ne pas me toucher.
 352930	C'était comme puissant.
@@ -355183,7 +355183,7 @@
 355192	Arrête, mon frère, laisse-moi entrer !
 355193	Frère, allez, les yeux sur la route.
 355194	OK, arrêtez-vous très vite.
-355195	Mais qu'est-ce que ? Frère, qu'est-ce qu'on est ?
+355195	C'est quoi, ça ? Frère, qu'est-ce qu'on est ?
 355196	Oh, mon frère, tu m'as fait peur.
 355197	Putain, allez, frérot.
 355198	Putain, je conduis la prochaine fois.
@@ -355974,7 +355974,7 @@
 355983	Waouh ! Hé, tu as un putain de point ?
 355984	Ah ! Essayez-vous de brouiller mes signaux ?
 355985	Que fais-tu ? Écoutez, je ne suis pas ouvert aux lectures pour le moment.
-355986	Mais qu'est-ce que ? Oh, ça va mal tourner. Je sais cela !
+355986	C'est quoi, ça ? Oh, ça va mal tourner. Je sais cela !
 355987	Hum. Bonjour.
 355988	Ah, merde. Je sais que je ne peux pas te distancer.
 355989	Merde. Je savais que quelque chose de stupide allait arriver aujourd'hui.
@@ -357873,7 +357873,7 @@
 357882	Dépêchez-vous ! Tu veux vraiment écouter le Dr Bill toute la nuit ?
 357883	Pourquoi vas-tu par là ?
 357884	Arrêtez, arrêtez ça ! Les gens vont appeler les flics.
-357885	Mais qu'est-ce que ? Voulez-vous les bonnes pilules ? Parce que je veux les bonnes pilules.
+357885	C'est quoi, ça ? Voulez-vous les bonnes pilules ? Parce que je veux les bonnes pilules.
 357886	Oh, qui fait ça ?
 357887	Oh, maintenant regarde ce que tu as fait. On ne peut rien faire avec ces flics, nos connards.
 357888	Où essaies-tu d'aller ?
@@ -358244,7 +358244,7 @@
 358253	Merde, où en étions-nous ?
 358254	Euh, tu es un peu comme ça.
 358255	Euh, je ne veux pas m'occuper de ça.
-358256	Mais qu'est-ce que ? Un putain de pistolet ?
+358256	C'est quoi, ça ? Un putain de pistolet ?
 358257	Y a-t-il... tu as besoin de quelque chose ?
 358258	D'accord, ne pas être harcelé est une véritable limite pour moi.
 358259	Vous ne respectez pas mes sentiments de ne pas être suivi en ce moment.
@@ -361177,7 +361177,7 @@
 361186	Oh, merde. Qu'est-ce que c'était que ça ?
 361187	Bouh ! Tu n'es pas une merde.
 361188	Jay, où est ta copine ? Elle a finalement quitté ton cul, hein ?
-361189	Mais qu'est-ce que ? Waouh, hé !
+361189	C'est quoi, ça ? Waouh, hé !
 361190	Salope de punk.
 361191	Tu n'as rien à dire. Merci au moins de m'avoir fait perdre mon temps.
 361192	Hé, regarde ici. Je ne veux même pas savoir ce que tu as fait.
@@ -362077,7 +362077,7 @@
 362086	Mon Dieu, oh mon putain de Dieu, comment.
 362087	Hé, j'aime les nouveaux cheveux.
 362088	OK, M. Walker, vous avez nettoyé.
-362089	Mais qu'est-ce que ? Qui es-tu ?
+362089	C'est quoi, ça ? Qui es-tu ?
 362090	M. et Mme Walker, ils ont l'air bien.
 362091	Oh-oh, quelqu'un est ivre.
 362092	Euh, en fait, je vais devoir vous demander de quitter cette zone.
@@ -363797,7 +363797,7 @@
 363806	Oh, foutez le camp de ma ferme.
 363807	Oh, je n'ai pas le temps pour ça.
 363808	Ouais, retourne à Vice City ou à n'importe quel dépotoir d'où tu viens.
-363809	Mais qu'est-ce que ? Hé, tu aurais pu causer de sérieux dégâts.
+363809	C'est quoi, ça ? Hé, tu aurais pu causer de sérieux dégâts.
 363810	Whoa hé maintenant tu es...
 363811	Pathétique, ok.
 363812	Pourriez-vous s'il vous plaît juste sortir d'ici, nous sommes des gens respectables, non ?
@@ -364225,7 +364225,7 @@
 364234	Putain ! Manny Muscles ne prend pas la merde !
 364235	Tu es un lâche.
 364236	Waouh ! Au top, yo !
-364237	Mais qu'est-ce que ? Tu ne peux pas toucher à ça ?
+364237	C'est quoi, ça ? Tu ne peux pas toucher à ça ?
 364238	Yo, détends-toi ! Détends-toi !
 364239	D'accord ! C'est ce que tu veux, hein ?
 364240	Waouh ! Tu as l'air mince, hein ?
@@ -365220,7 +365220,7 @@
 365229	Attends, attends, attends ! Temps mort !
 365230	Je m'échauffe juste !
 365231	Pourquoi tu fais ça ?
-365232	Waouh ! Hé ! Hé ! Mais qu'est-ce que ?
+365232	Waouh ! Hé ! Hé ! C'est quoi, ça ?
 365233	C'est du muscle, oh.
 365234	Ville.
 365235	Les amis.
@@ -366231,7 +366231,7 @@
 366240	Mon Dieu, non ! Lâchez-moi !
 366241	Merci, hein ?
 366242	D'accord. D'accord, c'est tout pour moi.
-366243	Mais qu'est-ce que ? Tu essaies de me faire traverser la rue ?
+366243	C'est quoi, ça ? Tu essaies de me faire traverser la rue ?
 366244	Hé ! Au secours ! Lâchez-moi !
 366245	Jouez avec l'alligator, vous avez les dents !
 366246	Non, je ne veux pas l'entendre. Allez-y.
@@ -369790,7 +369790,7 @@
 369799	Et la bijouterie ?
 369800	Lu, allez, allons au club.
 369801	D'accord, vous êtes seul ici.
-369802	Mais qu'est-ce que ? D'accord.
+369802	C'est quoi, ça ? D'accord.
 369803	Très bien, allons-y.
 369804	On fait ça ? Allons-y.
 369805	D'accord, tout va bien.
@@ -379372,7 +379372,7 @@
 379381	Qu'est-ce que tu as aujourd'hui ?
 379382	Je travaille toujours sur ce lecteur.
 379383	Ouais, Rol est doué pour choisir des personnes utiles. Je suppose que vous êtes des gens utiles.
-379384	Mais qu'est-ce que ? Yo !
+379384	C'est quoi, ça ? Yo !
 379385	Sup, étalon.
 379386	Oh, merde, non.
 379387	Euh, tu sais, les gens n'arrêtent pas de m'interrompre, alors c'est comme ça.
@@ -382744,7 +382744,7 @@
 382753	Qu'est-ce que tu vas avoir ?
 382754	Allez-y ! Putain !
 382755	Dépêchez-vous ! Monter !
-382756	Mais qu'est-ce que ? D'où as-tu eu cette merde ?
+382756	C'est quoi, ça ? D'où as-tu eu cette merde ?
 382757	Je me détends juste.
 382758	Cherchez le code autour de vous.
 382759	Vraiment, Jay ?
@@ -392519,7 +392519,7 @@
 392528	L'argent ou un autre meurt.
 392529	Vous aussi, dépêchez-vous.
 392530	Ouais, tu vois, j'ai eu ce truc avec les tyrans où je prends toutes tes conneries.
-392531	Mais qu'est-ce que ? Je dois te rappeler.
+392531	C'est quoi, ça ? Je dois te rappeler.
 392532	À votre tour. Donnez-moi l'argent.
 392533	Presque terminé. Restez cool.
 392534	Et gâcher ma séquence ? Certainement pas.
@@ -395260,7 +395260,7 @@
 395269	Tu essaies de crier ou quoi ? Ne soyez pas timide.
 395270	Je vais avoir besoin que tu donnes de l'espace à Mona Lisa maintenant.
 395271	Je vais le déstabiliser. Je devrais le faire, putain.
-395272	Hé ! Mais qu'est-ce que ? Espèce d'enfoiré fou ! Lâchez-moi !
+395272	Hé ! C'est quoi, ça ? Espèce d'enfoiré fou ! Lâchez-moi !
 395273	C'est comme ça qu'on fait, bébé.
 395274	Merde, je garde mon pied en l'air par le cou par ici. Tu sais comment je fais.
 395275	Ici, je me bouscule, bébé. Merde, ne t'arrête jamais.
@@ -400858,7 +400858,7 @@
 400868	Whoa, disons juste... Ton problème ne vient pas de moi.
 400869	Je le jure, personne ne respecte l'espace personnel ici.
 400870	Ouais, je pense qu'on va avoir besoin d'un flic ici pronto.
-400871	Mais qu'est-ce que ? Sérieusement ? Sérieusement ?
+400871	C'est quoi, ça ? Sérieusement ? Sérieusement ?
 400872	Bon sang, cet endroit.
 400873	Ugh, à vous seul, vous donnez une mauvaise image de cet état.
 400874	Les gars, que se passe-t-il ?
@@ -407809,7 +407809,7 @@
 407819	C'est fou tard. Tu fais des conneries bizarres ici ? Ha !
 407820	Putain, j'ai oublié cette merde, mec.
 407821	Lu, souper ?
-407822	Mais qu'est-ce que ? Oh, c'est vrai.
+407822	C'est quoi, ça ? Oh, c'est vrai.
 407823	Facile, mec.
 407824	Ouais, ouais.
 407825	Salope qui trébuche.
@@ -409025,7 +409025,7 @@
 409035	Excuses, non acceptées.
 409036	Oh, je vais bien. Je garde juste un œil sur les choses.
 409037	Comment est ta chambre ? Ça a l'air bien. Tout va bien ?
-409038	Mais qu'est-ce que ? Ils en sont un aujourd'hui.
+409038	C'est quoi, ça ? Ils en sont un aujourd'hui.
 409039	D'accord, quel était le but de ça ?
 409040	Hé, ne nous dérange pas, d'accord ?
 409041	Tout semble être en ordre, j'ai vu l'écureuil, il était mort, c'est...
@@ -410510,7 +410510,7 @@
 410520	Qui ? Moi ?
 410521	Ouais, toi. Tu vas vraiment tenter ta chance avec cette merde ?
 410522	Que se passe-t-il si c'est court ? Putain de drôle d'argent.
-410523	C'est drôle ? Mais qu'est-ce que ? Quoi ?
+410523	C'est drôle ? C'est quoi, ça ? Quoi ?
 410524	Dans la rue ? Mec, tu es fou ? Attends qu'on remonte dans la voiture. Merde.
 410525	Et puis merde, je ne sais pas, on y retourne.
 410526	Je dis, et si ce n'était pas fini ?
@@ -410766,7 +410766,7 @@
 410776	Mon frère, c'est un drogué ! Il n'a même pas d'arme !
 410777	Allez, fils de pute.
 410778	Salope, tu ferais mieux de tenir bon.
-410779	Mais qu'est-ce que ? Quoi ? Je veux dire, qu'est-ce qui se passe, bordel ?
+410779	C'est quoi, ça ? Quoi ? Je veux dire, qu'est-ce qui se passe, bordel ?
 410780	Rentre ici avant qu'ils ne t'attrapent.
 410781	Yo, ils ont encore des flics qui arrivent d'en bas.
 410782	Vous pensez que les drogués et la police s'arrêtent et se trouvent justement ici ?
@@ -410921,7 +410921,7 @@
 410931	Nous ne sommes qu'au troisième étage. Putain, ils vont faire ça en coupant le courant ?
 410932	Près de l'ascenseur.
 410933	Hé, ton homme dehors a dit qu'on devrait parler à Raymond.
-410934	Mais qu'est-ce que ? Ouah. Ouah.
+410934	C'est quoi, ça ? Ouah. Ouah.
 410935	Je recherche Raymond.
 410936	Et ? Pourquoi tu me dis ? À quoi je ressemble, putain ?
 410937	Yo, un gars nommé Raymond, tu sais où il est ?

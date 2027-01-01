@@ -2637,7 +2637,7 @@
 2631	Attention à toutes les unités. La situation évolue dans le comté de West Vice-Dale et nous avons besoin de plus d'agents sur place. Intervenez
 2632	Attention à toutes les unités. La situation évolue dans le centre du comté de Kelly et nous avons besoin de plus d'agents sur place. Intervenez
 2633	Disponible
-2634	Unités EMS disponibles, veuillez vous présenter vers
+2634	Unités de secours disponibles, veuillez vous présenter vers
 2635	Moteurs disponibles, veuillez vous présenter vers
 2636	Moteurs disponibles, veuillez vous présenter à l'Est
 2637	Moteurs disponibles, veuillez vous présenter au Nord
@@ -4252,7 +4252,7 @@
 4246	Bien reçu, 2-8-4.
 4247	Bien reçu, 2-8-4. Un poilu a été repéré à VC International
 4248	Bien reçu, 2-8-4. Un suspect a été repéré sur
-4249	Bien reçu, 2-8-4. EMS est en
+4249	Bien reçu, 2-8-4. Les secours sont en
 4250	Bien reçu, 2-9-1
 4251	Bien reçu, 2-9-1. Suspect repéré près de Riquezas
 4252	Bien reçu, 2-9-5
@@ -4447,7 +4447,7 @@
 4441	Bien reçu, Air Deux. Observation de suspects
 4442	Bien reçu, Air Deux. la partie suspecte
 4443	Bien reçu, Air Deux. l'activité suspecte du parti repérée sur
-4444	Bien reçu, EMS
+4444	Bien reçu, secours
 4445	Bien reçu, diffusez-en un
 4446	Bien reçu, air deux
 4447	Bien reçu, quatre trois. Vol en cours à
@@ -5427,7 +5427,7 @@
 5421	Envoi du 8-8-5 vers
 5422	Envoi du 8-9-4 au
 5423	Envoi du 9-1-3 vers
-5424	Envoi d'EMS vers
+5424	Envoi des secours vers
 5425	Envoi de K-9 vers
 5426	Envoi de K9 vers
 5427	Envoi du SWAT
@@ -5462,17 +5462,17 @@
 5456	Conduite
 5457	Je conduis vers le nord à grande vitesse, je viens d'atteindre 100
 5458	Conduite en état d'ébriété
-5459	EMS
-5460	EMS envoyé vers
-5461	Envoi EMS vers
-5462	EMS est envoyé vers
-5463	EMS, veuillez répondre vers
-5464	EMS requis :
-5465	EMS requis au Nord
-5466	EMS requis au Sud
-5467	Exigences EMS chez Tequesta
-5468	EMS requis à l’Ouest
-5469	EMS requis au centre
+5459	Secours
+5460	Secours envoyés vers
+5461	Envoi des secours vers
+5462	Les secours sont envoyés vers
+5463	Secours, veuillez répondre vers
+5464	Secours requis :
+5465	Secours requis au Nord
+5466	Secours requis au Sud
+5467	Secours requis à Tequesta
+5468	Secours requis à l’Ouest
+5469	Secours requis au centre
 5470	Est
 5471	Appareil électrique utilisé sur
 5472	Unités d'Emerald Springs, suspect repéré dans le
@@ -8747,7 +8747,7 @@
 8741	Véhicule de police détruit à Vice
 8742	Un véhicule de police détruit dans l'Ouest
 8743	Un véhicule de police détruit dans le centre
-8744	Véhicule de police détruit, EMS en route vers le
+8744	Véhicule de police détruit, secours en route vers le
 8745	Véhicule de police détruit, statut d'occupant non confirmé. Unités supplémentaires fr
 8746	Véhicule de police détruit, je répète, véhicule de police
 8747	Véhicule de police détruit, demande
@@ -11923,7 +11923,7 @@
 11917	Des caméras de sécurité ont repéré nos suspects à l'entrepôt de
 11918	Il semblerait que notre suspect se fasse discret, aucun rapport n'a été signalé.
 11919	On dirait que nos suspects se font discrets, aucun signalement
-11920	Envoi EMS
+11920	Envoi des secours
 11921	Sérieux
 11922	Incident grave signalé. Soutien immédiat de la Garde côtière
 11923	Situation grave dans
@@ -21346,7 +21346,7 @@
 21340	On nous signale une fusillade à proximité :
 21341	Nous avons des informations faisant état d'une fusillade à l'extérieur
 21342	On nous signale une fusillade à l'extérieur :
-21343	Nous avons des informations faisant état d’une fusillade. EMS en route vers les lieux, la victime serait
+21343	Nous avons des informations faisant état d’une fusillade. Secours en route vers les lieux, la victime serait
 21344	On nous signale un véhicule volé :
 21345	Nous avons des rapports faisant état d'un véhicule volé au
 21346	Nous avons des rapports faisant état d'un véhicule volé dans l'immeuble sur
@@ -24343,7 +24343,7 @@
 24335	L'équipe 5-1-2 est prête à faire une brèche.
 24336	5-1-2.
 24337	5-1-2. Unités supplémentaires près du parc du mont Kalaga, un braquage est en cours. Veuillez répondre.
-24338	5-1-2. EMS se dirige vers vous.
+24338	5-1-2. Les secours se dirigent vers vous.
 24339	5-1-2. Des suspects sont repérés à Peacock Bay.
 24340	5-1-2. le groupe suspect s'est repéré à Vice Beach.
 24341	Le 5-1-4 recule, toutes les autres unités, adaptez-vous.
@@ -26283,15 +26283,15 @@
 26275	Dystopia Gallery.
 26276	E-Z Kwik.
 26277	E.M. Bonneterie.
-26278	EMS expédié à votre emplacement.
+26278	Secours envoyés à votre position.
 26279	Secours en route.
-26280	EMS s'est dirigé vers vous.
-26281	Entrée EMS.
-26282	EMS se dirige vers vous.
-26283	EMS se dirige vers vous.
-26284	L'EMS est en route.
-26285	EMS en route.
-26286	Unités EMS, veuillez vous présenter à...
+26280	Les secours se dirigent vers vous.
+26281	Les secours arrivent.
+26282	Les secours se dirigent vers vous.
+26283	Les secours se dirigent vers vous.
+26284	Les secours sont en route.
+26285	Secours en route.
+26286	Unités de secours, veuillez vous présenter à...
 26287	EVR Pharmacy.
 26288	Eager Beaver Express sur la 9.
 26289	Eager Beaver Express.
@@ -43799,7 +43799,7 @@
 43791	unités à proximité, veuillez répondre.
 43792	unités à proximité, préparez-vous à aider.
 43793	à proximité.
-43794	besoin d'EMS sur place, veuillez répondre.
+43794	besoin de secours sur place, veuillez répondre.
 43795	besoin de K9 sur scène. Expédition au parc du mont Kalaga.
 43796	J'ai besoin d'une unité K9 sur place. Expédition à Crosstown.
 43797	besoin d'une unité pour éviter tous les blocages de trafic.
@@ -48334,12 +48334,12 @@
 48326	signalé, la victime est un homme asiatique, le suspect est toujours en fuite.
 48327	signalé, la victime est un homme asiatique, les suspects sont toujours en fuite.
 48328	signalé, la victime est un homme asiatique.
-48329	signalé, la victime toujours sur les lieux. Envoi EMS.
+48329	signalé, la victime toujours sur les lieux. Envoi des secours.
 48330	signalé.
 48331	signalé. La victime est un homme noir. Les suspects sont toujours en fuite.
 48332	signalé. La victime est un homme de race blanche et les suspects sont toujours en fuite.
 48333	signalé. La victime est un homme de race blanche.
-48334	signalé. La victime est toujours sur les lieux. Envoi EMS.
+48334	signalé. La victime est toujours sur les lieux. Envoi des secours.
 48335	aurait transporté une sorte d'objet, attend pour plus de détails.
 48336	aurait conduit une voiture classique accidentée en direction est.
 48337	signalant la mort d'un officier.
@@ -49075,7 +49075,7 @@
 49067	berline.
 49068	a pris le contrôle d'un véhicule militaire. Toutes les unités qui répondent doivent procéder avec une extrême prudence.
 49069	saisir un véhicule de police.
-49070	envoyez EMS à votre façon.
+49070	nous vous envoyons les secours.
 49071	établir un périmètre.
 49072	sept, allez-y.
 49073	plusieurs sacs.
@@ -52169,7 +52169,7 @@
 52161	débardeur et nuisette.
 52162	débardeur et robe portefeuille.
 52163	débardeur.
-52164	tank.
+52164	char.
 52165	débardeur et string.
 52166	débardeur et jupe crayon.
 52167	débardeur et combinaison de plongée.
@@ -53329,7 +53329,7 @@
 53321	on suit leur position.
 53322	on les suit jusqu'à Permit Keys et on garde le visuel d'ici aussi longtemps que possible.
 53323	voies.
-53324	tractor.
+53324	tracteur.
 53325	gare de triage.
 53326	en direction de l'est.
 53327	en direction du nord.
@@ -55504,7 +55504,7 @@
 55496	voisinage.
 55497	La victime est un homme d'origine ethnique mixte. Les suspects sont toujours en fuite.
 55498	la victime est une femme asiatique. Le suspect est toujours en fuite.
-55499	la victime est toujours sur les lieux. Envoi EMS.
+55499	la victime est toujours sur les lieux. Envoi des secours.
 55500	visière.
 55501	visuel sur elle.
 55502	visuel sur lui.

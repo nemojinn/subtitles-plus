@@ -312,7 +312,7 @@
 13260	15900		Tu veux cet œil au beurre noir ? Ha, vas-y, ma fille.
 15900	17400		C'est Back Country Radio.
 @71	banter	radio_back_country	685	19bcf9ec		Radio de l'arrière-pays, dj_banter, 19bcf9ec
-180	3140		Bienvenue sur Back Country Radio. Aïe, merde ! Il!
+180	3140		Bienvenue sur Back Country Radio. Aïe, merde ! Hé !
 3140	5420		Pourquoi est-ce que tu pleures ? Oh non, désolé.
 5420	6820		Je me suis assis sur le couteau de Mud Dog.
 6820	9460		C'était ouvert. Pourquoi porter le couteau de Mud Dog ?
@@ -2755,12 +2755,12 @@
 3700	6420		Parfois je gifle mon groupe, parfois je fume une cigarette.
 6420	9580		D'accord, une sorte de thé, je vapoterais, mais d'accord, vape, ouais, quoi d'autre ?
 9580	13100		Euh, probablement des coups de feu dans le vestiaire. Mm, définitivement.
-13100	15900		Et tu sais, je connais ce Flash FM. Il!
+13100	15900		Et tu sais, je connais ce Flash FM. Hé !
 15900	18060		OK, Vice City, tu écoutes Flash FM.
 18060	19180		Tu vois comment je fais ça, chérie ?
 @603	banter	radio_flash_fm	1024	1892f799		Flash FM, dj_banter, 1892f799
 100	1700		D'accord, ma fille, nous décrivons l'homme de nos rêves.
-1700	6300		Prêt ? Aller. Gentil. Fabuleux. Mmm, intelligent.
+1700	6300		Prêt ? Allez. Gentil. Fabuleux. Mmm, intelligent.
 6300	8940		Oui, bébé. Grégoire. Oui, Grégory.
 8940	10980		Mhm. Et inutile ?
 10980	14580		Gagi. Il est invariant.
@@ -2884,7 +2884,7 @@
 5300	7020		Restez à l’écoute de Flash FM.
 @621	banter	radio_flash_fm	399	05f9cdea		Flash FM, dj_banter_story, 05f9cdea
 100	3140		Incroyable, les dodos ont volé une orque ?
-3140	7980		Commentaire ? Fille, nous avons tous ce sac Persée qui s'adapte à tout. Vrai.
+3140	7980		Comment ? Fille, nous avons tous ce sac Persée qui s'adapte à tout. Vrai.
 @622	banter	radio_flash_fm	851	135568a1		Flash FM, dj_banter_story, 135568a1
 140	3380		Waouh ! Nous avons une mise à jour de Dodo's Rising.
 3380	7700		Il semblerait que nos amis et collègues éco-guerriers auraient volé un œuf de dodo dans un laboratoire.
@@ -3131,7 +3131,7 @@
 1140	4700		Ici DJ Buddy et DJ Keith.
 4700	9060		Nous faisons en sorte que le chagrin sonne bien.
 @723	ident	radio_gloriana_blues	395	1fa3848e,3fa3848e,ac139817		Gloriana Blues Radio, numéro d'identification, 1fa3848e
-1940	7020		Radio Gloriana Blues. Je t'ai eu.
+1940	7020		Radio Gloriana Blues. Je te tiens.
 @724	ident	radio_gloriana_blues	270	09b357d0,9442f24e,a9b357d0		Gloriana Blues Radio, numéro d'identification, 09b357d0
 20	5400		Vous écoutez Gloriana Blues Radio.
 @725	ident	radio_gloriana_blues	450	0d0aeb79,0fed847b,4fed847b		Gloriana Blues Radio, numéro d'identification, 0fed847b
@@ -3233,7 +3233,7 @@
 70040	76200		Les gens essaient encore d'obtenir ce son avec la haute technologie et parce que c'était juste une vieille radio démolie,
 76200	82320		un seul haut-parleur dedans et peut-être deux tubes manquants et c'est comme ça que ça a été fait.
 82320	87060		Et c'était comme si les gens aimaient tout entailler ensemble, n'est-ce pas ?
-87060	88500		C'est vrai.
+87060	88500		C'est ça.
 @743	banter	radio_gloriana_blues	1456	0d0e2091		Gloriana Blues Radio, dj_banter, 0d0e2091
 100	2660		J'ai dû faire la seconde main.
 3460	7340		Je suis à trois mille kilomètres d'ici en Angleterre.
@@ -3740,7 +3740,7 @@
 40220	43780	T-Boz	Non, non et pas de bisous. Au revoir, au revoir.
 43780	46427		J'ai du liquide pour toi. Pour vous deux.
 46427	47345		Fille, oh mon Dieu !
-47345	48545	T-Boz	Bon chanté !
+47345	48545	T-Boz	Bon sang !
 48890	50240		Où est le spray ? Mm.
 @861	show	radio_honey_fm	4002	09ce8879,29ce8879,d88fae74	Liquid=0;Chilli=2	Honey FM, showintro, 09ce8879
 2660	4060	Liquid	Nous avons terminé pour l'instant.
@@ -3754,7 +3754,7 @@
 45400	49240	Liquid	Quoi qu'il en soit, prochain sur Honey FM.
 49240	51400		TLC.
 53000	54400	Liquid	Chérie FM.
-54400	58640	Chilli	La maison du R&B à Vice City. Courtisan !
+54400	58640	Chilli	La maison du R&B à Vice City. Wouh !
 58640	60960	Chilli	Quoi de neuf là-bas ? C'est Chilli et T-Boz.
 60960	62320	Chilli	Oh, attend, attend.
 62320	64200	Liquid	C'est l'une de vos écharpes.
@@ -3807,7 +3807,7 @@
 51360	54840		Chéri. FM. Le numéro un de Capri.
 54840	58862		Quoi de neuf, vous tous ? Ce sont vos filles, Chilli et T-Boz. TLC.
 58862	61600		Nous sommes ici, ce matin ! Attend une minute.
-61600	63640		Vous pouvez le dire ! Tenir bon. Est-ce que tu sens ça ?
+61600	63640		Vous pouvez le dire ! Attendez. Est-ce que tu sens ça ?
 63640	66360		Oui, je le fais. Sa méchanceté, ma fille.
 66360	69160		Sa méchanceté. Regardez tous Wilson.
 69160	71000		Il est probablement en train de doigter quelqu'un un fort.
@@ -3964,7 +3964,7 @@
 3860	5980		Cadence lente,
 6780	8420		rythme cardiaque stable.
 8420	13140		Liquid City est sur le point d’atteindre cet endroit.
-13140	14820		Tu me sens ?
+13140	14820		Tu vois ce que je veux dire ?
 @887	ident	radio_honey_fm	485	070ca26a,c70ca26a,ee0464b0		Chérie FM, ident_night, 070ca26a
 1380	4220		Confitures lentes avec des dents.
 4220	8700		C'est Liquid City avec Liquid Wilson.
@@ -4363,7 +4363,7 @@
 34050	35210		Qui avons-nous sur la première ligne ?
 35210	37530	Letitia	Salut Liquide. C'est Léticia.
 37530	41250	Liquid	Léticia, Léticia, Léticia.
-46740	48740		Poutain.
+46740	48740		Putain.
 48740	50940	Liquid	Je suis très heureux de vous parler maintenant.
 50940	52820		N'ayez pas peur.
 52820	56620	Liquid	Dis à Liquid Wilson ta vilaine vérité, Leticia,
@@ -4372,7 +4372,7 @@
 63540	65980	Letitia	Mon homme à un teint comme une bougie.
 65980	68050	Liquid	Ah.
 68050	71370	Letitia	Ah. Et je me demandais si c'était pour ça qu'on ne faisait pas l'amour parce qu'il...
-71370	74650	Liquid	Tenir bon. Je vais t'arrêter là, Leticia.
+71370	74650	Liquid	Attendez. Je vais t'arrêter là, Leticia.
 74650	77570	Liquid	De quel genre de bougie parlons-nous ?
 77570	80730	Liquid	Un petit anniversaire qui n'explose pas ?
 80730	84250	Liquid	Un long et maigre ? Est-ce qu'il a trois mèches ?
@@ -4600,7 +4600,7 @@
 13980	21540	Liquid	Le stéthoscope est long et dur et prêt pour un examen exploratoire.
 21540	27340	Liquid	Et nous avons la charmante Tracy en ligne.
 28780	30300		Tracy.
-30300	33900	Liquid	Voici Tracy. Bon chanté, Marvin !
+30300	33900	Liquid	Voici Tracy. Bon sang, Marvin !
 33900	35980	Liquid	Pourquoi ne m'as-tu pas dit que Tracy était un homme ?
 35980	38940	Liquid	L'intro était clairement destinée à une dame.
 40390	42950	Liquid	Quoi qu'il en soit, quel est ton problème ?
@@ -4616,7 +4616,7 @@
 74220	78580	Liquid	Imaginez si le pilote de ligne faisait une annonce du genre : "Euh, bon après-midi,
 78580	82940	Liquid	mesdames et messieurs. Euh, c'est la première fois que je fais ça, alors euh,
 82940	86420	Liquid	s'il te plaît, assure-toi d'être doux avec moi.
-86420	88370		Bon chanté non !
+86420	88370		Putain, non !
 88370	90650	Liquid	Les gars, réveillez-vous.
 90650	94170	Liquid	Vous souhaitez une relation qui résistera à l'épreuve du temps ?
 94170	96880	Liquid	Épouser une pute.
@@ -5194,7 +5194,7 @@
 21380	25060	DJ Dicky	Espérant secrètement que cela puisse conduire au génie,
 25060	28530	DJ Dicky	Je l'ai dévoré pour ses précieuses protéines.
 29030	34510	DJ Dicky	Mais hélas, le génie ne m'a pas couronné.
-34510	35510	DJ Dicky	Bon a chanté.
+34510	35510	DJ Dicky	Bon sang.
 35510	41150	DJ Dicky	Si cela vous intéresse, le cerveau avait un goût semblable au kimchi.
 41150	42240	DJ Dicky	Si vous vous posez la question.
 @997	banter	radio_kaleidoscope_fm	2402	0f6561e8	DJ Dicky=0	Kaléidoscope FM, dj_banter, 0f6561e8
@@ -5961,7 +5961,7 @@
 25060	29300		en écoutant l'émission de radio Liquid City, un auditeur a expliqué :
 29300	34260		Je traverseais Balsero quand Liquid a commencé à souffler le micro
 34260	36340		et j'ai juste perdu le contrôle, chérie.
-36340	40260		Aïe ! Courtisan ! Ce garçon est trop doué pour être méchant.
+36340	40260		Aïe ! Wouh ! Ce garçon est trop doué pour être méchant.
 40260	45380		Lorsqu'on lui a demandé si son émission était trop excitante pour les véhicules, Wilson a répondu qu'après une longue journée,
 45380	49620		Parfois, une femme a juste besoin d’une forte collision arrière.
 49620	52500		La police et les habitants sont sous le choc après une série de meurtres
@@ -6129,7 +6129,7 @@
 58360	62040		Je manifeste comme tous les jours grâce à Cécilia.
 62040	64160		Maintenant, permettez-moi d'appuyer sur mon Manifestick.
 64160	65760		Une seconde.
-65760	67400		Courtisan !
+65760	67400		Wouh !
 67400	69120		Quelle précipitation.
 69120	73800		Mise à jour de l'invasion. Suite à la fusillade dans un motel à petit budget à Port Gellhorn,
 73800	77839		La police du comté de Kelly a signalé un nombre élevé de ressortissants étrangers,
@@ -8421,7 +8421,7 @@
 26973	28173	DJ EFN	Du vrai Dimez !
 28900	31340	N.O.R.E.	Et on s'y met, tout ça, rien n'est hors de propos.
 31340	32180	N.O.R.E.	On y va directement.
-32180	33806	DJ EFN	Allons-y, allons en parler. Vallée!
+32180	33806	DJ EFN	Allons-y, allons en parler. Dale !
 33806	37180	N.O.R.E.	Ha! Real Dimez, bienvenue dans l'émission ! Nous allons tenter notre chance.
 37180	39530	DJ EFN	Cardiaque ! Allez, tu peux le faire !
 41410	43090	N.O.R.E.	Alors, tout d’abord, comment allez-vous ?
@@ -8491,7 +8491,7 @@
 171466	172380	N.O.R.E.	Attendez une minute.
 172380	173235	Roxy	Secoueur de butin.
 173235	174417	DJ EFN	Merde. Secoueur de butin.
-174417	175395	N.O.R.E.	Bon a chanté. Je n'étais pas...
+174417	175395	N.O.R.E.	Bon sang. Je n'étais pas...
 175395	176780	Bae-Luxe	Vous auriez tous dû le voir en studio.
 176780	181260	Bae-Luxe	"Enfilez un ski pare-balles !"
 181260	182660	N.O.R.E.	Oh mon Dieu.
@@ -8518,10 +8518,10 @@
 219620	222140	Roxy	Très bien. C'est trop facile. Vous êtes tous trop du genre, allez maintenant.
 222140	223340	Roxy	Montez le volume.
 222542	223580	DJ EFN	Eh bien, essayez quand même.
-223580	225420	N.O.R.E.	Prenons une photo. Poutain.
+223580	225420	N.O.R.E.	Prenons une photo. Putain.
 225420	226540	N.O.R.E.	J'aime ça.
 226540	227860	Roxy	Arrêtez, arrêtez, arrêtez. Ma tête.
-227860	229020		Euh-huh.
+227860	229020		Mm-hmm.
 229020	230820	DJ EFN	C'est minuit.
 230820	232180	N.O.R.E.	J'aime ça.
 232180	233300	Bae-Luxe	D'accord.
@@ -8619,7 +8619,7 @@
 454100	457060	Roxy	Ils diront qu'on a mangé parce que tout ce qu'on laisse manger manger.
 457060	459660	Roxy	Je leur ai dit d'éviter la haine, parce que nous ne choisirons jamais la paix,
 459660	463140	Roxy	Demandez au dernier nègro qui, selon vous, venait de la rue !
-466540	470620	DJ EFN	C'est tout. C'est ça. Pas plus.
+466540	470620	DJ EFN	C'est tout. C'est ça. Ça suffit.
 470620	471540	N.O.R.E.	Ouais, c'est tout.
 471540	473540	DJ EFN	C'est vrai. Tout va bien.
 473540	477650	Bae-Luxe	Euh, en ce moment, je ne suis qu'un bavard. J'ai un doctorat qui parle de conneries.
@@ -8672,7 +8672,7 @@
 597860	601440	Roxy	je regarde juste l'aspect financier, mais c'est comme non.
 601440	604040	Roxy	Je ne baise pas avec lui. Les rues ne le dérangent pas.
 604040	606280	Roxy	J'ai l'impression qu'ils sont vraiment venus à cause de nous.
-606280	607480	N.O.R.E.	C'est vrai.
+606280	607480	N.O.R.E.	C'est ça.
 606812	607800	Roxy	Pour être honnête.
 607800	612120	Bae-Luxe	Ils ne sont pas venus voir ce putain de DWNPLY venir se secouer le cul.
 612120	613680	Bae-Luxe	Désolé.
@@ -8690,7 +8690,7 @@
 645427	647960	N.O.R.E.	Oui, cette interview a été fantastique.
 647960	649160	N.O.R.E.	Vous avez gardé ça réel.
 649160	650480	DJ EFN	Nous représentons Vice-Dale.
-650480	654960	N.O.R.E.	Nous représentons Vice-Dale. Bon chanté, Jack de Cœur.
+650480	654960	N.O.R.E.	Nous représentons Vice-Dale. Bon sang, Jack de Cœur.
 654960	656880	DJ EFN	Quel est votre endroit préféré ?
 656880	659240	N.O.R.E.	Je pense que j'y vais maintenant.
 659240	660440	Roxy	Allons-y.
@@ -8754,7 +8754,7 @@
 102620	104420	DWNPLY	Vous savez qui d'autre a vendu, EFN ?
 104420	108020	DWNPLY	Ouais, ce putain de Dimez, mec.
 108020	109180	N.O.R.E.	Le concert est complet ?
-109180	112580	DWNPLY	Non, non, non. Ces trous viennent d’être vendus. Tu me sens ?
+109180	112580	DWNPLY	Non, non, non. Ces trous viennent d’être vendus. Tu vois ce que je veux dire ?
 112580	113835	N.O.R.E.	Ils ont vendu leur âme, tu dis ?
 113835	114830	DWNPLY	J'ai vendu leur âme, nègre !
 114830	116020	N.O.R.E.	Sacré guacamole au molybdène !
@@ -8764,7 +8764,7 @@
 122072	123020	N.O.R.E.	Sacrifier des chèvres ? Chèvres ?
 123020	124660	DWNPLY	Je ne sais pas ce qu'ils font, bordel.
 124660	126020	DWNPLY	Écoute, mec, nous sommes sur la grande route.
-126020	128340	DWNPLY	Tu me sens ? Restons simplement positifs.
+126020	128340	DWNPLY	Tu vois ce que je veux dire ? Restons simplement positifs.
 128340	129980	DWNPLY	Vous savez, je dis que j'ai vendu des paniers.
 129980	134820	DJ EFN	Attendez, j'ai entendu dire qu'il y avait une rumeur selon laquelle c'était votre voiture dans leur dernière vidéo.
 134820	135740	N.O.R.E.	Ouais, la famille.
@@ -8773,15 +8773,15 @@
 142780	145740	DWNPLY	Genre, regarde-moi dans les yeux, fils.
 145740	148820	DWNPLY	Je te le dis tout de suite, frérot, ce n'était pas ma voiture.
 148820	149740	DWNPLY	C'était l'IA.
-149740	153740	DWNPLY	Tu me sens ? Ils essaient de corroborer une histoire qui n'est même pas vraie.
-153740	154700	DWNPLY	Tu me sens ?
+149740	153740	DWNPLY	Tu vois ce que je veux dire ? Ils essaient de corroborer une histoire qui n'est même pas vraie.
+153740	154700	DWNPLY	Tu vois ce que je veux dire ?
 154700	158740	DWNPLY	Je suis juste ici pour essayer de faire preuve de diligence raisonnable et, vous savez ce que je dis,
 158740	161940	DWNPLY	en le mettant sur Vice City, Leonard County, vous savez ce que je dis, Cash City,
-161940	163020	DWNPLY	tu me sens ?
+161940	163020	DWNPLY	tu vois ce que je veux dire ?
 163020	165940	DWNPLY	Mais tu sais ce que je dis, ces putes essaient juste de faire le buzz à nouveau.
 165940	167940	DWNPLY	parce que, tu sais, ils ont besoin d'un nègro comme moi, tu me sens ?
 167940	172140	DWNPLY	Alors, ils pensent qu'ils ne peuvent pas survivre sans un nègro, sans parler de moi.
-172140	173700	DWNPLY	Tu me sens ? Parce que je le suis vraiment.
+172140	173700	DWNPLY	Tu vois ce que je veux dire ? Parce que je le suis vraiment.
 173700	175420	DWNPLY	Comme si j'étais vraiment ça.
 175420	177420	DWNPLY	Genre, ils ne le font pas, tu vois ce que je dis ?
 177420	178780	DJ EFN	Alors mec, ce n'était pas ta voiture.
@@ -8841,7 +8841,7 @@
 288240	290760	DWNPLY	Boum, boum, boum.
 291920	294560	DWNPLY	Alors, mec, c'est comme ça que le disque a explosé.
 294560	298920	DWNPLY	Et puis la prochaine chose que vous savez, ils étaient tous comme, DWNPLY ceci, DWNPLY cela.
-298920	303401	DWNPLY	Et je me dis, salope, DWNPLY a posé tes barreaux, salope ! Tu me sens ? D'accord.
+298920	303401	DWNPLY	Et je me dis, salope, DWNPLY a posé tes barreaux, salope ! Tu vois ce que je veux dire ? D'accord.
 303401	305320	DWNPLY	Tout comme ton devant en dentelle, ho !
 305320	306200	N.O.R.E.	D'accord. N'était pas prêt.
 306200	307400	DJ EFN	Prenons une autre chance, les gars.
@@ -8856,7 +8856,7 @@
 333340	334900	N.O.R.E.	Je ne sais pas vraiment ce qui se passe en ce moment.
 334900	338820	DWNPLY	Oh, eh bien, eh bien, eh bien, pour le contexte,
 338820	344220	DWNPLY	ils auraient dit que j'étais dans une vidéo avec ce mec nommé Dante Fresh.
-344220	345420	DWNPLY	Tu me sens ?
+344220	345420	DWNPLY	Tu vois ce que je veux dire ?
 344899	348660	N.O.R.E.	Et je me dis, oh, alors tu parles de la vidéo avec toi, le lutteur,
 348660	349460	N.O.R.E.	et le beurre de cacao ?
 349460	350860	DWNPLY	Assiste, assiste, assiste, assiste, assiste.
@@ -8883,13 +8883,13 @@
 401980	404180	DWNPLY	Pourtant, vous pouvez voir la colle, toute cette merde.
 404180	406780	DWNPLY	C'était comme si c'était un mauvais garçon.
 406780	411220	N.O.R.E.	Sommes-nous censés faire du bruit pour Boobie et le Valet de Cœur ?
-411220	414130	DWNPLY	Tu me sens ? Comme je l'ai dit, non.
+411220	414130	DWNPLY	Tu vois ce que je veux dire ? Comme je l'ai dit, non.
 414130	416770	DWNPLY	Mon cousin Pooch a eu une vidéo complète de ces putes, mec.
 416770	420290	DWNPLY	Vous vous comportez tous comme s'ils étaient mauvais comme de la merde, mec.
 420290	422820	DWNPLY	Tu vois ces putes sans maquillage, salope ?
 423380	426540	DWNPLY	Tu sais ce que je dis ? Ça a l'air fou.
 426540	428100	N.O.R.E.	Alors versons un autre plan très vite.
-428100	429205	N.O.R.E.	Continuons ainsi. Allons....
+428100	429205	N.O.R.E.	Continuons ainsi. Allons...
 429205	430405	DJ EFN	Boum !
 429510	433070	DWNPLY	Allez, mec ! J'ai eu genre euh.
 433070	434710	DWNPLY	Combien de verres je viens de boire ?
@@ -8930,7 +8930,7 @@
 503100	504300	DWNPLY	Merde plus intime.
 504300	507540	N.O.R.E.	D'accord. Vous optez pour un label indépendant ou major ?
 507540	509500	DWNPLY	Mec, tu ne peux pas distancer une machine, salope.
-509500	510700	N.O.R.E.	C'est vrai.
+509500	510700	N.O.R.E.	C'est ça.
 509913	512820	DWNPLY	Avez-vous déjà essayé de distancer un robot ? Mhm.
 512820	514700	N.O.R.E.	Non, je ne l'ai jamais fait, nègre.
 514700	518180	DWNPLY	Je n'ai jamais essayé de le distancer. C'est pourquoi je cours avec.
@@ -8940,7 +8940,7 @@
 526180	531420	DWNPLY	Mais en même temps, c'est comme si un nègro avait l'impression que toute Vice City était ma merde.
 531420	534140	DWNPLY	Tu sais ce que je dis ? C'est mon bébé. Je berce cet enfoiré.
 534140	537140	DWNPLY	Tu sais ce que je dis ? Je suis le vice-président de Vice City.
-537140	538140	DWNPLY	Tu me sens ?
+537140	538140	DWNPLY	Tu vois ce que je veux dire ?
 538140	540180	N.O.R.E.	D'accord. Battles de rap ou disques dissidents ?
 540180	542020	DWNPLY	Psh, je tuerai n'importe qui dans une bataille.
 542020	543940	DWNPLY	Genre, tu m'as déjà vu me battre, salope ?
@@ -9108,7 +9108,7 @@
 284460	286020	Wax	Je vais devoir tenter ma chance.
 286020	287220	N.O.R.E.	D'accord.
 286268	288004	DJ EFN	Très bien, buvons. Cool.
-288004	289340	N.O.R.E.	Hé. Il.
+288004	289340	N.O.R.E.	Hé. Hé.
 289340	293900	N.O.R.E.	Talent brut ou travail dur, ce qui est à peu près la même merde.
 293900	296580	Wax	Je veux dire, tu veux les deux, n'est-ce pas ?
 296580	297696	Wax	Alors oui, je travaille avec tellement de...
@@ -9122,9 +9122,9 @@
 310951	313300	DJ EFN	Attendez. C'est celui-là que nous devons savoir.
 313300	314820	DJ EFN	Bae-Luxe ou Roxy ?
 314820	316020	N.O.R.E.	Ooh.
-315147	316260	Wax	Bon chanté, toi.
+315147	316260	Wax	Bon sang, toi.
 316260	317180	N.O.R.E.	Ouais.
-316812	318012	Wax	Homme.
+316812	318012	Wax	Mec.
 317180	318220	N.O.R.E.	C'est ça le Dimez, non ?
 318220	319300	DJ EFN	C'est le vrai Dimez. Ouais, ouais.
 319300	322020	Wax	Tu es super sournois aujourd'hui, mec. Je vais devoir tenter ma chance.
@@ -9365,7 +9365,7 @@
 139340	142340	DJ Stevie J	La prochaine fois que je vois ce nègro, je jure devant Dieu que je vais le frapper.
 142340	144380	DJ Stevie J	En fait, je pourrais tirer sur ce nègro, mec.
 144380	146220	N.O.R.E.	Vous ne parlez pas de tirer sur personne, n'est-ce pas ?
-146220	148160	DJ Stevie J	Putain ça. Vers-moi du Cardiaque.
+146220	148160	DJ Stevie J	Et puis merde. Vers-moi du Cardiaque.
 148160	151840	DJ Stevie J	Revenons dos à dos. Ayo, N.O.R.E., EFN, tu sais quel est le problème ?
 151840	152722	N.O.R.E.	Parle-moi, mon frère.
 152722	153922	DJ EFN	Ouais, nous écoutons.
@@ -9404,7 +9404,7 @@
 234730	236330	DJ EFN	Écoute, mec, vas-y et prends une autre photo.
 236330	238580	DJ EFN	Il n'est pas près de répondre à aucune de ces putains de questions.
 238580	240980	DJ Stevie J	D'accord, merde. Laisse-moi tenter ma chance, mec.
-240980	242580	DJ Stevie J	Poutain. Prenez une photo.
+240980	242580	DJ Stevie J	Putain. Prenez une photo.
 242580	247420	N.O.R.E.	D'accord, allons-y. Alors cet alcool a commencé à me frapper, mec.
 247420	248420	N.O.R.E.	Comment te sens-tu, mon frère ?
 248420	250180	DJ Stevie J	Je ne vais pas mentir. Je ne bois pas vraiment comme ça.
@@ -9626,7 +9626,7 @@
 781320	787160	Reagan Carter	colorant artificiel, arômes naturels, acide phosphorique, caféine et amidon alimentaire modifié.
 787160	788960	Reagan Carter	D'accord.
 788960	792160	Reagan Carter	Mmm délicieux.
-793670	797860	Reagan Carter	Oh, mes dents. Poutain ? Oh.
+793670	797860	Reagan Carter	Oh, mes dents. Putain ? Oh.
 @1239	podcast	radio_media_player	32640	1c64f651,9c64f651,a3c0f39a	Reagan Carter=0;Wade Hebert=3;PA Announcer=4	Acte final, Jongler avec des crottes de chien
 4900	9820	Reagan Carter	Vous écoutez Final Act avec moi, Reagan Carter.
 9820	12300	Reagan Carter	Sponsorisé par Black Dragon Power Drink.
@@ -9799,7 +9799,7 @@
 45660	50300	Reagan Carter	En déployant cette approche médico-légale et minutieuse,
 50300	56340	Reagan Carter	Je crois que je franchirai une étape cruciale dans la découverte de la vérité.
 57660	60420	Reagan Carter	Attends, qu'est-ce que tu fais avec ce couteau ?
-60420	64900	Reagan Carter	Coupez ! Oh! Il! Hé, pose cette arme !
+60420	64900	Reagan Carter	Coupez ! Oh ! Hé ! Hé, pose cette arme !
 64900	69740	Reagan Carter	Bang ! Claquez ! Oh! Oh mon Dieu, mes soutiens-gorge !
 69740	73660	Reagan Carter	Le sang ! Glug, glug, glug, gicler, gicler, gicler !
 73660	78740	Reagan Carter	Oh, je meurs ! Oh, je meurs aussi.
@@ -9894,7 +9894,7 @@
 405880	408360	Reagan Carter	ou Floyd et Debra.
 408360	411840	J.B. Bradshaw	Oh, laisse-moi te parler de mon connard de cousin Franklin.
 411840	414160	J.B. Bradshaw	Franklin a-t-il levé le petit doigt quand j'étais au tribunal ?
-414160	417880	J.B. Bradshaw	Bon chanté non ! On dit que le sang est plus épais que l'eau.
+414160	417880	J.B. Bradshaw	Putain, non ! On dit que le sang est plus épais que l'eau.
 417880	419720	J.B. Bradshaw	Est-ce la morale de l'histoire ?
 419720	422270	J.B. Bradshaw	Je dis que la morale de l'histoire est...
 422270	423750	J.B. Bradshaw	Avez-vous du crack, gentille dame ?
@@ -9916,7 +9916,7 @@
 473800	476600	J.B. Bradshaw	Vous regardez quelqu'un en face lorsque vous lui tirez dessus.
 476600	479440	J.B. Bradshaw	Pas des conneries de télescope, d'observation des oiseaux et de pistolet à pop-gun !
 479440	487040	Reagan Carter	Alors pensez-vous que votre cousin aurait pu prendre sur lui de tuer de sang-froid deux innocents ?
-487040	490440	J.B. Bradshaw	Bon a chanté non. Franklin, c'est beaucoup de choses.
+487040	490440	J.B. Bradshaw	Putain, non. Franklin, c'est beaucoup de choses.
 490440	494280	J.B. Bradshaw	C'est une merde de premier ordre, mais il ne tue pas de civils.
 494280	499360	J.B. Bradshaw	C'est ce putain de psychopathe de Trevor qui a tué ce couple blanc à Vespucci Beach.
 499360	502840	J.B. Bradshaw	Bon sang, il a tué tous ceux qui le regardaient bizarrement.
@@ -10101,7 +10101,7 @@
 403480	404600	Dave Norton	Qu'est-ce que c'était ?
 404600	409320	Reagan Carter	Oh, je buvais juste une délicieuse boisson énergisante Black Dragon.
 409320	413880	Reagan Carter	Les maux de tête que j'ai ensuite m'aident vraiment à oublier des choses.
-413880	417930	Dave Norton	C'est vrai. Donc si vous deviez regarder qui est l'assistant producteur
+413880	417930	Dave Norton	C'est ça. Donc si vous deviez regarder qui est l'assistant producteur
 417930	421440	Dave Norton	sur un certain film appelé Meltdown, vous découvrirez...
 421440	423920	Reagan Carter	Oh mon Dieu, j'ai joué un rôle dans Meltdown 2: The Hotening,
 423920	425700	Reagan Carter	mais le directeur de casting a dit qu'il n'aimait pas...
@@ -10147,7 +10147,7 @@
 573900	575500	Reagan Carter	Votre femme n'a-t-elle jamais dit :
 575500	578900	Reagan Carter	oh mon Dieu, j'aurais aimé avoir un sac à main différent pour chaque occasion.
 578900	581660	Reagan Carter	Eh bien, devinez quoi ? Maintenant, elle le peut.
-581660	583060	Reagan Carter	Courtisan !
+581660	583060	Reagan Carter	Wouh !
 583060	585540	Reagan Carter	Ces choix commencent à couper mon approvisionnement en sang.
 585540	587580	Security Guard Toby	Et je vais prendre le Taser.
 587580	592580	Reagan Carter	Non, pas besoin de ça. Euh, hé, tu as peut-être besoin d'un sac à main pour ton Taser.
@@ -10348,7 +10348,7 @@
 352040	354000	Jon Atkinson	À peu près. Surtout des joggeurs.
 354000	356480	Jon Atkinson	Il courrait après l'amour de sa mère ou quelque chose du genre.
 356480	358640	Jon Atkinson	Ici, j'ai des photos de lui. Oh, bon sang.
-358640	361480	Amber	Euh. Oh mon Dieu. Euh, d'accord.
+358640	361480	Amber	Beurk. Oh mon Dieu. Euh, d'accord.
 361480	364280	Amber	Inspecteur, avez-vous déjà pensé qu'Eddie aurait pu tuer ces filles ?
 364280	366720	Amber	parce qu'ils ont un goût horrible en matière de vêtements ?
 366720	370440	Sienna	Mon Dieu, regarde ce pantalon de yoga. Hideux. C'est comme s'ils le demandaient.
@@ -10361,13 +10361,13 @@
 382700	383820	Amber	Attends, c'est des leggings ?
 383820	386020	Jon Atkinson	Euh, non, ses jambes ont été coupées.
 386020	388020	Amber	Oh mon Dieu, le camouflage m'attrape à chaque fois.
-388020	390020	Sienna	Droite ? Je ne peux traduire jamais le dire, par exemple, où est-il ?
+388020	390020	Sienna	C'est ça ? Je ne peux traduire jamais le dire, par exemple, où est-il ?
 390020	392940	Amber	Non, traduit, je ne peux jamais le dire, comme j'aime ne jamais pouvoir faire la guerre,
 392940	394180	Amber	J'aimerais ne jamais trouver personne.
 394180	396980	Sienna	Non, mais traduit, quand tu te tournes sur le côté, j'aime à peine te voir,
 396980	398020	Sienna	c'est comme ça que tu es maigre.
 398020	400500	Amber	Attends, je viens de... eh bien, c'est parce que j'ai la diarrhée.
-400500	402120	Sienna	C'est vrai.
+400500	402120	Sienna	C'est ça.
 402120	405520	Amber	Cet épisode vous est présenté par Ferruccio Tucci.
 405520	408080	Amber	Vous ne voudriez pas être surpris en portant une autre chose.
 408080	411520	Amber	De leurs jolis costumes de travail qui feront de vous la coquine du bureau,
@@ -10388,7 +10388,7 @@
 444800	445928	Sienna	Oh ouais, ouais, ouais.
 445928	449440	Jon Atkinson	Euh, voyons. Je te baiserais, Amber, parce que tu es plutôt sexy.
 449440	453040	Jon Atkinson	Je tuerais la brune parce qu'elle pose trop de questions et ressemble à mon ex-femme.
-453040	453880	Sienna	Qu'est-ce que c'est ?
+453040	453880	Sienna	C'est quoi ce bordel ?
 453880	455800	Jon Atkinson	Je me marierais, euh, voyez.
 455800	458520	Jon Atkinson	Hé, toi, derrière le micro. Ouais, toi. Quel est ton nom?
 458520	459440	Tom	Euh, Tom.
@@ -10443,7 +10443,7 @@
 565580	565940	Sienna	Aucun fait.
 565940	570140	Sienna	Et ma culotte a toujours une doublure qui est comme recouverte de glu.
 570140	571740	Amber	Jon, tu es debout.
-571740	572940	Jon Atkinson	Poutain Ambré.
+571740	572940	Jon Atkinson	Putain Ambré.
 572151	573351	Amber	Qu'est-ce que.
 573420	576180	Amber	Très bien, c'est l'heure du courrier des fans et aussi le moment de nous donner une seconde pour
 576180	578540	Amber	ne pensez pas à l’épaisseur de votre culotte.
@@ -10522,7 +10522,7 @@
 121540	123900	Amber	Je préfère de loin PILF plutôt que DILF ou MILF.
 123900	124931	Amber	Et vous ?
 124931	127700	Sienna	Euh, eh bien, je suis hétéro, donc je suis bon en MILF.
-127700	133860	Amber	C'est vrai. Bon, de toute façon, en 1965, il nageait dans la piscine de l'hôtel Lampedusa quand,
+127700	133860	Amber	C'est ça. Bon, de toute façon, en 1965, il nageait dans la piscine de l'hôtel Lampedusa quand,
 133860	137780	Amber	Comprenez ça, il a reçu une balle dans la tête par un groupe de rumba cubaine.
 137780	139740	Sienna	Attendez, le Lampedusa à Vice City ?
 139740	140660	Amber	Ce serait celui-là.
@@ -10534,7 +10534,7 @@
 150780	154900	Amber	Oh mon Dieu. Eh bien, oh mon dieu.
 154900	158140	Amber	D'accord, je suppose que c'est des protéines ou que c'est bon pour votre peau ou autre.
 158140	159420	Sienna	Pas où ça allait.
-159420	160380	Amber	Euh.
+159420	160380	Amber	Beurk.
 160380	161260	Sienna	Quoi ?
 161260	164100	Amber	Eh bien, j'espère que vous avez avorté ou plusieurs d'entre eux.
 164100	166580	Sienna	En avons-nous dans l’État dans lequel nous vivons ?
@@ -10876,7 +10876,7 @@
 353380	355180	Amber	En fait, je n'arrive pas à croire ça.
 355180	357580	Amber	Bon, bon, revenons sur la bonne voie.
 357580	361460	Amber	De nombreux membres du fan club de Fatal Incursion, la Foligan Society,
-361460	367180	Amber	Je pense que leur groupe rival Joyride Chaos pourrait avoir quelque chose à voir avec l'accident d'avion. Euh.
+361460	367180	Amber	Je pense que leur groupe rival Joyride Chaos pourrait avoir quelque chose à voir avec l'accident d'avion. Beurk.
 367180	371900	Amber	En 2019, Vox a bouffé une bouteille entière de vodka sur scène, puis aspergé le public.
 371900	373500	Sienna	Il était si doué pour ça.
 373500	374327	Amber	Il t'a aspergé ?
@@ -11104,7 +11104,7 @@
 361700	364700	Amber	Attends, trois trous. Voilà donc ton trou de chat, ton trou du cul, et ton...
 364700	365523	Amber	Oh, ta bouche.
 365523	366940	Sienna	J'en ai cinq. Mes oreilles.
-366940	371260	Amber	Euh. D'accord, mais pour vrai, vous souvenez-vous de quelque chose d'étrange de ce jour-là ?
+366940	371260	Amber	Beurk. D'accord, mais pour vrai, vous souvenez-vous de quelque chose d'étrange de ce jour-là ?
 371260	375780	Amber	Peut-être quelque chose ou quelqu'un qui pourrait expliquer ce qui est arrivé au yacht en réseau ?
 375780	379500	Brenda Strokes	Honnêtement, il y avait tellement de sperme dans mes yeux et la plupart étaient derrière moi.
 379500	381380	Brenda Strokes	Je ne pourrais pas vous dire qui entrait et sortait.
@@ -11271,7 +11271,7 @@
 187780	189360	Amber	Parce que ce type était connu pour...
 189360	194120	Amber	Pour ne jamais avoir enlevé ses chaussures pendant les rapports sexuels, ce que je peux honnêtement soutenir.
 194120	195840	Amber	Parfois, tu dois faire le vieux venir et courir.
-195840	198160	Sienna	C'est vrai. Comme s'il était un dur au travail.
+195840	198160	Sienna	C'est ça. Comme s'il était un dur au travail.
 198160	203000	Sienna	Il est en déplacement. Donc accent sur le raideur.
 203000	207420	Amber	Il s'avère que Vinny a été porté disparu pour la première fois après une non-présentation.
 207420	211960	Amber	pour son strip-tease prévu à la Convention nationale des jeunes conservateurs.
@@ -11369,7 +11369,7 @@
 468360	470240	Amber	Ouais, c'était vraiment bouleversant.
 470240	473360	Amber	Je veux dire, si tu es un mec, tu ne peux pas crier comme une petite garce.
 473360	474920	Sienna	Ugh, ça m'a fait chier.
-474920	477040	Amber	Il fait un 10, mais il crie comme une petite garce. Aller.
+474920	477040	Amber	Il fait un 10, mais il crie comme une petite garce. Allez.
 477040	478120	Sienna	D'accord, il a un quatre.
 478120	479160	Amber	J'allais en dire deux.
 479160	480160	Sienna	En fait, oui, je vais lui en donner deux.
@@ -11484,7 +11484,7 @@
 168160	173000	Amber	Notre version d'un Cosmo avec notre préférée, la vodka Pîlok et des paillettes.
 173000	174040	Sienna	Bravo, équipe.
 174040	175600	Amber	Dans mes paillettes !
-175600	176840	Sienna	Euh.
+175600	176840	Sienna	Beurk.
 176840	178360	Amber	Quoi ? Des paillettes dans votre litière ?
 178360	180520	Amber	Allez! Ainsi, en 2021,
 180520	185360	Amber	une fille nommée Lexi Johnson rencontre un gars nommé Aiden Cox dans un train à Liberty City.
@@ -11659,7 +11659,7 @@
 42580	45060	Freddie	Tu dois avoir quelque chose à offrir pour venir ici dans The Safe Trap, putain.
 45060	46580	Freddie	On ne laisse personne entrer dans cet enfoiré.
 46580	48840	Freddie	Nous ne vous laisserons pas inonder les portes.
-48840	50040	Donny	Bon a chanté non.
+48840	50040	Donny	Putain, non.
 49560	51080	Freddie	Vous savez, j'ai quelques co-animateurs avec moi.
 51080	53720	Freddie	Pourquoi ne pas vous présenter ?
 53720	55320	Donny	Hé, Donny DuLo !
@@ -11734,7 +11734,7 @@
 221737	224630	Freddie	ce n'est rien d'autre que ces vidéos extraterrestres apocalyptiques
 224630	227470	Freddie	et je les ai tous sauvés, je vous les ai envoyés et je vous ai montré...
 227470	232390	Freddie	Alors vous comprenez tous pourquoi je suis ici, pourquoi je suis en avance sur la courbe et en avance sur le jeu,
-232390	235380	Freddie	construis ce bunker ici, yo. Tu me sens ?
+232390	235380	Freddie	construis ce bunker ici, yo. Tu vois ce que je veux dire ?
 235380	236500	Reena	Effrayant.
 236500	237940	Freddie	Vous voyez, laissez-moi vous dire quelque chose, nègre.
 237940	242220	Freddie	Lorsque je cherche, ma barre de recherche est différente de la barre de recherche du nègro moyen.
@@ -11818,8 +11818,8 @@
 436520	437720	Donny	Oui !
 436891	438560	Freddie	Vous aimez ce que je dis ?
 438560	439960	Freddie	Il faut s'engager à le vivre.
-439960	444400	Freddie	Tu me sens ? Parce que nous ne nous contentons pas de survivre ici, dans cet enfoiré.
-444400	448040	Freddie	Tu me sens ? Alors qu'allons-nous tous apporter au Safe Trap ?
+439960	444400	Freddie	Tu vois ce que je veux dire ? Parce que nous ne nous contentons pas de survivre ici, dans cet enfoiré.
+444400	448040	Freddie	Tu vois ce que je veux dire ? Alors qu'allons-nous tous apporter au Safe Trap ?
 448040	450920	Donny	Eh bien, j'apporte moi-même et, avec un peu de chance, de l'herbe.
 450920	454080	Freddie	Voilà donc c'est tout. Mon nègre.
 454080	456640	Donny	Eh bien, nous sommes déjà là.
@@ -11869,7 +11869,7 @@
 49060	51940	Freddie	Je vous préviens, faites ce que vous voulez avant qu'il ne soit trop tard.
 51940	55940	Freddie	et moquez-vous de vous tous quand vous finissez mort parce que vous n'avez pas écouter votre garçon.
 55940	59900	Reena	Allez Freddie. Allez Freddie. Allez Freddie.
-59900	61860	Reena	Allez. Aller.
+59900	61860	Reena	Allez. Allez.
 62540	66180	Freddie	Maintenant, je sais que tu es assis là à te demander quel sera l'événement réel qui va
 66180	67380	Freddie	nous tuons ?
 66670	67540	Reena	Dis-nous Freddie.
@@ -11969,7 +11969,7 @@
 317560	319120	Freddie	Interrogez mes co-animateurs à propos de cette merde, mec.
 319120	320120	Freddie	Ils savent de quoi je parle.
 320120	322960	Freddie	Demandez-leur quelle merde ils ont traversé avant d'arriver au Safe Trap.
-322960	326410	Donny	C'est vrai. Eh bien, merde, la merde que j'ai vécue avec mes amis et ma famille.
+322960	326410	Donny	C'est ça. Eh bien, merde, la merde que j'ai vécue avec mes amis et ma famille.
 326410	328090	Donny	Tout d'abord, Freddie, ils te prennent pour un fou.
 328090	331770	Donny	Ils pensent que je suis fou. Bébé maman vient de jeter toute ma merde.
 331770	335280	Donny	Il m'a dit : "Tu veux coucher avec Freddie, va coucher avec Freddie."
@@ -12122,15 +12122,15 @@
 740140	741100	Freddie	Tu as peur de ces putes.
 741100	744540	Freddie	Tu dois avoir peur de ces putains de zombies et de ces foutus volcans, nègro.
 744540	747340	The Alchemist	Plus vite tu me fais confiance, plus vite tu reviendras là où tu dois être,
-747340	748540	The Alchemist	homme.
-747546	750180	Freddie	Bon chanté non ! Tu te fais confiance, mec ?! Putain ça. Tu ferais mieux de me faire confiance.
+747340	748540	The Alchemist	mec.
+747546	750180	Freddie	Bon sang non ! Tu te fais confiance, mec ?! Et puis merde. Tu ferais mieux de me faire confiance.
 750180	752420	Freddie	Passez en mode survie. Remontez votre merde.
 752420	754460	The Alchemist	Reviens, Freddie. Nous avons besoin de vous ici.
-754460	756600	Freddie	Je suis sorti. Au revoir. Paix.
+754460	756600	Freddie	Je me casse. Au revoir. Paix.
 756600	759120	Freddie	De quoi parle-t-il, mec ?
 759120	761240	Freddie	Tu parles de putains de rythmes et de shows, mec.
 761240	763680	Freddie	J'ai des putains de poulets et de putes.
-763680	766920	Freddie	Bon a chanté. Cet enfoiré va me dire qu'il a des putains de beats.
+763680	766920	Freddie	Bon sang. Cet enfoiré va me dire qu'il a des putains de beats.
 766920	770480	Freddie	Enfoiré, c'est quoi ce bordel ? Qui pense à un album en ce moment ?
 770480	774240	Freddie	Album Je ne suis pas en mode. Je suis en mode survie.
 774240	778400	Freddie	Les enfoirés feraient mieux de se ressaisir et de se mettre en mode survie, mec.
@@ -12159,7 +12159,7 @@
 842210	843370	Donny	Oui.
 842572	843772	Reena	Absolument.
 843370	844730	Freddie	Allez.
-844730	846770	Freddie	Soit ça, soit tu es mort. Tu me sens ? Tu sais ce que je dis ?
+844730	846770	Freddie	Soit ça, soit tu es mort. Tu vois ce que je veux dire ? Tu sais ce que je dis ?
 846770	848970	Freddie	Alors j'ai besoin que tu dises : "Nous le sommes".
 848970	850890	Donny	Nous le sommes. S'engager.
 850890	851794	Reena	Engagé.
@@ -12223,7 +12223,7 @@
 179980	182380	Freddie	dans le Safe Trap, tu creuses ?
 182380	185780	Freddie	J'ai quelques lits ouverts maintenant, vous savez, puisque tout le monde est épuisé.
 185780	189380	Freddie	Mais, euh, vous savez, je vois que c'est votre jour de chance.
-189380	193060	Freddie	Tu me sens ? J'ai même perdu mon foutu chef sushi, mec.
+189380	193060	Freddie	Tu vois ce que je veux dire ? J'ai même perdu mon foutu chef sushi, mec.
 193060	196660	Freddie	Si vous êtes un chef sushi ou tout autre type de chef, venez au Safe Trap.
 196660	201310	Freddie	Si vous êtes une mauvaise chienne avec d'autres mauvaises chiennes, venez au Safe Trap.
 201310	203290	Freddie	Si vous êtes masseuse,
@@ -12252,7 +12252,7 @@
 270710	273230	Freddie	C'est eux. C'est eux.
 273230	275230	Freddie	Ils vont contrôler ton esprit.
 275230	277350	Freddie	À votre avis, qui est derrière ça ?
-277350	279980	Freddie	Et tu demandes comment vont-elles faire ? Commentaire?
+277350	279980	Freddie	Et tu demandes comment vont-elles faire ? Comment ?
 279980	281940	Freddie	Beaucoup de façons.
 281940	286830	Freddie	Je parle d'une attaque EMP qui tuera quatre-vingt-dix pour cent du pays.
 286830	289110	Freddie	Tu sais ce que c'est qu'une attaque EMP ?
@@ -12351,7 +12351,7 @@
 603290	605350	Freddie	Chaque semaine.
 605350	611260	Freddie	Vélos, jouets, voitures, sur Vice Beach avec les salopes.
 611260	613620	Freddie	J'ai eu une belle vie, mec.
-616530	617810	Freddie	Poutain.
+616530	617810	Freddie	Putain.
 619330	621700	Freddie	Et j'ai tout foutu en l'air.
 623280	628470	Freddie	C'est mon foutu algorithme sur mon foutu merde.
 628470	632060	Freddie	Je regarde ce foutu Snapmatic toute la journée, mec.
@@ -12370,7 +12370,7 @@
 678440	680880	Freddie	S'ils arrivent au piège, je frappe la maison.
 680880	683280	Freddie	Le monde sur le point de se terminer. Cette merde vient juste de commencer.
 683280	685440	Freddie	Je suis de retour dans le piège et j'y retourne.
-685440	686900	Freddie	Bon a chanté.
+685440	686900	Freddie	Bon sang.
 689630	691750	Freddie	Tu sais quoi ? Je vais garder ça réel avec toi.
 691750	693870	Freddie	Je ne sais pas combien de temps je vais rester ici,
 693870	699590	Freddie	mais je parie sur mon putain de moi et je vais juste rester dans cet enfoiré.
@@ -12777,11 +12777,11 @@
 528780	533860	Jimbo Foster	Je dis à un poisson, ferme ta bouche et tu ne te feras pas prendre.
 533860	537300	Robby Robinson IV	Depuis, je suis plutôt calme ici.
 537300	539100	Robby Robinson IV	Vous entendez tout ça ?
-541350	543230	Robby Robinson IV	Qu'est-ce que c'est ?
+541350	543230	Robby Robinson IV	C'est quoi ce bordel ?
 543230	545390	Robby Robinson IV	Putain de merde ! C'est le Skunk Ape !
 545390	547230	Interviewer	C'est le Skunk Ape ?
 547230	548630	Robby Robinson IV	Waouh !
-550230	552830	Robby Robinson IV	Oh merde, il m'a eu ! Aide!
+550230	552830	Robby Robinson IV	Oh merde, il m'a eu ! Au secours !
 552830	555590	Robby Robinson IV	Oh, c'est mon pantalon !
 555590	557670	Robby Robinson IV	Oh Seigneur, il est fringant !
 557670	561630	Robby Robinson IV	Oh, il va me prendre de la manière biblique !
@@ -13248,7 +13248,7 @@
 16540	17380		Envie de quoi ?
 17380	22740		Anxtopan est un médicament contre l'anxiété qui ne crée généralement pas d'accoutumance et qui guérit vos émotions.
 22740	24980		et vous donne l'impression de voler.
-24980	25940		Bon sang ouais !
+24980	25940		Putain, ouais !
 25940	29180		Maintenant, je peux arrêter de suivre une thérapie et simplement prendre un Anxtopan à la place.
 29180	31780		Adieu l’obscurité, bonjour l’euphorie.
 31780	34180		Anxtopan n'est pas pour tout le monde.
@@ -13946,7 +13946,7 @@
 14220	18660		Ouais. Je peux déjà voir ces corps devenir plus sains et plus chauds, mesdames.
 18660	22540		Oui. Je crache le goudron et je remplis mes poumons avec de la vape Driip.
 22540	24300		Mes poumons n’ont jamais été aussi chauds.
-24300	28740		Ouaïs ! Courtisan ! Driip est la vape dont tout le monde parle. Des cigarettes ?
+24300	28740		Ouaïs ! Wouh ! Driip est la vape dont tout le monde parle. Des cigarettes ?
 28740	31420		Donc mardi dernier. D'autres vapes ? Bien sûr.
 31420	32660		Si vous voulez grossir.
 32660	35780		Éliminez ces mauvaises habitudes et retrouvez un peu de santé.
@@ -14311,7 +14311,7 @@
 24460	28460		J'ai bâclé le BBL. Il m'en a eu assez pour réparer mon cul
 28460	31380		et m'a acheté une nouvelle voiture pour le transporteur.
 31380	34820		La justice est une douleur avec une récompense réciproque.
-34820	37220		Au secours ! Aide! S'il vous plaît, que quelqu'un aide !
+34820	37220		Au secours ! Au secours ! S'il vous plaît, que quelqu'un aide !
 37220	41100		Appelez-moi au 1-999-REVENGE. Aussi hablo español.
 41100	43580		Appelez le 1-999-REVENGE maintenant.
 @1419	advert	radio_emotion,radio_flash_fm,radio_vcrr	1402	06d742c1,46d742c1,ca4638c3		Annonce 086, Gerardo Garcia, parle-moi.
@@ -14541,7 +14541,7 @@
 29500	31340		Maintenant, je glisse juste sur la loi de l'attraction.
 31340	34168		Avec la loi de l'attraction, il est plus facile que jamais de trouver
 34168	37100		des avocats ayant les mêmes intérêts et les mêmes penchants sexuels.
-37100	40300		Euh. Mais que se passe-t-il si je fais appel à un avocat à but non lucratif ?
+37100	40300		Beurk. Mais que se passe-t-il si je fais appel à un avocat à but non lucratif ?
 40300	43020		Ils sont tous pauvres et sentent le bœuf haché.
 43020	44220		Pas de problème.
 44220	47900		Définissez simplement votre filtre de rencontres pour afficher les types d’avocats avec lesquels vous souhaitez sortir.
@@ -14571,8 +14571,8 @@
 7460	11060		La loterie Leonida a le pourcentage de billets gagnants le plus élevé de l'État.
 11060	15620		Et maintenant, nous redonnons encore plus à la communauté grâce à notre programme de prêt de billets de loterie.
 15620	19780		Donc j'emprunte sur tous mes actifs et ils me prêteront autant de billets de loterie que je veux ?
-19780	22460		Vous l'avez compris ! Jouez suffisamment et vous finirez par gagner suffisamment.
-22460	24660		Bon sang ouais ! Il est temps de se libérer de ses dettes !
+19780	22460		D'accord ! Jouez suffisamment et vous finirez par gagner suffisamment.
+22460	24660		Putain, ouais ! Il est temps de se libérer de ses dettes !
 24660	28700		Loterie Léonida. Quand la vie est une loterie, il faut gratter.
 @1439	advert	radio_the_chamber,radio_back_country,radio_wktt	2102	00f33cda,40f33cda,9791d4e2		Annonce 106, Mon mari était l'homme le plus intelligent que j'aie jamais rencontré.
 100	5060		Mon mari était l'homme le plus intelligent que j'aie jamais rencontré jusqu'à son accident.
@@ -14904,7 +14904,7 @@
 7180	10060		Etes-vous dans un endroit sûr ? Merde, tu devrais leur demander ça.
 10060	13740		Chez Phil's Ammu-Nation, nous proposons la plus large sélection d'armes, de munitions,
 13740	18980		et des gilets pare-balles à Vice City, et je n'ai eu aucun problème à les utiliser.
-18980	21940		Je peux les entendre. L'aide est en route, monsieur. Aide?
+18980	21940		Je peux les entendre. L'aide est en route, monsieur. De l'aide ?
 21940	25380		J'ai des armes de poing multi-calibres, des fusils de chasse, des fusils d'assaut.
 25380	28340		Bon sang, je tiens un chargeur de batterie LMG en ce moment.
 28340	30100		La question est : quoi utiliser ?
@@ -15111,10 +15111,10 @@
 12860	15100		répondre à un SMS. Oh mon Dieu.
 15100	18100		Je vois une maison en feu, un enfer.
 18100	22500		Tout ce que vous possédez et pour lequel vous avez travaillé s'est transformé en cendres sous vos pieds.
-22500	25300		Quel genre de fortune est-ce ? Il! Quoi ?
+22500	25300		Quel genre de fortune est-ce ? Hé ! Quoi ?
 25300	32340		Je vois que vous serez également couvert par les polices d'assurance habitation, automobile et vie de Quokka Insurance.
 32340	36660		Je vais? Et écoutez ! Je vois des paiements énormes.
-36660	37420		Bon sang ouais !
+36660	37420		Putain, ouais !
 37420	42100		Une nouvelle maison, de nouvelles voitures, des accusations d'homicide involontaire contre un véhicule abandonnées,
 42100	44940		et 16 % d'économies sur l'assurance.
 44940	47960		Mon avenir s’annonce prometteur grâce à l’assurance de Quokka.
@@ -15323,7 +15323,7 @@
 @1498	advert	radio_circoloco,radio_cocoteo_fm,radio_dirty_south_classics,radio_flash_fm,radio_honey_fm,radio_stockyard_fm,radio_vcrr,radio_afrobank_fm,radio_the_wipe	1711	05978988,d1cc787c,e5978988		Annonce 165, Dans ma ville, ça baisse toujours.
 2380	4420		Dans ma ville, ça baisse toujours.
 4420	6740		Parfois, tu dois abandonner ta voiture.
-6740	9620		Parfois, il est détourné. Il! Putain, où est ma voiture, mec ?
+6740	9620		Parfois, il est détourné. Hé ! Putain, où est ma voiture, mec ?
 9620	11140		Parfois, vous ne l’avez tout simplement pas lorsque vous en avez besoin.
 11140	14820		C'est pourquoi vous avez besoin du service de récupération de véhicules numéro un de Vice City, Scooter Bros.
 14820	17140		Vous avez été kidnappé puis vous êtes enfui ? Voici votre voiture.
@@ -15377,7 +15377,7 @@
 24860	28060		Tu récupères mon argent avant minuit ou je t'envoie toi et ton !
 28060	29420		Les entrepreneurs de risques.
 29420	32300		Je demande un million de dollars pour payer les frais médicaux de ma mère
-32300	35340		en échange d'un rein et d'un paiement sur 20 ans. Je suis sorti.
+32300	35340		en échange d'un rein et d'un paiement sur 20 ans. Je me casse.
 35340	36700		Et les négociateurs.
 36700	40900		Attendez. Je suis prêt à offrir 100 % dès le départ.
 40900	45060		En échange de votre fils aîné.
@@ -15510,7 +15510,7 @@
 10780	14740		Nos lits de bronzage à la pointe de la technologie sont si précis que vous pouvez choisir parmi des centaines de tonnes de peau
 14740	17540		comme Leonida Orange, Pumpkin Spice ou encore Cacao.
 17540	20340		Salut, pouvez-vous m'inscrire pour une session d'Adobe Plaster ?
-20340	23020		Bon sang ouais ! Préparez-vous pour un faux bronzage si réel,
+20340	23020		Putain, ouais ! Préparez-vous pour un faux bronzage si réel,
 23020	24980		vous pourriez ne pas savoir qui vous êtes vraiment.
 24980	26700		Sup les potes, que se passe-t-il ?
 26700	28140		Mec, enfile ton cul blanc.
@@ -15854,7 +15854,7 @@
 @1542	advert	radio_cocoteo_fm,radio_flash_fm,radio_kaleidoscope_fm,radio_vice_city_fm,radio_back_country,radio_the_wipe	2170	085b10c7,a85b10c7,d91929aa		Annonce 208, Écoutez les enfants !
 460	3460		Écoutez les enfants ! Wildland Zoo, une mission pour vous !
 3460	6780		Rayez tous les animaux de votre liste d'explorateurs et gagnez un prix spécial !
-6780	11660		Ouaïs ! Regarder! Il y a un Penny le paon qui se pavane ! Vérifiez !
+6780	11660		Ouaïs ! Regardez ! Il y a un Penny le paon qui se pavane ! Vérifiez !
 11660	15740		Et voilà Allie l'alligator qui ronge son dîner de poulet !
 15740	19020		Vérifiez ! Mais oh-oh ! Où est Bella le Bengale ?
 19020	20660		Euh, elle n'est pas dans son enclos.
@@ -16009,7 +16009,7 @@
 1860	4700		Prendre de la drogue dans la salle de bain,
 5980	8820		lécher la sueur d'un étranger,
 9500	12220		regarde le levier du soleil,
-12220	14300		répéter.
+12220	14300		répétez.
 14300	18530		C'est votre fête sans fin sur Stockyard FM.
 @1577	ident	radio_stockyard_fm	540	1e5fc4a5,688eab42,fe5fc4a5		Stockyard FM, numéro d'identification, 1e5fc4a5
 2180	6420		La seule station qui vous fait bouger.
@@ -16331,7 +16331,7 @@
 3420	5780	Yuja	et cette femme n'arrêtait pas de tousser dans le public.
 5780	9260	Yuja	Tellement ennuyeux. Il s'avère qu'elle essayait d'attirer mon attention.
 9260	13740	Yuja	Il y avait un morceau de chewing-gum sur un de mes talons hauts et elle voulait le récupérer.
-13740	16540	Yuja	Euh. Je dois aimer Vice City.
+13740	16540	Yuja	Beurk. Je dois aimer Vice City.
 16540	19120	Yuja	Et vous devez aimer Symphony FM.
 @1665	banter	radio_symphony_fm	719	16406f9d	Yuja=0	Symphonie FM, dj_banter, 16406f9d
 100	4260	Yuja	La bonne musique à des canapés. C'est presque comme un croissant.
@@ -16864,7 +16864,7 @@
 45300	46940	Tom	Mon mon truc.
 46940	51620	Tom	Euh, elle a dit qu'elle avait dit qu'il semblait que je ne devrais pas
 51620	54326	Tom	Je n'arrive pas à croire que je te dis ça.
-54326	57740	Dr. Nita	Poutain. J'aime que tu appelles ta bite un truc.
+54326	57740	Dr. Nita	Putain. J'aime que tu appelles ta bite un truc.
 57740	59780	Dr. Nita	De plus, personne ne vous oblige à faire cela.
 59780	64380	Tom	Elle a dit que ma bouchée ressemblait à un hot-dog enfoncé dans un ballon dégonflé.
 64380	69540	Dr. Nita	Wow, c'est une femme avec de l'imagination.
@@ -16980,7 +16980,7 @@
 61000	66680	Dr. Nita	C’est ce dont beaucoup d’entre vous parlez à propos de leur peur : que vous transpiriez trop.
 66680	69400	Dr. Nita	Eh bien, tout cela n’est tout simplement pas vrai.
 69400	75320	Dr. Nita	Mon gars en sueur qui travaillait dans les mines produisait plus d'eau que je n'aurais jamais cru possible pour un
-75320	76160	Dr. Nita	homme.
+75320	76160	Dr. Nita	mec.
 76160	80520	Dr. Nita	Vous entendez dire que les humains sont constitués à 90 % d’eau et c’est difficile à visualiser.
 80520	83720	Dr. Nita	Non, non, non, non, pas pour moi, plus maintenant.
 83720	86500	Dr. Nita	C'est fou, c'est dangereux.
@@ -17124,7 +17124,7 @@
 69460	73820	Bobbi	Eh bien, on peut évidemment commencer par le haut chez Pello's Pet Shop.
 73820	75860		Oh ouais.
 75860	77700	Dr. Nita	C'était la première fois que nous nous rencontrions, non ?
-77700	81820	Bobbi	C'est vrai. J'avais besoin de quelques caméléons pour une partie de ma routine de strip-tease,
+77700	81820	Bobbi	C'est ça. J'avais besoin de quelques caméléons pour une partie de ma routine de strip-tease,
 81820	86420	Bobbi	mais quand j'ai attrapé le plus chaud, ta main était déjà dessus.
 86420	92260	Dr. Nita	Habituellement, quand je suis dans une situation où quelqu'un essaie d'attraper le même caméléon que moi,
 92260	95060	Dr. Nita	Je suis vraiment en colère. Mais tu étais si sexy.
@@ -17237,7 +17237,7 @@
 200600	202680		Oh mon Dieu.
 202680	206000	Maria	Oui, mais c'est pire. Se puso peor la cosa.
 206000	207760	Dr. Nita	Je sais que c'est impossible.
-207760	210400	Maria	Commentaire ? Il est mort.
+207760	210400	Maria	Comment ? Il est mort.
 210400	213480	Dr. Nita	D'accord, c'est pire. D'accord, vous vous moquez de moi ?
 213480	214640	Maria	C'était pire.
 214640	219400	Maria	La seule personne qui savait que c'était moi était un forain, mais tu sais,
@@ -17254,14 +17254,14 @@
 260740	261660	Dr. Nita	Tu sais ?
 261660	267020	Dr. Nita	Écoute, Maria, je préférerais penser qu'il était déjà sur le point de mourir de toute façon parce que tu
 267020	270020	Dr. Nita	vous savez, il ne vous reste plus si longtemps.
-270020	275420	Dr. Nita	Euh-huh. Mais si vous voulez penser que c'est là le pouvoir de votre
+270020	275420	Dr. Nita	Mm-hmm. Mais si vous voulez penser que c'est là le pouvoir de votre
 275420	277920	Dr. Nita	BJ. Quelques secrets
 277920	283720	Dr. Nita	peut être emporté dans la tombe, surtout si le chemin n'est pas très long.
 283720	286240	Maria	Je ressens juste beaucoup de culpabilité.
 286240	290560		Je suppose, tu sais, je me siento mal, me da pena.
 290560	295520	Dr. Nita	La culpabilité ? Pourquoi ? Vous demandez à n’importe quel homme dans le monde comment veut-il mourir ?
 295520	299560	Dr. Nita	Ils diront probablement qu'ils veulent mourir en se faisant baiser sur une grande roue.
-299560	301849	Maria	Vous avez une raison, je suppose que vous avez une raison. Voir?
+299560	301849	Maria	Vous avez une raison, je suppose que vous avez une raison. Vous voyez ?
 301849	306200	Dr. Nita	Et encore une fois, je ne peux pas recommander de ne pas en parler assez à sa famille.
 306200	308840	Dr. Nita	Mais ils devraient plutôt vous remercier.
 308840	311320	Dr. Nita	Vous l'avez envoyé dans l'au-delà avec style.
@@ -17450,7 +17450,7 @@
 241620	244620	Jasmine	Aucun de ceux-ci n'est historiquement exact par rapport au sandwich à la baise de mes rêves.
 244620	245460	Dr. Nita	Non, non, non.
 245460	251140	Dr. Nita	Tu te plains de cet homme qui essaie d'être un putain de sandwich pour toi.
-251140	254460	Dr. Nita	Qu'est-ce que c'est ? Arrête de te plaindre, ma fille.
+251140	254460	Dr. Nita	C'est quoi ce bordel ? Arrête de te plaindre, ma fille.
 254460	258140	Dr. Nita	La plupart des femmes aimeraient que leurs hommes sachent comment les rabaisser.
 258140	264100	Dr. Nita	Et vous devriez célébrer le fait que votre homme est prêt à se ridiculiser comme une bande de
 264100	266260	Dr. Nita	des glucides pour votre plaisir.
@@ -17704,7 +17704,7 @@
 315980	320180	Enrique	Mes pouvoirs augmentent maintenant.
 320180	325180	Enrique	J'essaie de me connecter au royaume des esprits.
 325180	327400	Enrique	Oh, tant de visions...
-327400	330480		¡Oui ! Enrique, ça va ?
+327400	330480		Hé ! Enrique, ça va ?
 330480	334680	Enrique	Que se passe-t-il ? Oh, oh, oh, Lenore, Lenore, c'est... c'est toi ?
 334680	337960	Enrique	Oh, oh, mon Dieu, je ne sais pas, je ne sais pas si je peux y arriver
 337960	342400	Enrique	sans—sans vos... encouragements !
@@ -17785,7 +17785,7 @@
 563700	566100		un rendez-vous sexuel par téléphone avec une femme spirituelle ?
 566100	570820	Enrique	Oh, eh bien, tu sais, mon interlocuteur, je n'ai jamais fait ça, mais tu m'as fait réfléchir.
 570820	574640	Enrique	Je vais peut-être élaborer un petit plan d'affaires pendant notre pause publicitaire et je vous répondrai.
-574640	576240	Enrique	Bon sang ouais !
+574640	576240	Enrique	Putain, ouais !
 576240	578640		Enrique! Nous pouvons toujours compter sur vous !
 578640	583280	Enrique	Lenore, Billy, merci pour votre temps et bonne chance à vous deux pour l'avenir.
 583280	587440	Enrique	Mais bien sûr, je sais déjà à quoi ressemblera l’avenir, et nous reviendrons tout de suite.
@@ -17815,7 +17815,7 @@
 59066	62560	Enrique	Alors laissez-moi jeter un œil au vortex céleste de votre dilemme.
 62560	63566		Super, merci.
 63566	68240	Enrique	D'accord, d'accord, je—je vois, je vois, je vois quelque chose de tellement plus sombre.
-68240	72200	Caller	Euh-huh. Oh, désolé, ouais, non, euh, je ne pense pas que nous puissions plus nous en sortir avec le profilage racial, monsieur.
+68240	72200	Caller	Mm-hmm. Oh, désolé, ouais, non, euh, je ne pense pas que nous puissions plus nous en sortir avec le profilage racial, monsieur.
 72200	74080	Caller	Ils nous ont fait arrêter de faire ça, alors oui.
 74080	76520	Enrique	Non, pas la personne, espèce d'idiot !
 76520	77600	Enrique	La voiture !
@@ -18635,7 +18635,7 @@
 179000	182270	Tish	Attendez. 2 000 $ juste pour regarder une conversation ?
 182270	183590	Tish	J'adore l'agitation.
 183590	186980	Tish	Hé, si vous m'interrompez, je peux vous envoyer quelques chats à regarder.
-186980	188380	Dr. Nita	C'est vrai.
+186980	188380	Dr. Nita	C'est ça.
 188980	194260	Dr. Nita	Après consultation, le montant de l'intervention chirurgicale peut aller de 5 à 10 000 selon personnalisation,
 194260	196260	Dr. Nita	n'y en a-t-il pas dans une large mesure.
 196260	197460	Tish	Vous feriez mieux de personnaliser.
@@ -18830,7 +18830,7 @@
 423140	424580	Tish	Peut-être qu'on devrait juste garder ça professionnel.
 424580	428380	Jonathan	Peut-être. Ou peut-être que tu devrais essayer.
 428380	430580	Jonathan	Cela peut vous faire vivre mille ans de plus.
-430580	431980	Jonathan	Bon a chanté.
+430580	431980	Jonathan	Bon sang.
 431980	434540	Tish	Tu sais, je sais que je devrais me moquer de toi,
 434540	437973	Tish	mais Tish a un faible pour une maman riche avec une voix sexy. Allons-y!
 437973	439789	Tish	Et apparemment deux sacs de balle. Ouais.
@@ -18884,7 +18884,7 @@
 126460	130020	Destiny	Oui, tous les signes indiquent que c'est mauvais.
 130020	131620	Destiny	C'est vraiment mauvais.
 131620	136420	Destiny	Comme si même un idiot avait essayé de glisser de l'argent d'un jeu de société dans mon string.
-136420	138670	Tish	Poutain ? Quand l’as-tu remarqué ?
+136420	138670	Tish	Putain ? Quand l’as-tu remarqué ?
 138670	141380	Destiny	Immédiatement. C'était rose.
 141380	142940	Destiny	Et fait de papier de construction.
 142940	145180	Destiny	Ce n’était même pas un jeu officiel.
@@ -18921,7 +18921,7 @@
 232080	234080	Tish	Fille, nous sommes au micro.
 234080	237340	Destiny	Ce n'était pas exprès. Il y a une crise cardiaque.
 237340	239180	Destiny	Ah. Merde.
-239180	241780		Peu importe. Tu es bon. Ouais, j'étais un peu triste.
+239180	241780		Peu importe. Ça va. Ouais, j'étais un peu triste.
 241780	246220	Destiny	Hum, mais aussi, putain, je suis incroyable dans cette danse nue.
 246220	249112	Destiny	Il est mort en faisant ce qu'il aimait, en regardant mon cul rebondir
 249112	252060	Destiny	et ignorant ses vraies responsabilités dans la vie et sa femme.
@@ -18999,7 +18999,7 @@
 17980	21180	Tish	Le titre de ce soir : Un investisseur autoproclamé en objets de collection,
 21180	25820	Tish	ça veut dire qu'un nerd qui collectionne les cartes, vous tous, aurait perdu sa petite amie, son appartement,
 25820	30020	Tish	et près de 3 millions de dollars après avoir investi dans des cartes d'anime stupides.
-30020	32660	Tish	Bon chanté ? 3 millions de dollars, dites-vous ?
+30020	32660	Tish	Bon sang ? 3 millions de dollars, dites-vous ?
 32660	34300	Tish	Hmm, pourquoi-je commencer à griffonner ?
 34300	36260	Tish	Je crois que j'ai un carnet de croquis quelque part par ici.
 36260	39300	Tish	Il n'y a pas de quoi jeter quelques nichons sur ce paysage sur lequel je travaille.
@@ -19021,7 +19021,7 @@
 81120	85720	Vanessa	Ce type a rencontré sa petite amie au coffre-fort et lui a dit qu'il était un investisseur dans les objets de collection.
 85720	89760	Tish	l'espace. Je suis désolé, peut-être que c'est juste parce que j'en sais trop à ce stade de ma vie,
 89760	93840	Tish	mais en entendant cela, ma conversation s'est fermée plus rapidement que le navigateur d'un adolescent lorsque son
-93840	94840	Tish	maman entre. Ouais !
+93840	94840	Tish	maman entre. Hé !
 94840	97620	Vanessa	Supprimez cet historique !
 97620	101020	Tish	Mais pour de vrai, si je découvre que mon homme collectionnait des cartes d'anime,
 101020	103300	Tish	Je rentrais immédiatement à la maison et je scotchais mon vagin avec du ruban adhésif.
@@ -19067,7 +19067,7 @@
 211980	213540	Tish	D'accord, d'accord, d'accord.
 213540	218380	Tish	L'homme préhistorique qui fut le premier à dessiner sur les parois d'une grotte a probablement été moqué de la même manière que moi.
 218380	219580	Tish	suis.
-218771	222220	Vanessa	Qu'est-ce que c'est ? Je veux dire, tu t'attendais à quelque chose de normal ?
+218771	222220	Vanessa	C'est quoi ce bordel ? Je veux dire, tu t'attendais à quelque chose de normal ?
 222220	225540	Tish	L’Amérique a rebondi après tant d’adversités différentes.
 225540	228980	Tish	Il en sera de même pour le marché des cartes à collectionner.
 228980	231420	Tish	C'est la merde la plus délirante que j'ai jamais lue.
@@ -19195,7 +19195,7 @@
 270020	273020	Kendra	Oh, nos clients rapportent d'excellents résultats.
 273020	273980	Tish	Fille, ils m'appellent.
 273980	277100	Tish	Et qui a besoin de tests lorsque les résultats parlent d’eux-mêmes ?
-277100	277920	Kendra	Bon sang ouais.
+277100	277920	Kendra	Putain, ouais.
 277920	283440	Kendra	Eh bien, je dois indiquer qu'il y a eu des rapports selon lesquels certains utilisateurs auraient un pénis sévère.
 283440	284458	Kendra	pellicules.
 284458	287480	Tish	Oh, allez. Un pénis à des pellicules.
@@ -19372,7 +19372,7 @@
 223660	228820	Tish	Et avant que vous ne soyez tous angoissés par mes DM, rappelez-vous, si les hommes peuvent optimiser leur corps,
 228820	232900	Tish	suivez leurs macros et investir dans des paquets de testostérone, puis nous, les salopes...
 232900	236260	Tish	Nous pouvons faire ce que nous voulons. Quoi qu'il en soit, c'est She Got Assets.
-236260	239980	Tish	Sécurisez le sac. Il! Gagnez cet argent, de l'argent, faites-moi de l'argent, de l'argent, de l'argent.
+236260	239980	Tish	Sécurisez le sac. Hé ! Gagnez cet argent, de l'argent, faites-moi de l'argent, de l'argent, de l'argent.
 239980	243460		Je fais mon truc, je travaille cet argent, cet argent, cet argent.
 @1784	talk	radio_the_wipe	19794	0d6a1d12,3f559a47	Tish=0;Gladys=3	Elle a des atouts_4, 1
 60	900	Tish	Quoi de neuf ?
@@ -20107,7 +20107,7 @@
 7260	11060	Charlamagne	Et tu écoutes Early AF Radio et mec, tu sais ce que je dis toujours,
 11060	13660	Charlamagne	les gens les plus fous d'Amérique viennent de Liberty City et de Leonida,
 13660	16140	Charlamagne	mais le gouverneur de Leonida est sur écoute.
-16140	19711	Charlamagne	Homme. Je lisais traduit aux informations qu'une défense
+16140	19711	Charlamagne	Mec. Je lisais traduit aux informations qu'une défense
 19711	23220	Charlamagne	L'équipe a fait valoir qu'un mec ne devrait pas être condamné à la peine de mort.
 23220	26740	Charlamagne	Ils voulaient le garder en vie pour le travail en prison.
 26740	28780	Charlamagne	Juste pour servir à manger à la cafétéria ?
@@ -20357,7 +20357,7 @@
 74200	76640	Ivy	Il aide la communauté, d'accord ?
 76640	78280	Ivy	C'est comme un héros du quartier.
 78280	82360	Charlamagne	Les voleurs et les petits trafiquants de drogue font de vous un héros de nos jours ?
-82360	85160	Charlamagne	Qu'est-ce que c'est ? Je veux dire... Nous préservons la culture.
+82360	85160	Charlamagne	C'est quoi ce bordel ? Je veux dire... Nous préservons la culture.
 85160	87950	Charlamagne	Jésus-Christ, homme. Euh...
 87950	91710	Charlamagne	Ouais, je veux dire, j'ai entendu dire qu'il avait conçu ces paniers lui-même,
 91710	94030	Charlamagne	ce qui ne me donne pas beaucoup d'espoir. Maintenant, je sais pourquoi ils jettent des déchets.
@@ -20743,7 +20743,7 @@
 43990	47140	Charlamagne	S'il vous plaît, ne me demandez jamais d'y aller. Je suis né en 1978.
 47140	48700	Charlamagne	Oncle Joy regarde de loin.
 48700	51660	Charlamagne	Je traite le club de la même manière que les Blancs traitent les safaris.
-53860	55620	Charlamagne	Bon a chanté. Éclairez-moi ainsi que les auditeurs.
+53860	55620	Charlamagne	Bon sang. Éclairez-moi ainsi que les auditeurs.
 55620	58380	Charlamagne	VYB est de retour, alors qu'avons-nous manqué exactement ?
 58380	63300	Ivy	Euh, on pourrait dire des photos de Cazafortunas sur les seins d'une des hôtesses.
 63300	64700	Charlamagne	Je suis un homme marié et heureux.
@@ -21096,7 +21096,7 @@
 108480	112040	Charlamagne	vous allez dire que votre réaction naturelle devrait être l'auto-préservation.
 112040	113560	Charlamagne	Tu devrais vouloir arrêter.
 113560	118120	Charlamagne	Mais continuer à s'étouffer soi-même, c'est là un véritable être humain engagé,
-118120	119320	Charlamagne	homme.
+118120	119320	Charlamagne	mec.
 118424	121440	Ivy	Ouais, il voulait y aller. Et tu sais quoi ?
 121440	123680	Ivy	Vous savez à quelle porte vous allez frapper.
 123680	129600	Charlamagne	Ouais. Je trouve que c'est triste, mec, parce qu'une personne comme ça avec ce genre de conviction
@@ -21457,7 +21457,7 @@
 113600	115480	Ivy	Pourquoi est-ce amusant ?
 115480	120520	Ivy	Peut-être qu'elle fantasme sur Liquid Wilson, vous savez, en train de forniquer.
 120520	122480	Charlamagne	Mais que se passe-t-il si c'est deux pouces mais que c'est lourd ?
-122480	127800	Ivy	Genre… C'est impossible qu'une bite de deux pouces soit lourde.
+122480	127800	Ivy	Genre... C'est impossible qu'une bite de deux pouces soit lourde.
 127800	129320	Ivy	Il n'y a pas de maths, les maths ne sont pas des maths.
 129320	131600	Charlamagne	Vous savez, je ne veux même plus avoir cette conversation.
 131600	133460	Charlamagne	C'est la première radio AF.
@@ -21622,7 +21622,7 @@
 8820	12060		Laissez le haut reculer et vibrez un peu.
 @2000	ident	radio_vcrr	341	05b4c333,45b4c333,5888e0e5		Vice City Rap Radio, identifiant, 05b4c333
 500	3940		VC double R joue les chansons que vous devez entendre.
-3940	5700		Je t'ai eu.
+3940	5700		Je te tiens.
 @2001	ident	radio_vcrr	609	12949cf3,25267a1d,32949cf3		Vice City Rap Radio, identifiant, 12949cf3
 1020	5220		Jit, tu as du mouvement ? Je dirige les choses.
 5220	7900		Nous sommes en mouvement comme la lotion format voyage.
@@ -21728,7 +21728,7 @@
 @2026	banter	radio_vcrr	758	1f50c516		Vice City Rap Radio, dj_banter, 1f50c516
 380	4100		Ugh, pourquoi ce négro m'envoie des SMS avec des chansons qu'il veut entendre ?
 4100	6620		Je n'accepte pas les demandes Afro, mon gars.
-6620	10020		J'ai eu ça. DJ Stevie J, frappe-le avec cette chanson.
+6620	10020		Je m'en occupe. DJ Stevie J, frappe-le avec cette chanson.
 10020	11380		C'est tout ce que tu avais à dire, Jay ?
 11380	15160		C'est votre fille préférée, DJ JT sur Vice City Rap Radio.
 @2027	banter	radio_vcrr	632	1892f799		Vice City Rap Radio, dj_banter, 1892f799
@@ -21739,7 +21739,7 @@
 @2028	banter	radio_vcrr	1217	02de0c31		Vice City Rap Radio, dj_banter, 02de0c31
 380	3660		S'il vous plaît, n'appelez pas ici pour me demander de jouer à la merde.
 3660	6820		Je vais te le dire d'emblée. La réponse n’est pas.
-6820	10060		Bon chanté, non. J’en ai assez avec ma propre liste.
+6820	10060		Bon sang, non. J’en ai assez avec ma propre liste.
 10060	11180		Détends-toi bébé.
 11180	16260		Concentrez-vous sur votre journée et laissez-moi et DJ Stevie J nous nous inquiétons de ce qui se passe ici.
 16260	18900		Hé, Jay, nous avons ça. Nous avons ceci.
@@ -21752,7 +21752,7 @@
 13180	15180		Parle de cette merde, Jay.
 16140	18580		Vous ne pouvez pas dépendre de personne pour autant.
 18580	22500		Pas même un nègro riche sur un cheval à la peau claire qui vient ramasser une chienne.
-22500	25380		Condamneur. J'ai ma propre écurie, bébé.
+22500	25380		Merde. J'ai ma propre écurie, bébé.
 25380	30640		C'est ta copine, DJ JT, qui fait les choses en grand sur Vice City Rap Radio.
 @2030	banter	radio_vcrr	1262	068b9029		Vice City Rap Radio, dj_banter, 068b9029
 700	2820		Vous savez tous que j'aime la mode et la musique.
@@ -22848,7 +22848,7 @@
 9180	12500	Richard Bastion	Mais malheureusement, le cauchemar américain l’est aussi.
 12500	15140	Richard Bastion	C'est l'élite obscure qui contrôle les médias,
 15140	18780	Richard Bastion	se plaindre constamment que le problème économique est le 1 pour cent.
-18780	22820	Richard Bastion	Ouais, c'est vrai. Les milliardaires traversent-ils nos frontières pour nettoyer les toilettes ?
+18780	22820	Richard Bastion	Ouais, c'est ça. Les milliardaires traversent-ils nos frontières pour nettoyer les toilettes ?
 22820	27180	Richard Bastion	Je ne pense pas. Le cauchemar américain est d’oublier d’où nous venons.
 27180	33380	Richard Bastion	Nous sommes une nation de simples agriculteurs qui exploitent les terres appartenant à de aimables conglomérats agricoles.
 33380	38380	Richard Bastion	Nous sommes des cols bleus qui aident les industriels honnêtes à grandir et à écraser tous les perdants.
@@ -23109,7 +23109,7 @@
 197540	199740	Richard Bastion	à l'arrière, notamment les majordomes.
 199740	203980	Richard Bastion	Et quand nous rions de leurs terribles dents et nous étouffons avec leur nourriture non comestible,
 203980	206340	Richard Bastion	ils vont nous surprendre. Mais ils ne nous aurons pas.
-206340	207380	Richard Bastion	Pas de question.
+206340	207380	Richard Bastion	Pas question.
 207380	210740	Richard Bastion	Non. Ils ont peut-être leur morsure tachetée, mais l'Amérique a ses énormes couilles.
 210740	211100	Bryce	Exactement.
 211100	215540	Bryce	Et il est temps que nous retirons l'Amérique des femmes radicales et de leurs jouets de soutien émotionnel.
@@ -23176,7 +23176,7 @@
 379980	382260	Richard Bastion	Donc, tu sais, chaque fois que j'ai un invité...
 382260	386460	Richard Bastion	J'aime faire un jeu dans lequel je leur fais répondre aux rumeurs sur Internet concernant leur vie.
 386460	387460	Richard Bastion	Êtes-vous partant pour ça, Bryce ?
-387460	389220	Bryce	Bon sang ouais. Je suis tout au sujet des faits.
+387460	389220	Bryce	Putain, ouais. Je suis tout au sujet des faits.
 389220	391060	Richard Bastion	Frappez-moi. OK, commençons par un doozy.
 391060	394460	Richard Bastion	Celui-ci dit que vos premiers souvenirs incluent le fait que votre mère soit divertissante.
 394460	399500	Richard Bastion	son amie spéciale Lisa tous les soirs, et ils t'ont fait dormir sur le toit de la caravane de ta mère.
@@ -23290,11 +23290,11 @@
 95900	97940	Richard Bastion	Je vais vous dire précisément ce qu'ils ont fait.
 97940	100660	Richard Bastion	Frapper des cocottes et des poêles ensemble pour effrayer les oiseaux.
 100660	102940	Richard Bastion	C'est ce qu'ils faisaient. Mais maintenant, ils ont rattrapé leur retard.
-102940	104740		Commentaire ? Commentaire?
+102940	104740		Comment ? Comment ?
 104740	106900	Richard Bastion	Parce qu'ils n'ont pas peur d'une dure journée de travail.
 106900	109620	Richard Bastion	Parce qu'ils travaillent dur avec leurs enfants pour fabriquer toute la merde qu'on achète.
 109620	113460	Richard Bastion	Mais maintenant, ils veulent que nous couchions avec leurs robots et que nous effrayions les oiseaux pour eux.
-113460	117340	Richard Bastion	Pas de question. Pas sous ma surveillance, espèce de communistes impies.
+113460	117340	Richard Bastion	Pas question. Pas sous ma surveillance, espèce de communistes impies.
 @2202	talk	radio_wktt	3653	18403e47,3472d125,58403e47	Richard Bastion=0	Le spectacle Richard Bastion_2, 7
 20	4300	Richard Bastion	Et lors de cet appel aux armes, il est temps de faire ses valises et de se lancer dans de nouvelles batailles.
 4300	6780	Richard Bastion	Nous avons jeté un regard au cœur du passé de l’Amérique.
@@ -24115,7 +24115,7 @@
 @3024	banter	radio_afrobank_fm	476			Afrobank FM, dj_tod_evening_02
 60	2140		Détendez-vous, détendez-vous.
 2140	6380		Laissez le soleil se coucher pour que la nuit prenne le dessus.
-6380	9520		Oubliez tous vos ennuis. Ils seront là demain. Tu me sens ?
+6380	9520		Oubliez tous vos ennuis. Ils seront là demain. Tu vois ce que je veux dire ?
 @3025	banter	radio_afrobank_fm	403			Afrobank FM, dj_to_news_05
 20	5100		Yo, vous connaissez vraiment ces journalistes ici, juste des informateurs en costume.
 5100	8060		Écoutez cette nouvelle de Weazel et nous la rapporterons.
@@ -24279,7 +24279,7 @@
 60	2260		Yo, ce téléphone continue de sonner sans arrêt.
 2260	5380		Que se passe-t-il ? Ah, ce téléphone est pour nos auditeurs.
 5380	7380		Oh, devrions-nous accepter certaines demandes ?
-7380	10940		Des demandes ? Bon chanté non ! À quoi ressemble-nous ?
+7380	10940		Des demandes ? Putain, non ! À quoi ressemble-nous ?
 10940	13140		Gardez ça pour l'homme qui ne sait pas ce qu'ils font.
 @3078	banter	radio_afrobank_fm	711			Afrobank FM, dj_outro_17
 220	3420		Wow, c'est quoi ce mouvement ?
@@ -25280,7 +25280,7 @@
 12780	14940		En fait, tu es plutôt méchant, mon frère.
 @3367	banter	radio_circoloco	444			Circoloco Records Radio, dj_weather_good_07
 20	1780		Ouais, je transpire à fond dans ce studio.
-1780	3700		Putain ça. Je fais la paix. Je vais à la plage.
+1780	3700		J'en ai marre. Je fais la paix. Je vais à la plage.
 3700	6300		Antonio va vous divertir avec une discothèque Italo.
 6300	8880		Ciao ! N'oublie pas la crème, mon frère.
 @3368	banter	radio_circoloco	769			Circoloco Records Radio, dj_outro_09
@@ -25459,7 +25459,7 @@
 12860	15860		Mais je te vois toujours avec ces gars du hip hop dans les coulisses.
 15860	18660		Tu ne gémis pas alors ? Non, pas possible, mon frère.
 @3406	banter	radio_circoloco	361			Circoloco Records Radio, dj_weather_good_02
-100	1260		Bon chanté !
+100	1260		Bon sang !
 1260	5180		Il fait plus chaud que Camila Fuentes faisant des squats au pistolet sur l'équateur !
 5180	7220		Portez du SPF, garçons et filles.
 @3407	banter	radio_circoloco	553			Circoloco Records Radio, dj_tod_evening_03
@@ -26319,7 +26319,7 @@
 @3636	banter	radio_dirty_south_classics	386			Dirty South Classiques, dj_tod_afternoon_03
 60	2540		Bonjour les gens. J'en ai marre de dire ces conneries.
 2540	4540		J'ai dit cette merde tellement de fois dans cette émission.
-4540	7720		Poutain cette merde. Bon après-midi.
+4540	7720		Putain cette merde. Bon après-midi.
 @3637	banter	radio_dirty_south_classics	233			Dirty South Classiques, dj_tod_morning_02
 20	3740		Haut de la matinée Vice City. C'est ton homme Trick Daddy Dollars.
 3740	4660		De l'argent neuf.
@@ -27036,7 +27036,7 @@
 0	2340		Nous devons recommencer à faire de la musique comme celle-ci.
 2340	5080		Je ne peux pas le rater avec cette chaleur. C'est ton truc d'homme.
 @3874	banter	radio_dirty_south_classics	290			Dirty South Classiques, dj_weather_bad_02
-140	4420		Putain ça. Je jure que nous avons eu l'un des pires temps pluvieux au monde.
+140	4420		Et puis merde. Je jure que nous avons eu l'un des pires temps pluvieux au monde.
 4420	5800		Soyez prudent, mec.
 @3875	banter	radio_dirty_south_classics	135			Dirty South Classiques, dj_intro_bling_bling_06
 0	2700		C'est ton garçon BG avec Bling Bling.
@@ -27889,7 +27889,7 @@
 @4150	banter	radio_flash_fm	306			Flash FM, dj_intro_02
 60	2900		Hé, hé, où sont mes papas méchants ?
 2900	4540		D'accord, ils sont silencieux aujourd'hui.
-4540	6120		Alors réveille-toi, putain. C'est bien.
+4540	6120		Alors réveille-toi, putain. C'est bon.
 @4151	banter	radio_flash_fm	396			Flash FM, dj_tod_après-midi_02
 140	4020		Si vous n'avez pas encore entendu vos favoris, ne vous inquiétez pas, ils sont en route.
 4020	7920		Faites confiance à la tension. On a tout l'après-midi, ma fille.
@@ -28766,7 +28766,7 @@
 8100	11540		Et j'aimerais avoir cent acres pour vous donner une réponse légitime.
 11540	13480		Tire, tire, toi et moi tous les deux.
 @4441	banter	radio_honey_fm	710			Chérie FM, dj_weather_good_06
-60	1700		Courtisan !
+60	1700		Wouh !
 1700	4820		Il fait incroyablement chaud et beau ici aujourd'hui.
 4820	8620		Ça donne juste envie de faire quelque chose que tu n'as jamais fait auparavant.
 8620	10380		Qui veut faire du saut à l'élastique ?
@@ -28888,7 +28888,7 @@
 180	3700		Yo, les années 90 ont vraiment été l’âge d’or.
 3700	7100		Cela a atteint un sommet en termes d'individualité et de style.
 7100	11980		La mode était indéniablement à son apogée dans le jeu musical aussi.
-11980	15540		Ils portaient des salopettes ressemblant à des petits bébés. Condamner.
+11980	15540		Ils portaient des salopettes ressemblant à des petits bébés. Merde.
 @4475	banter	radio_honey_fm	684			Chérie FM, dj_to_news_08
 100	4100		Très bien, nous devons vous lancer des Weazel News.
 4100	8860		OK, quelqu'un a dit que c'était un camion de pompiers en feu l'autre jour. Le bloc est chaud ! Ha-ha ! Ouais!
@@ -28975,7 +28975,7 @@
 3100	5580		Trouvez un bobo, établissez une connexion.
 5580	8140		Oui, éteignez ces téléphones.
 8140	12100		Snapmatic ne va nulle part ce soir.
-12100	14160		Et nous non plus. Courtiser.
+12100	14160		Et nous non plus. Wouh.
 @4501	banter	radio_honey_fm	200			Chérie FM, dj_outro_buy_u_a_drank_01
 20	4000		Et c'était Buy U a Drank de T-Pain avec Yung Joc.
 @4502	banter	radio_honey_fm	724			Chérie FM, dj_intro_28
@@ -29656,7 +29656,7 @@
 @4687	banter	radio_honey_fm	766			Chérie FM, dj_outro_your_sweetness_is_my_weakness_01
 60	5380		C'était Barry White avec Your Sweetness Is My Weakness.
 5380	9660		Je dois penser qu'il parle.
-9660	11980		Chatte.
+9660	11980		Poule mouillée.
 11980	15320		Cette voix était unique en son genre.
 @4688	banter	radio_honey_fm	157			Chérie FM, dj_intro_vision_of_love_02
 220	3140		Voici Vision de l'amour de Mariah Carey.
@@ -30827,7 +30827,7 @@
 @4948	banter	radio_leonida_jazz_radio	784			Leonida Jazz Radio, dj_intro_15
 100	5260		Eh bien, vous savez, une chose que j'apprécie, c'est de ne pas avoir de chansons avec beaucoup de voix,
 5260	6820		et c'est certainement la vérité.
-6820	7820		Bon sang ouais.
+6820	7820		Putain, ouais.
 7820	11700		Cela nous laisse la possibilité de parler autant que nous le souhaitons sans interruption.
 11700	15680		Vous écoutez Leonida Jazz Radio. Mm-hmm.
 @4949	banter	radio_leonida_jazz_radio	303			Léonida Jazz Radio, dj_intro_maputo_03
@@ -31141,7 +31141,7 @@
 7860	10940		Continuez à influencer la prochaine génération de grandeur.
 10940	14060		Et pour vous tous, prenez cet instrument qui vous inspire
 14060	19100		ou réparez celui que vous avez plaqué contre le mur alors que vous étiez si frustré.
-19100	20420		Bon a chanté.
+19100	20420		Bon sang.
 20420	21880		Dis-leur que c'est Randy qui t'envoie.
 @5040	banter	radio_leonida_jazz_radio	762			Léonida Jazz Radio, dj_intro_20
 60	4340		Hé, écoutez tout si vous êtes en train de naviguer à Port Gellhorn,
@@ -31245,7 +31245,7 @@
 60	1700		Merde, je devais jouer à celui-là.
 @5074	banter	radio_leonida_jazz_radio	267			Leonida Jazz Radio, dj_weather_good_10
 0	2020		Mon garçon, quelle belle journée.
-2020	5340		On ne peut pas battre ce temps avec un matraque. Condamner.
+2020	5340		On ne peut pas battre ce temps avec un matraque. Merde.
 @5075	banter	radio_leonida_jazz_radio	129			Léonida Jazz Radio, dj_outro_breaking_point_03
 20	2580		C'était David Sanborn, Breaking Point.
 @5076	banter	radio_leonida_jazz_radio	231			Leonida Jazz Radio, dj_intro_time_limit_03
@@ -31422,7 +31422,7 @@
 7460	10140		Continuons. Hé, hé. Je dois en faire plus.
 10140	12300		Hé, Randy, Randy, ne me tente pas là.
 12300	14860		Ne me tente pas là. Je suis ravi d'entendre ce que vous avez en magasin.
-14860	17060		Je vais donc vous laisser effectuer la prochaine transition. Vous l'avez.
+14860	17060		Je vais donc vous laisser effectuer la prochaine transition. D'accord.
 @5126	banter	radio_leonida_jazz_radio	360			Léonida Jazz Radio, dj_intro_04
 60	1940		Je m'appelle Yussef Dayes.
 1940	3620		Voici une autre de mes pièces.
@@ -31802,7 +31802,7 @@
 60	5100		Vous savez, nous jouions toujours des concerts à Vice City dans les années 70 dans des clubs de Little Cuba à
 5100	7220		plage océan à tequesta.
 7220	13300		Mais ces promoteurs, mon garçon, quand il était temps de payer… Eran como magos, comme des magiciens. Vraiment?
-13300	17020		Pourquoi ? Courtiser! Ils disparaissent. Pouf !
+13300	17020		Pourquoi ? Wouh ! Ils disparaissent. Pouf !
 @5221	banter	radio_la_ola	389			Radio La Ola, dj_intro_12
 60	4980		On dit que la musique cubaine est le mélange parfait de rythmes africains et espagnols.
 4980	7780		Un peu d'ici et un peu de là.
@@ -32098,7 +32098,7 @@
 8820	12780		Ouais, j'ai remarqué. Tout cela ne vous paraît pas un peu jeune ?
 12780	16380		Déjame décirte algo. Il n'est jamais trop tard pour agir comme vous le ressentez.
 16380	19740		Jeune, jeune, jeune !
-19740	22180		Ouais ! Oh mon Dieu, bébé, ça va ?
+19740	22180		Hé ! Oh mon Dieu, bébé, ça va ?
 22180	25840		Oh, mon dos. Appelle le docteur Beat.
 @5288	banter	radio_la_ola	440			Radio La Ola, dj_intro_la_cartera_01
 100	3780		Le prochain morceau est La Cartera de l'Orquesta Harlow,
@@ -32895,7 +32895,7 @@
 3500	6020	Yuja	Cette phrase m'énerve vraiment.
 6020	7820	Yuja	Je n'appelle pas ce que je fais chatouiller.
 7820	12380	Yuja	J'attaque, je caresse, je taquine, mais je ne chatouille pas.
-12380	16760	Yuja	Euh. Maintenant que c'est réglé, profitez de ce prochain chef-d'œuvre.
+12380	16760	Yuja	Beurk. Maintenant que c'est réglé, profitez de ce prochain chef-d'œuvre.
 @5515	banter	radio_symphony_fm	440		Yuja=0	Symphonie FM, dj_weather_good_05
 20	2820	Yuja	Vous écoutez Symphony FM avec Yuja.
 2820	6500	Yuja	Il fait chaud aujourd'hui à Vice City, et tout semble mieux sous le soleil.
@@ -32912,7 +32912,7 @@
 3820	6900	Yuja	Il y a tellement de couleurs dans la composition suivante.
 6900	10780	Yuja	Ce pourrait être un de ces poissons arc-en-ciel du lac Ambrosia.
 10780	12420	Yuja	Tellement beau.
-12420	15740	Yuja	Je sais que c'est à cause des rejets industriels, mais qu'importe ? C'est bien.
+12420	15740	Yuja	Je sais que c'est à cause des rejets industriels, mais qu'importe ? C'est bon.
 @5519	banter	radio_symphony_fm	354		Yuja=0	Symphonie FM, dj_intro_04
 20	1340	Yuja	J'adore la pièce suivante.
 1340	5820	Yuja	C'est un défi et pose tellement de questions, mais pas d'une manière irritante,
@@ -34571,7 +34571,7 @@
 2380	4560		Passons donc à l'actualité.
 @5978	banter	radio_vcrr	316			Vice City Rap Radio, dj_outro_04
 260	2780		Ayo, nous faisons ça pour vous tous.
-2780	6320		J'adore ça. Vice City Rap Radio. Chienne.
+2780	6320		J'adore ça. Vice City Rap Radio. Salope.
 @5979	banter	radio_vcrr	117			Vice City Rap Radio, dj_tod_afternoon_03
 220	2340		L’après-midi est à nos portes, mes braves gens.
 @5980	banter	radio_vcrr	124			Vice City Rap Radio, dj_tod_morning_02
@@ -34883,7 +34883,7 @@
 2580	4740		Il va toujours me retenir dans la cabine.
 4740	7540		C'est ta copine, DJ JT. Répétez-leur, Jay.
 7540	12140		Il va toujours me retenir dans la cabine et ce n'est pas un DJ comme DJ Stevie J.
-12140	14420		Période. Haha. Condamner.
+12140	14420		Période. Haha. Merde.
 @6083	banter	radio_vcrr	313			Vice City Rap Radio, dj_outro_01
 140	3380		C'était ma confiture. DJ Stevie J dans ce stand.
 3380	6260		Je suis dans cette salope. Et je suis ta copine DJ JT.
@@ -34900,7 +34900,7 @@
 5620	6980		C'est ma merde.
 @6089	banter	radio_vcrr	334			Vice City Rap Radio, dj_outro_03
 220	2300		Je suis ici en train de secouer ce cul et de twerker.
-2300	6680		Ne vous arrêtez pas encore. DJ Stevie J, monte cette salope. Je t'ai eu.
+2300	6680		Ne vous arrêtez pas encore. DJ Stevie J, monte cette salope. Je te tiens.
 @6090	banter	radio_vcrr	416			Vice City Rap Radio, dj_intro_dior_01
 140	3100		RIP au plus grand, je le considère comme une légende.
 3100	5500		On va sauter dans cette pop fumée Dior.
