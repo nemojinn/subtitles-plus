@@ -36,7 +36,9 @@ ads	Pubblicità	La pubblicità alla radio. Appare solo se il gioco conferma che 
 tv	TV	Televisori e altri schermi che parlano, a casa o in un bar.
 phone_videos	Video del telefono	I video sul tuo telefono.
 street	Gente in strada	Ciò che si dice intorno a te: passanti, commessi, bande, polizia, e anche Jason e Lucia.
-police_radio	Radio della polizia	La centrale, gli elicotteri e gli agenti che chiamano.
+announcements	Annunci	Ciò che dicono gli altoparlanti di autobus, treni e dell'ospedale.
+police_chases	Inseguimenti della polizia	La radio della polizia quando parla di te: la centrale, gli elicotteri e gli agenti.
+police_chatter	Altre chiamate della polizia	La radio della polizia quando parla di altri crimini in città.
 other_radios	Radio vicine	Quelle intorno a te, come quella di casa, se la tua è spenta. Quelle delle altre auto non appaiono mai.
 song_names	Nome della canzone	Il titolo e l'artista quando inizia una canzone alla radio.
 lyrics	I tuoi testi	Mostra il testo di una canzone da un file .lrc che metti in SubtitlesPlus\lyrics. La mod non ne contiene.

@@ -118,7 +118,9 @@ pub const PAGE: &[Tab] = &[
                         c"People in the street",
                         c"What people around you say: passers-by, clerks, gangs, the police, and Jason and Lucia themselves.",
                     ),
-                    ("police_radio", c"Police radio", c"Dispatch, police helicopters, and officers who call in."),
+                    ("announcements", c"Announcements", c"What the speakers say on buses, trains and at the hospital."),
+                    ("police_chases", c"Police chases", c"The police radio while it's about you: dispatch, helicopters and officers."),
+                    ("police_chatter", c"Police chatter", c"The police radio while it's about other crimes in the city."),
                     (
                         "other_radios",
                         c"Radios around you",
@@ -277,7 +279,7 @@ pub const PRESET: &str = "preset";
 const PRESETS: Choices =
     &[("custom", c"Custom"), ("calm", c"Calm"), ("normal", c"Normal"), ("everything", c"Everything")];
 /// What a preset says for each of its settings, in the order of `PRESETS`.
-const OF_A_PRESET: [(&str, [i32; 3]); 15] = [
+const OF_A_PRESET: [(&str, [i32; 3]); 17] = [
     ("podcasts", [1, 1, 1]),
     ("talk_shows", [1, 1, 1]),
     ("djs", [1, 1, 1]),
@@ -287,7 +289,9 @@ const OF_A_PRESET: [(&str, [i32; 3]); 15] = [
     ("tv", [1, 1, 1]),
     ("phone_videos", [1, 1, 1]),
     ("street", [0, 1, 1]),
-    ("police_radio", [0, 1, 1]),
+    ("announcements", [0, 1, 1]),
+    ("police_chases", [0, 1, 1]),
+    ("police_chatter", [0, 1, 1]),
     ("other_radios", [0, 1, 1]),
     ("song_names", [1, 1, 1]),
     ("radio_distance", [8, 8, 15]),
@@ -755,7 +759,7 @@ mod tests {
         let page = Plain::new(&settings);
         assert_eq!(page.says(PRESET), 2);
         page.press(PRESET, 1);
-        let calm = ["jingles", "ads", "street", "police_radio", "other_radios"];
+        let calm = ["jingles", "ads", "street", "announcements", "police_chases", "police_chatter", "other_radios"];
         assert_eq!(changes(&page, &mut settings, &mut own), calm);
         assert_eq!((page.says("street"), page.says("tv"), settings.size), (0, 1, 2));
         // One of them is different, so it's nobody's preset any more.
@@ -764,10 +768,10 @@ mod tests {
         assert_eq!(page.says(PRESET), 0);
         // Through all of them and back.
         page.press(PRESET, 3);
-        assert_eq!(changes(&page, &mut settings, &mut own).len(), 9);
+        assert_eq!(changes(&page, &mut settings, &mut own).len(), 11);
         assert_eq!((page.says("tv"), page.says("street_distance"), settings.street_distance), (1, 20, 20));
         page.press(PRESET, 0);
-        assert_eq!(changes(&page, &mut settings, &mut own).len(), 9);
+        assert_eq!(changes(&page, &mut settings, &mut own).len(), 11);
         assert_eq!((settings.tv, settings.street, settings.street_distance, page.says(PRESET)), (false, false, 12, 0));
         // There is nothing to go back to.
         page.press(PRESET, 2);

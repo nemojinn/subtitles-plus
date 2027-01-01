@@ -94,7 +94,11 @@ pub struct Settings {
     pub tv: bool,
     pub phone_videos: bool,
     pub street: bool,
-    pub police_radio: bool,
+    /// What comes out of the speakers of buses, trains, stations and the like.
+    pub announcements: bool,
+    /// What the police say over the radio about the player, and the rest.
+    pub police_chases: bool,
+    pub police_chatter: bool,
     /// Radios that stand around, like the one in the house.
     pub other_radios: bool,
     /// The names of songs, and their words if the player has a file with them.
@@ -149,7 +153,9 @@ impl Settings {
         tv: true,
         phone_videos: true,
         street: true,
-        police_radio: true,
+        announcements: true,
+        police_chases: true,
+        police_chatter: true,
         other_radios: true,
         song_names: true,
         lyrics: true,
@@ -214,7 +220,9 @@ impl Settings {
             "tv" => Field::Switch(&mut self.tv),
             "phone_videos" => Field::Switch(&mut self.phone_videos),
             "street" => Field::Switch(&mut self.street),
-            "police_radio" => Field::Switch(&mut self.police_radio),
+            "announcements" => Field::Switch(&mut self.announcements),
+            "police_chases" => Field::Switch(&mut self.police_chases),
+            "police_chatter" => Field::Switch(&mut self.police_chatter),
             "other_radios" => Field::Switch(&mut self.other_radios),
             "song_names" => Field::Switch(&mut self.song_names),
             "lyrics" => Field::Switch(&mut self.lyrics),
@@ -324,6 +332,12 @@ impl Settings {
                     _ => return Err("draw is auto, game or window".into()),
                 }
             }
+            // Until 1.3 there was one for both.
+            None if key == "police_radio" => {
+                self.take("police_chases", value)
+                    .and_then(|()| self.take("police_chatter", value))
+                    .map_err(|_| "police_radio is yes or no")?;
+            }
             None => return Err(format!("there is no setting called {key}")),
         }
         Ok(())
@@ -425,7 +439,7 @@ pub const FOR_SCENES: Settings = {
 
 /// What a line in the file can begin with.
 #[cfg(test)]
-pub const KEYS: [&str; 38] = [
+pub const KEYS: [&str; 40] = [
     "language",
     "foreign_languages",
     "podcasts",
@@ -437,7 +451,9 @@ pub const KEYS: [&str; 38] = [
     "tv",
     "phone_videos",
     "street",
-    "police_radio",
+    "announcements",
+    "police_chases",
+    "police_chatter",
     "other_radios",
     "song_names",
     "lyrics",
@@ -532,7 +548,7 @@ mod tests {
                 assert_eq!(values, all.iter().map(|(value, _)| *value).collect::<Vec<_>>(), "{key}");
             }
         }
-        assert_eq!(rows, 16);
+        assert_eq!(rows, 18);
     }
 
     #[test]
@@ -569,6 +585,16 @@ mod tests {
                 assert_eq!(Settings::default().write(&[key], &new), file);
             }
         }
+    }
+
+    #[test]
+    fn the_old_switch_for_the_police_radio_counts_for_both() {
+        let mut s = Settings::default();
+        s.take("police_radio", "no").unwrap();
+        assert_eq!((s.police_chases, s.police_chatter), (false, false));
+        s.take("police_chases", "yes").unwrap();
+        assert_eq!((s.police_chases, s.police_chatter), (true, false));
+        assert!(s.take("police_radio", "maybe").is_err());
     }
 
     #[test]

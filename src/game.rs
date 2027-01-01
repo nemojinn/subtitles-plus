@@ -256,6 +256,16 @@ const SOUND_TAGS: usize = 0x288 / 4;
 const SOUND_TAG_COUNT: usize = 0x298 / 4;
 const TAG_EARS: u32 = 0xb643_5a42;
 const TAG_AROUND: u32 = 0xee81_a1a1;
+/// 0x1410a9b10: calls about the player go to their ears, once they have the
+/// scanner on their phone, which is this byte. All others, and before that all
+/// of them, go to the radios around.
+const SCANNER: usize = 0x0a9f_bdd1;
+/// 0x140365c60: what is on the police radio now or comes next. Where they are,
+/// how many, and of each what it's about, for whom, and the way it's played.
+const CALLS: usize = 0x0a9f_bd70;
+const CALL_TOPIC: usize = 0xb8;
+const CALL_EARS: usize = 0xc0;
+const CALL_WAY: usize = 0xb4;
 /// 0x140b99f80: the radios around. There's a pool for those of officers and one
 /// for those of vehicles, each with its kind. The ones close enough to be heard
 /// have a sound, or the player's own a second one.
@@ -275,6 +285,11 @@ const PERSON_ROW_WORDS: usize = 0x0abb_eecc;
 const PERSONS: usize = 0x0abb_eee8;
 const PERSON_MALE: usize = 0x2b; // 8
 const PERSON_OFFICER: usize = 0x3c; // 1
+/// 0x144f68b80: from a person to what the law has on them. 0x14053c100 reads the
+/// stars there.
+const PERSON_LAW: usize = 0x4a;
+const LAW: usize = 0x4a0;
+const LAW_STARS: usize = 0x5f2c;
 
 /// 0x141b713d0, the text tag parser: colors by the hash of their name.
 const COLORS: usize = 0x09e2_4db8;
@@ -736,17 +751,34 @@ impl Game {
         Some(meters.fold(f32::INFINITY, f32::min))
     }
 
+    /// One kind of what the game keeps about a person: its place in their list,
+    /// and in the list of all kinds.
+    fn row(&self, number: u32, place: usize, kind: usize) -> Option<usize> {
+        let word = (number & 0x1_ffff).wrapping_mul(read(self.at(PERSON_ROW_WORDS))?) as usize + place;
+        let row = read::<u16>(pointer(self.at(PERSON_ROWS))? + word * 2).filter(|&row| row != u16::MAX)?;
+        let table = pointer(self.at(PERSONS))?;
+        pointer(table + kind)?.checked_add(usize::from(row).checked_mul(read::<u64>(table + kind + 8)? as usize)?)
+    }
+
+    /// The player's stars.
+    fn stars(&self) -> Option<i32> {
+        let number = read::<u32>(pointer(self.at(PLAYER))? + ENTITY_NUMBER)?;
+        let law = (number & 0x3e_0000 == PERSON_KIND).then(|| self.row(number, PERSON_LAW, LAW))??;
+        read::<i32>(law + LAW_STARS).filter(|stars| (0..=6).contains(stars))
+    }
+
+    /// Whether the player has the scanner.
+    fn scanner(&self) -> Option<bool> {
+        read::<u8>(self.at(SCANNER)).filter(|&has| has < 2).map(|has| has == 1)
+    }
+
     /// Whether somebody is a man, and whether they are with the police.
     fn looks(&self, person: usize) -> Option<(bool, bool)> {
         let number = read::<u32>(person + ENTITY_NUMBER)?;
         if number & 0x3e_0000 != PERSON_KIND {
             return None;
         }
-        let word = (number & 0x1_ffff).wrapping_mul(read(self.at(PERSON_ROW_WORDS))?).wrapping_add(0x12) as usize;
-        let row = read::<u16>(pointer(self.at(PERSON_ROWS))? + word * 2).filter(|&row| row != u16::MAX)?;
-        let table = pointer(self.at(PERSONS))?;
-        let row = usize::from(row).checked_mul(read::<u64>(table + 0x128)? as usize)?;
-        let looks = pointer(table + 0x120)?.checked_add(row)?;
+        let looks = self.row(number, 0x12, 0x120)?;
         Some((read::<u8>(looks + PERSON_MALE)? & 8 != 0, read::<u8>(looks + PERSON_OFFICER)? & 1 != 0))
     }
 
@@ -977,6 +1009,14 @@ impl People for Game {
         radio.riding && !radio.on
     }
 
+    fn hunted(&self) -> Option<bool> {
+        self.stars().map(|stars| stars > 0)
+    }
+
+    fn scanner(&self) -> Option<bool> {
+        Game::scanner(self)
+    }
+
     fn radio(&self) -> Option<f32> {
         POLICE_RADIOS.into_iter().filter_map(|radios| self.nearest_radio(radios)).reduce(f32::min)
     }
@@ -992,6 +1032,11 @@ impl People for Game {
             Some(meters) => format!("nearest radio {meters:.0} m"),
             None => "no list of radios".into(),
         }];
+        all.push(format!("stars {:?}, scanner {:?}", self.stars(), self.scanner()));
+        let calls = Self::list([CALLS, CALLS + 8].map(|at| read(self.at(at)).unwrap_or(0)));
+        let of = |call: usize| [CALL_TOPIC, CALL_EARS, CALL_WAY].map(|at| read::<u32>(call + at).unwrap_or(u32::MAX));
+        let calls: Vec<_> = calls.into_iter().map(of).collect();
+        all.push(format!("calls (about, for, way) {calls:?}"));
         if let Some(words) = line.and_then(Self::sound_of) {
             let texts = Self::texts(&words).unwrap_or_default();
             let texts: Vec<_> = texts.iter().map(|t| (t[TEXT_NUMBER], t[TEXT_DUE], t[TEXT_ASKED] >> 24)).collect();

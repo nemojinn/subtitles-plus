@@ -82,8 +82,18 @@
         <choice value="no" label="No" />
         <choice value="yes" label="Yes" />
       </row>
-      <row label="Police radio" help="Dispatch, police helicopters, and officers who call in."
-           mode="restart" file="SubtitlesPlus.ini" key="police_radio" kind="choice" default="yes">
+      <row label="Announcements" help="What the speakers say on buses, trains and at the hospital."
+           mode="restart" file="SubtitlesPlus.ini" key="announcements" kind="choice" default="yes">
+        <choice value="no" label="No" />
+        <choice value="yes" label="Yes" />
+      </row>
+      <row label="Police chases" help="The police radio while it's about you: dispatch, helicopters and officers."
+           mode="restart" file="SubtitlesPlus.ini" key="police_chases" kind="choice" default="yes">
+        <choice value="no" label="No" />
+        <choice value="yes" label="Yes" />
+      </row>
+      <row label="Police chatter" help="The police radio while it's about other crimes in the city."
+           mode="restart" file="SubtitlesPlus.ini" key="police_chatter" kind="choice" default="yes">
         <choice value="no" label="No" />
         <choice value="yes" label="Yes" />
       </row>

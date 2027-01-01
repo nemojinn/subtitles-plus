@@ -36,7 +36,9 @@ ads	Anuncios	Los anuncios de la radio. Solo salen si el juego confirma que son d
 tv	TV	Las teles y otras pantallas que hablan, en casa o en un bar.
 phone_videos	Vídeos del móvil	Los vídeos de tu móvil.
 street	Gente en la calle	Lo que dicen a tu alrededor: peatones, dependientes, bandas, la policía, y también Jason y Lucia.
-police_radio	Radio de la policía	La central, los helicópteros y los agentes que llaman.
+announcements	Avisos por megafonía	Lo que dicen los altavoces de autobuses, trenes y el hospital.
+police_chases	Persecuciones policiales	La radio de la policía cuando habla de ti: la central, los helicópteros y los agentes.
+police_chatter	Otras llamadas policiales	La radio de la policía cuando habla de otros delitos en la ciudad.
 other_radios	Radios cercanas	Las que están por ahí, como la de casa, si la tuya está apagada. Las de otros coches no salen nunca.
 song_names	Nombre de la canción	El título y el artista cuando empieza una canción en la radio.
 lyrics	Tus propias letras	Muestra la letra de una canción desde un archivo .lrc que pongas en SubtitlesPlus\lyrics. El mod no trae ninguna.

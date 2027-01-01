@@ -85,7 +85,7 @@ To uninstall, run `Uninstall.cmd` (on Linux `./install.sh --uninstall`) or delet
 
 ## Settings
 
-The mod has its own page in the pause menu, where you can switch each kind of subtitle on or off: podcasts, talk shows, DJs, jingles, news, ads, song names, TV, phone videos, people in the street, police radio and radios around you.
+The mod has its own page in the pause menu, where you can switch each kind of subtitle on or off: podcasts, talk shows, DJs, jingles, news, ads, song names, TV, phone videos, people in the street, announcements, police chases, police chatter and radios around you.
 
 - **In the pause menu**, with VISE 1.2 or later: go to **VISE Plugins**, then **Subtitles Plus**.
 - **In VISE's menu**, with any version: press F4 or Insert, then go to **Extensions & Custom Menus** and **Subtitles Plus**.
@@ -104,7 +104,7 @@ Changes work right away. The same settings are in `SubtitlesPlus\SubtitlesPlus.i
 
 **In the game's own settings:** with [Native Settings](https://gitlab.com/rdtg/native-settings) 0.2.2 or later you can have them there as well. Close the game, move `SubtitlesPlus.ini` one folder up, next to `SubtitlesPlus.asi`, and only then copy the section from `NativeSettings-SubtitlesPlus.xml` into your `NativeSettings.xml`, the way the first lines of that file say. Both menus share the same settings: what you change in one shows in the other. With VISE 1.2.1, Native Settings 0.2.2 needs a fix that isn't out yet.
 
-To keep the screen calm, TVs only count within 4 meters, and people within 12. Walls in between add to that, just as they make a voice harder to hear. The police, Jason, Lucia and anybody who shouts count from twice as far, and megaphones from anywhere. A radio around you, like the one in a safehouse, counts within 8 meters and while your own is off. The radios of other cars never count. Once somebody's line was up, the rest of their conversation counts from twice the street distance, so that it doesn't break off. Want more on the screen? Raise the street distance and the TV distance, up to 100 meters. Want less? Switch off People in the street or Police radio. Do subtitles stay too long when you walk or drive away? Set a cutoff in meters for TVs, people, shouts or the police radio. Conversations and the police radio have distances of their own in the menu, too.
+To keep the screen calm, TVs only count within 4 meters, and people within 12. Walls in between add to that, just as they make a voice harder to hear. The police, Jason, Lucia and anybody who shouts count from twice as far, and megaphones from anywhere. A radio around you, like the one in a safehouse, counts within 8 meters and while your own is off. The radios of other cars never count. Once somebody's line was up, the rest of their conversation counts from twice the street distance, so that it doesn't break off. Want more on the screen? Raise the street distance and the TV distance, up to 100 meters. Want less? Switch off People in the street, Police chases (what the police radio says about you) or Police chatter (the other crimes in the city). Do subtitles stay too long when you walk or drive away? Set a cutoff in meters for TVs, people, shouts or the police radio. Conversations and the police radio have distances of their own in the menu, too.
 
 ### Your own lyrics
 

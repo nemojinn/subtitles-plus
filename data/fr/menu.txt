@@ -36,7 +36,9 @@ ads	Pubs	Les pubs à la radio. Affichées seulement si le jeu confirme que c'est
 tv	Télé	Les télés et autres écrans qui parlent, à la maison ou dans un bar.
 phone_videos	Vidéos du téléphone	Les vidéos sur votre téléphone.
 street	Gens dans la rue	Ce qui se dit autour de vous : passants, vendeurs, gangs, police, et aussi Jason et Lucia.
-police_radio	Radio de la police	Le central, les hélicoptères et les agents qui appellent.
+announcements	Annonces	Ce que disent les haut-parleurs des bus, des trains et de l'hôpital.
+police_chases	Poursuites policières	La radio de la police quand elle parle de vous : le central, les hélicoptères et les agents.
+police_chatter	Autres appels de la police	La radio de la police quand elle parle d'autres délits en ville.
 other_radios	Radios à proximité	Celles qui sont posées quelque part, comme à la maison, quand la vôtre est éteinte. Jamais celles des autres voitures.
 song_names	Titres des chansons	Le titre et l'artiste quand une chanson commence à la radio.
 lyrics	Vos propres paroles	Affiche les paroles d'une chanson depuis un fichier .lrc placé dans SubtitlesPlus\lyrics. Le mod n'en contient aucune.

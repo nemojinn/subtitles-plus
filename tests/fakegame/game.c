@@ -108,15 +108,18 @@ static uint8_t *new_sound(uint8_t *voice) { // 0x14142d960: all of them come fro
     static uint8_t items[(ALL_SOUNDS + 1) * SOUND]; static uint32_t states[ALL_SOUNDS + 1], used;
     if (!used) { uint8_t *pool = calloc(1, 0x40); G64(0x07bc85c8) = (uint64_t)pool; *(uint8_t **)pool = items; *(uint32_t *)(pool + 8) = SOUND; *(uint32_t *)(pool + 0xc) = ALL_SOUNDS + 1; *(uint32_t **)(pool + 0x28) = states; *(uint32_t *)(pool + 0x30) = 0x40000000; }
     used++; states[used] = 0x40000000 | used; uint8_t *sound = items + used * SOUND; *(uint8_t **)(sound + 0x1a8) = voice; return sound; }
+enum { ROWS = 0x60 }; static uint8_t *law, *player;
 static uint8_t *people, *peds[PEOPLE]; static uint32_t *there; // 0x145009180: the part of everybody that talks
 static void build_people(void) {
     uint8_t *pool = calloc(1, 0x40); people = calloc(PEOPLE, PART); there = calloc(PEOPLE, 4); G64(0x099fb640) = (uint64_t)pool;
     *(uint8_t **)pool = people; *(uint32_t *)(pool + 8) = PART; *(uint32_t *)(pool + 0xc) = PEOPLE; *(uint32_t **)(pool + 0x28) = there; *(uint32_t *)(pool + 0x30) = 0x40000000;
-    static uint16_t rows[PEOPLE * 0x20]; static uint8_t looks[3 * LOOKS], table[0x130]; looks[MAN * LOOKS + 0x2b] = looks[COP * LOOKS + 0x2b] = MALE | 0x41; looks[WOMAN * LOOKS + 0x2b] = 0x41; looks[COP * LOOKS + 0x3c] = OFFICER;
-    G64(0x0abbeed8) = (uint64_t)rows; *(uint32_t *)(img + 0x0abbeecc) = 0x20; G64(0x0abbeee8) = (uint64_t)table; *(uint8_t **)(table + 0x120) = looks; *(uint64_t *)(table + 0x128) = LOOKS;
-    for (int i = 0; i < PEOPLE; i++) { peds[i] = calloc(1, 0x100); *(uint32_t *)(peds[i] + 0x9c) = 3 << 17 | i; rows[i * 0x20 + 0x12] = i % 3; uint8_t *part = people + i * PART; *(uint8_t **)part = img + 0x065aa730;
+    static uint16_t rows[(PEOPLE + 1) * ROWS]; static uint8_t looks[3 * LOOKS], table[0x4b0]; looks[MAN * LOOKS + 0x2b] = looks[COP * LOOKS + 0x2b] = MALE | 0x41; looks[WOMAN * LOOKS + 0x2b] = 0x41; looks[COP * LOOKS + 0x3c] = OFFICER;
+    G64(0x0abbeed8) = (uint64_t)rows; *(uint32_t *)(img + 0x0abbeecc) = ROWS; G64(0x0abbeee8) = (uint64_t)table; *(uint8_t **)(table + 0x120) = looks; *(uint64_t *)(table + 0x128) = LOOKS;
+    *(uint32_t *)(player + 0x9c) = 3 << 17 | PEOPLE; rows[PEOPLE * ROWS + 0x4a] = 1; law = calloc(2, 0xcd00); *(uint8_t **)(table + 0x4a0) = law; *(uint64_t *)(table + 0x4a8) = 0xcd00; // 0x144f68b80
+    for (int i = 0; i < PEOPLE; i++) { peds[i] = calloc(1, 0x100); *(uint32_t *)(peds[i] + 0x9c) = 3 << 17 | i; rows[i * ROWS + 0x12] = i % 3; uint8_t *part = people + i * PART; *(uint8_t **)part = img + 0x065aa730;
         uint64_t *sounds = calloc(SOUNDS, 8); for (int k = 0; k < SOUNDS; k++) sounds[k] = (uint64_t)new_sound(part + 0x68); *(uint64_t **)(part + 0x78) = sounds; *(uint16_t *)(part + 0x80) = SOUNDS; *(uint8_t **)(part + 0xa8) = peds[i]; } }
 enum { CALL_STREAM = 1, OFFICER_RADIO = 0, CAR_RADIO = 1, IN_EARS = 0, FROM_RADIOS = 1, PLACE = 1, SOUND_ID = 0x77, GROUP = 0x8ad0, NO_TAG = 0xc0ffee };
+static void wanted(int stars, int scanner) { *(int *)(law + 0xcd00 + 0x5f2c) = stars; img[0x0a9fbdd1] = scanner; }
 static uint8_t *call_sounds[CALLS], *police_radios[2], *police_car, *all_sounds; // 0x140b99f80
 static void build_police(void) {
     for (int k = 0; k < CALLS; k++) call_sounds[k] = new_sound(calloc(1, 0x80)); // of a voice without a body
@@ -164,7 +167,7 @@ static void hang_up(int k) { *(uint32_t *)(call_sounds[k] + 0x214) = 6; command(
 
 typedef struct { uint32_t width, height, frames, next, frame, rate, per; uint8_t more[0x200]; } Bink;
 enum { OPEN_SLOT = 0x06794210, CLOSE_SLOT = 0x067941c0, VOLUME_SLOT = 0x06794248, MOVIES = 0x09165b98, MOVIE = 0x940, TV = 5, TV_KIND = 3, TV_AGE = 0x2a5 };
-static Bink file; static struct { Bink *b; double from; } video; static volatile LONG bink_calls, bink_sent; static uint8_t *tv, *player, *movie, movie_player[0x300];
+static Bink file; static struct { Bink *b; double from; } video; static volatile LONG bink_calls, bink_sent; static uint8_t *tv, *movie, movie_player[0x300];
 __declspec(noinline) Bink *WINAPI real_open(void *name, void *options, uint32_t flags) { (void)name; bink_calls += options == (void *)0x55 && (flags == 7 || flags == 0x04000000); Bink *b = malloc(sizeof *b); *b = file; return b; }
 __declspec(noinline) void WINAPI real_close(Bink *b) { bink_calls++; memset(b, 0xdd, sizeof *b); free(b); }
 __declspec(noinline) void WINAPI real_volume(Bink *b, uint32_t track, int level) { bink_calls += b == video.b && track < 2 && level >= 0; }
@@ -345,7 +348,8 @@ int main(int argc, char **argv) { // game.exe <mod.asi> <lines|videos|street|cha
         SAY("the radio a second later"); HOLD("Radio delay, ms", 1, 10); wait(1.5); SAY("and back"); HOLD("Radio delay, ms", -1, 10); wait(1);
         SAY("a friend talks, and the radio steps aside"); line("~HC_0x00000333~Zach:~s~ Come on, we have to go.", 2500); wait(1); SAY("it doesn't have to"); press("Radio and TV step aside", 1); wait(2.5); tune(0); play(0, 0, 0); wait(.5);
         SAY("people on, and one 20 m away"); press("People in the street", 1); stand(0, -31, 117); says(0, 2006); wait(1); SAY("they may be that far"); HOLD("Street distance, meters", 1, 5); wait(1.5); quiet(0); wait(2);
-        SAY("the police radio off, in the middle of a call"); call(0, 3003, IN_EARS); wait(1); press("Police radio", 1); wait(1); SAY("and on for the next"); press("Police radio", 1); call(0, 3001, IN_EARS); wait(4);
+        SAY("the police radio off, in the middle of a call"); call(0, 3003, IN_EARS); wait(1); press("Police chases", 1); wait(1); SAY("and on for the next"); press("Police chases", 1); call(0, 3001, IN_EARS); wait(4);
+        SAY("no chatter: a call about somebody else, with the scanner"); wanted(2, 1); press("Police chatter", 1); call(0, 3004, FROM_RADIOS); wait(4); SAY("one about us"); call(0, 3001, IN_EARS); wait(4); SAY("without the scanner"); wanted(2, 0); call(0, 3001, FROM_RADIOS); wait(4); SAY("and no stars"); wanted(0, 0); call(0, 3004, FROM_RADIOS); wait(4); press("Police chatter", 1); SAY("chatter back on"); call(0, 3004, FROM_RADIOS); wait(4);
         SAY("somebody has SubtitlesPlus.ini open"); char ini[600]; snprintf(ini, sizeof ini, "%.*sSubtitlesPlus\\SubtitlesPlus.ini", (int)(strrchr(argv[1], '\\') + 1 - argv[1]), argv[1]);
         HANDLE f = CreateFileA(ini, GENERIC_READ, FILE_SHARE_READ, 0, OPEN_EXISTING, 0, 0); if (f == INVALID_HANDLE_VALUE) printf("%s: %lu\n", ini, GetLastError()); press("Ads", 1); wait(1);
         SAY("and closes it"); CloseHandle(f); press("Station jingles", 1); wait(1); page(); puts("END"); return 0; }

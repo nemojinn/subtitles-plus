@@ -126,7 +126,8 @@ pub enum How {
 /// Where the police radio comes out.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Air {
-    /// Right in the player's ears. That's what is about them.
+    /// Right in the player's ears. That's what is about them, if they have the
+    /// scanner.
     Ears,
     /// Only the radios of officers and their cars.
     Around,
@@ -197,6 +198,10 @@ pub trait People {
     /// How far away the nearest radio of an officer or a police car is. None may
     /// be near, which is infinitely far; `None` is if we can't tell.
     fn radio(&self) -> Option<f32>;
+    /// Whether the police are after the player.
+    fn hunted(&self) -> Option<bool>;
+    /// Whether the player has the scanner for the police radio on the phone.
+    fn scanner(&self) -> Option<bool>;
     /// All there is to find out about something the police say, for the log:
     /// what we know about the radio is from the game's code, and this is to see
     /// if it holds. `line` is who we think says it.
@@ -287,6 +292,8 @@ struct Speech {
     /// out of those around, the nearest one is this far away.
     air: Option<Air>,
     radio: Option<f32>,
+    /// That's about the player, and not about somebody else in the city.
+    chase: Option<bool>,
     /// It's part of a conversation that was up.
     talks_on: bool,
     /// It has been on screen, and since when it is.
@@ -496,9 +503,23 @@ impl Speech {
     /// radio or not, as long as we don't know which one it is.
     fn wanted(&self, settings: &Settings) -> bool {
         let maybe = self.voice == Voice::Officer && self.speaker.is_none();
-        match self.air {
-            Some(_) => settings.police_radio,
-            None => settings.street || maybe && settings.police_radio,
+        let either = settings.police_chases || settings.police_chatter;
+        match (self.air, self.chase) {
+            (Some(_), Some(true)) => settings.police_chases,
+            (Some(_), Some(false)) => settings.police_chatter,
+            (Some(_), None) => either,
+            (None, _) if self.voice == Voice::Announcement => settings.announcements,
+            (None, _) => settings.street || maybe && either,
+        }
+    }
+
+    /// What it goes under in the log.
+    fn topic(&self) -> &'static str {
+        match (self.air, self.chase) {
+            (None, _) => "Street",
+            (_, Some(true)) => "Police chase",
+            (_, Some(false)) => "Police chatter",
+            (_, None) => "Police radio",
         }
     }
 
@@ -758,6 +779,7 @@ impl Street {
             aboard: false,
             air: voice.on_radio().then_some(Air::Ears),
             radio: None,
+            chase: None,
             talks_on: false,
             up: None,
             seen: false,
@@ -810,9 +832,36 @@ impl Street {
         }
     }
 
-    fn note(&mut self, radio: bool, what: &str) {
-        let topic = if radio { "Police radio" } else { "Street" };
-        let noted = &mut self.noted[usize::from(radio)];
+    /// Finds out which calls of the police radio are about the player.
+    fn sort(&mut self, now: Instant, game: &impl People) {
+        let open = |s: &Speech| s.air.is_some() && s.chase.is_none();
+        if !self.speeches.iter().any(open) {
+            return;
+        }
+        // Headquarters and helicopters don't have the names of our files. But
+        // what they say is the only thing on the radio that nobody here says.
+        let calls = || {
+            let people: Vec<_> = game.talkers().unwrap_or_default().into_iter().flat_map(|t| t.lines).collect();
+            let theirs = |l: &Line| people.iter().any(|p| p.sound == l.sound);
+            let mut all = game.sounds().into_iter().filter(|l| l.live && !theirs(l)).filter_map(|l| l.air);
+            let first = all.next();
+            first.filter(|&air| all.all(|other| other == air))
+        };
+        let calls = self.speeches.iter().any(|s| open(s) && s.voice.calls()).then(calls).flatten();
+        for s in self.speeches.iter_mut().filter(|s| open(s)) {
+            let air = if s.voice.calls() { calls } else { s.line.and_then(|l| l.air) };
+            s.chase = match air {
+                Some(Air::Ears) => Some(true),
+                Some(Air::Around) if game.scanner() == Some(true) => Some(false),
+                // Then it's whatever the police are busy with.
+                Some(Air::Around) => Some(game.hunted().unwrap_or(true)),
+                None => (now >= s.first + WAIT).then(|| game.hunted().unwrap_or(true)),
+            };
+        }
+    }
+
+    fn note(&mut self, topic: &str, what: &str) {
+        let noted = &mut self.noted[usize::from(topic != "Street")];
         *noted += 1;
         if *noted <= NOTES {
             self.notes.push(format!("{topic}, {what}"));
@@ -834,7 +883,8 @@ impl Street {
             *studied += 1;
             if let Some(found) = game.study(s.line.as_ref()).filter(|_| *studied <= STUDIES) {
                 let text = s.text.first().map_or("", |t| &t.1);
-                self.notes.push(format!("A closer look at \"{text}\", take {:x}: {found}", talk.id(s.clip)));
+                let topic = s.topic();
+                self.notes.push(format!("A closer look at \"{text}\", {topic}, take {:x}: {found}", talk.id(s.clip)));
             }
         }
     }
@@ -858,8 +908,9 @@ impl Street {
             self.parties.iter_mut().for_each(|p| p.until += gone);
         }
         news.iter().for_each(|&n| self.hear(now, talk, n));
-        self.speeches.retain(|s| s.wanted(settings));
         self.find(now, talk, game);
+        self.sort(now, game);
+        self.speeches.retain(|s| s.wanted(settings));
         let theirs: Vec<_> = screen.theirs.iter().flat_map(|line| words_of_theirs(line)).collect();
         for s in &mut self.speeches {
             if let Some(line) = s.line.filter(|_| !s.timed) {
@@ -918,6 +969,9 @@ impl Street {
             let hurdle = match () {
                 _ if s.ready => "the sound",
                 _ if !known => "who says it",
+                _ if s.air.is_some() && s.chase.is_none() && settings.police_chases != settings.police_chatter => {
+                    "what it is about"
+                }
                 _ if !near => "them to come near",
                 _ if !s.ours(now, self.sure) => "the game's own",
                 _ if screen.aside => "the game's other lines",
@@ -979,9 +1033,9 @@ impl Street {
         let stopped = self.speeches.iter().filter(stopped).filter_map(|s| {
             let (heard, all) = (s.ends.saturating_duration_since(s.began).as_millis() as u32, talk.ms(s.clip));
             let what = format!("stopped after {heard} of {all} ms: {}", s.text.first()?.1);
-            (heard + 500 < all).then_some((s.air.is_some(), what))
+            (heard + 500 < all).then_some((s.topic(), what))
         });
-        stopped.collect::<Vec<_>>().iter().for_each(|(radio, what)| self.note(*radio, what));
+        stopped.collect::<Vec<_>>().iter().for_each(|(topic, what)| self.note(topic, what));
         self.speeches.retain(|s| !s.over(now, talk));
         said.sort_by_key(|s| s.key);
         said
@@ -1026,9 +1080,9 @@ impl Street {
             };
             let all = |text: &[(u32, String)]| text.iter().map(|t| &t.1[..]).collect::<Vec<_>>().join(" ");
             let ours = if s.exact { format!(" (we had: {})", all(&talk.text(s.clip))) } else { String::new() };
-            done.push((s.air.is_some(), format!("{}{why}{}: {}{ours}", s.whence(), s.delay(), all(&s.text))));
+            done.push((s.topic(), format!("{}{why}{}: {}{ours}", s.whence(), s.delay(), all(&s.text))));
         }
-        done.iter().for_each(|(radio, what)| self.note(*radio, what));
+        done.iter().for_each(|(topic, what)| self.note(topic, what));
         if self.lost >= LOST && !self.found && !self.blind {
             self.blind = true;
             let why = match self.people {
@@ -1070,6 +1124,9 @@ mod tests {
         own_text: Vec<(u32, String)>,
         radio: Option<f32>,
         aboard: bool,
+        /// The player has stars, and the scanner.
+        hunted: bool,
+        scanner: bool,
         /// The log is to have a closer look at what the police say.
         curious: bool,
     }
@@ -1107,6 +1164,12 @@ mod tests {
         }
         fn radio(&self) -> Option<f32> {
             self.borrow().radio
+        }
+        fn hunted(&self) -> Option<bool> {
+            Some(self.borrow().hunted)
+        }
+        fn scanner(&self) -> Option<bool> {
+            Some(self.borrow().scanner)
         }
         fn study(&self, line: Option<&Line>) -> Option<String> {
             self.borrow().curious.then(|| format!("{:?}", line.map(|l| l.sound)))
@@ -1224,7 +1287,12 @@ mod tests {
                 Some((who, late)) => format!("{who}: {}", late.split_once(": ").unwrap().1),
                 None => note.clone(),
             };
-            self.street.notes.iter().map(short).collect()
+            self.street
+                .notes
+                .iter()
+                .map(short)
+                .map(|n| n.replace("Police chase,", "Police radio,").replace("Police chatter,", "Police radio,"))
+                .collect()
         }
     }
 
@@ -1605,6 +1673,14 @@ mod tests {
             assert_eq!(!c.after(300).is_empty(), shows);
             c.after(3000);
         }
+        // They have a switch of their own.
+        c.town.borrow_mut().others[0].1.meters = 25.0;
+        for (street, announcements) in [(false, true), (true, false)] {
+            (c.settings.street, c.settings.announcements) = (street, announcements);
+            c.says(&[(1, 10)]);
+            assert_eq!(!c.after(300).is_empty(), announcements);
+            c.after(3000);
+        }
         let log = c.log();
         assert_eq!(log[0], "Street, Announcement, not shown since the game doesn't say where it is: Thank you.");
         assert_eq!(log[3], "Street, Announcement 60.0 m away, too far away: Thank you.");
@@ -1739,7 +1815,7 @@ mod tests {
         let log = [
             "Street, Man 5.0 m away, up after 150 ms (heard 70 ms ahead, waited for the game's own): Hi.",
             "Street, Man 5.0 m away, up 150 ms after we heard it, waited for who says it: Hi.",
-            "Police radio, Dispatch, we can't tell from where: He's in a van.",
+            "Police chatter, Dispatch, we can't tell from where: He's in a van.",
         ];
         assert_eq!(c.street.notes, log);
     }
@@ -1950,6 +2026,47 @@ mod tests {
     }
 
     #[test]
+    fn tells_a_chase_from_other_crimes() {
+        // How it comes, whether the player has the scanner and stars, and whether
+        // it's about them.
+        for (air, scanner, hunted, chase) in [
+            (Some(Air::Ears), true, true, true),
+            // That's how they get their first star.
+            (Some(Air::Ears), true, false, true),
+            (Some(Air::Around), true, true, false),
+            (Some(Air::Around), true, false, false),
+            (Some(Air::Around), false, true, true),
+            (Some(Air::Around), false, false, false),
+            (None, true, true, true),
+            (None, true, false, false),
+        ] {
+            for officer in [false, true] {
+                for (chases, chatter) in [(true, true), (true, false), (false, true), (false, false)] {
+                    let mut c = corner();
+                    (c.settings.police_chases, c.settings.police_chatter) = (chases, chatter);
+                    (c.town.borrow_mut().scanner, c.town.borrow_mut().hunted) = (scanner, hunted);
+                    if officer {
+                        c.puts(1, "lost_them", true, 48.0, true);
+                        c.town.borrow_mut().talkers[0].lines[0].air = air;
+                        c.says(&[(1, 8)]);
+                    } else {
+                        let call = Line { air, ..line("no_name_of_ours", true, 7) };
+                        let nowhere =
+                            Person { meters: 0.0, sounds: None, at: None, player: false, man: None, officer: false };
+                        c.town.borrow_mut().others = vec![(call, nowhere)];
+                        c.says(&[(2, radio(0))]);
+                    }
+                    let up = if chase { chases } else { chatter };
+                    let what = format!("{air:?} {scanner} {hunted} {officer} {chases} {chatter}");
+                    // It never comes up for a moment first.
+                    let seen = (0..40).any(|_| !c.after(10).is_empty());
+                    assert_eq!(seen, up, "{what}");
+                }
+            }
+        }
+    }
+
+    #[test]
     fn the_radio_has_its_own_distance() {
         for (distance, radio, up) in [(0, 14.0, true), (3, 14.0, false), (3, 2.5, true), (30, 25.0, true)] {
             let mut c = corner();
@@ -2003,13 +2120,13 @@ mod tests {
         assert_eq!(c.after(300), ["Man: Hi.", "Dispatch: He's in a van."]);
         c.settings.street = false;
         assert_eq!(c.after(10), ["Dispatch: He's in a van."]);
-        c.settings.police_radio = false;
+        (c.settings.police_chases, c.settings.police_chatter) = (false, false);
         assert!(c.after(10).is_empty());
         c.says(&[(1, 0), (2, radio(0))]);
         assert!(c.after(300).is_empty());
         // Where an officer belongs isn't clear at first.
         for (street, radio) in [(true, false), (false, true)] {
-            (c.settings.street, c.settings.police_radio) = (street, radio);
+            (c.settings.street, c.settings.police_chases, c.settings.police_chatter) = (street, radio, radio);
             c.puts(1, "stop_police", true, 10.0, true);
             c.says(&[(1, 2)]);
             assert_eq!(c.after(300).len(), usize::from(street));
@@ -2061,8 +2178,8 @@ mod tests {
         looks.retain(|n| n.starts_with("A closer look"));
         let (stop, van) = (id("stop_police_01"), id("suspect_seen_01"));
         let log = [
-            format!("A closer look at \"Stop!\", take {stop:x}: Some(1)"),
-            format!("A closer look at \"He's in a van.\", take {van:x}: None"),
+            format!("A closer look at \"Stop!\", Police chatter, take {stop:x}: Some(1)"),
+            format!("A closer look at \"He's in a van.\", Police chatter, take {van:x}: None"),
         ];
         assert_eq!(looks, log);
         // Enough is enough, but only for one kind of line.
