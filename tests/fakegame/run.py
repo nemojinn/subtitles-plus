@@ -143,6 +143,9 @@ def data(out):
     if name != "old":
         ini = default_ini.read_text(encoding="utf-8")
         ini = ini.replace("tv_distance = 4", "tv_distance = 12").replace("street_distance = 12", "street_distance = 15")
+        ini = ini.replace("police_chatter = no", "police_chatter = yes")
+        if name == "chase":
+            ini = ini.replace("line_colors = off", "line_colors = police")
         (out / "SubtitlesPlus.ini").write_text(ini, encoding="utf-8")
         if name == "language":  # there it's next to the .asi, for the menus of other mods
             (out / "SubtitlesPlus.ini").replace(out.parent / "SubtitlesPlus.ini")

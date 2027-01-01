@@ -63,6 +63,8 @@ pub struct Radio {
     pub station: Option<u32>,
     /// In a vehicle, but not as the driver. For the log.
     pub riding: bool,
+    /// On foot, with one of their own: headphones.
+    pub portable: bool,
     /// How far away it is, if it's one that stands around.
     pub away: Option<f32>,
     pub tracks: Vec<Track>,

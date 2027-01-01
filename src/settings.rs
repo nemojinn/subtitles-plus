@@ -66,6 +66,12 @@ pub mod foreign {
     pub const BOTH: i32 = 0;
     pub const ORIGINAL: i32 = 1;
 }
+/// Who keeps their place if more people talk than there is room for.
+const PRIORITIES: Choices = &[("conversation", c"Conversation"), ("nearest", c"Nearest")];
+/// The number of the second.
+pub const NEAREST: i32 = 1;
+/// Whose lines have the color of their name.
+const LINE_COLORS: Choices = &[("off", c"Off"), ("police", c"Police"), ("characters", c"Police and main characters")];
 const POSITIONS: Choices = &[("auto", c"Auto"), ("higher", c"Higher"), ("top", c"Top")];
 
 /// What the file says when the mod makes it, at its first start.
@@ -99,6 +105,8 @@ pub struct Settings {
     /// What the police say over the radio about the player, and the rest.
     pub police_chases: bool,
     pub police_chatter: bool,
+    /// The world around stays without subtitles while the player has headphones on.
+    pub headphones: bool,
     /// Radios that stand around, like the one in the house.
     pub other_radios: bool,
     /// The names of songs, and their words if the player has a file with them.
@@ -113,6 +121,8 @@ pub struct Settings {
     /// radios of officers and police cars, 0 for the same as people.
     pub conversation_distance: i32,
     pub police_radio_distance: i32,
+    /// Which of `PRIORITIES`.
+    pub street_priority: i32,
     /// From how far away a line that is up goes, in meters. 0 is a little
     /// farther than where it comes up, and it's never nearer than that.
     pub tv_cutoff: i32,
@@ -126,6 +136,8 @@ pub struct Settings {
     pub position: i32,
     pub names: bool,
     pub name_colors: bool,
+    /// Which of `LINE_COLORS`.
+    pub line_colors: i32,
     /// The first is for the radio and TV, the second for people and the police
     /// radio.
     pub hide_for_game_lines: bool,
@@ -155,7 +167,8 @@ impl Settings {
         street: true,
         announcements: true,
         police_chases: true,
-        police_chatter: true,
+        police_chatter: false,
+        headphones: true,
         other_radios: true,
         song_names: true,
         lyrics: true,
@@ -164,6 +177,7 @@ impl Settings {
         street_distance: 12,
         conversation_distance: 0,
         police_radio_distance: 4,
+        street_priority: 0,
         tv_cutoff: 0,
         street_cutoff: 0,
         shout_cutoff: 0,
@@ -174,6 +188,7 @@ impl Settings {
         position: 0,
         names: true,
         name_colors: true,
+        line_colors: 0,
         hide_for_game_lines: true,
         next_to_game_lines: true,
         delay_ms: 0,
@@ -223,6 +238,7 @@ impl Settings {
             "announcements" => Field::Switch(&mut self.announcements),
             "police_chases" => Field::Switch(&mut self.police_chases),
             "police_chatter" => Field::Switch(&mut self.police_chatter),
+            "headphones" => Field::Switch(&mut self.headphones),
             "other_radios" => Field::Switch(&mut self.other_radios),
             "song_names" => Field::Switch(&mut self.song_names),
             "lyrics" => Field::Switch(&mut self.lyrics),
@@ -231,6 +247,7 @@ impl Settings {
             "street_distance" => Field::Number(&mut self.street_distance, METERS),
             "conversation_distance" => Field::Number(&mut self.conversation_distance, CUTOFF),
             "police_radio_distance" => Field::Number(&mut self.police_radio_distance, CUTOFF),
+            "street_priority" => Field::Choice(&mut self.street_priority, PRIORITIES),
             "tv_cutoff" => Field::Number(&mut self.tv_cutoff, CUTOFF),
             "street_cutoff" => Field::Number(&mut self.street_cutoff, CUTOFF),
             "shout_cutoff" => Field::Number(&mut self.shout_cutoff, CUTOFF),
@@ -241,6 +258,7 @@ impl Settings {
             "position" => Field::Choice(&mut self.position, POSITIONS),
             "names" => Field::Switch(&mut self.names),
             "name_colors" => Field::Switch(&mut self.name_colors),
+            "line_colors" => Field::Choice(&mut self.line_colors, LINE_COLORS),
             "hide_for_game_lines" => Field::Switch(&mut self.hide_for_game_lines),
             "next_to_game_lines" => Field::Switch(&mut self.next_to_game_lines),
             "delay_ms" => Field::Number(&mut self.delay_ms, DELAY),
@@ -332,11 +350,11 @@ impl Settings {
                     _ => return Err("draw is auto, game or window".into()),
                 }
             }
-            // Until 1.3 there was one for both.
+            // Until 1.3 there was one for both. Everybody has that in their file,
+            // so a yes there doesn't ask for the chatter.
             None if key == "police_radio" => {
-                self.take("police_chases", value)
-                    .and_then(|()| self.take("police_chatter", value))
-                    .map_err(|_| "police_radio is yes or no")?;
+                self.take("police_chases", value).map_err(|_| "police_radio is yes or no")?;
+                self.police_chatter &= self.police_chases;
             }
             None => return Err(format!("there is no setting called {key}")),
         }
@@ -434,12 +452,13 @@ pub const FOR_SCENES: Settings = {
     s.tv_distance = 12;
     s.street_distance = 15;
     s.police_radio_distance = 0;
+    s.police_chatter = true;
     s
 };
 
 /// What a line in the file can begin with.
 #[cfg(test)]
-pub const KEYS: [&str; 40] = [
+pub const KEYS: [&str; 43] = [
     "language",
     "foreign_languages",
     "podcasts",
@@ -454,6 +473,7 @@ pub const KEYS: [&str; 40] = [
     "announcements",
     "police_chases",
     "police_chatter",
+    "headphones",
     "other_radios",
     "song_names",
     "lyrics",
@@ -462,6 +482,7 @@ pub const KEYS: [&str; 40] = [
     "street_distance",
     "conversation_distance",
     "police_radio_distance",
+    "street_priority",
     "tv_cutoff",
     "street_cutoff",
     "shout_cutoff",
@@ -472,6 +493,7 @@ pub const KEYS: [&str; 40] = [
     "position",
     "names",
     "name_colors",
+    "line_colors",
     "hide_for_game_lines",
     "next_to_game_lines",
     "delay_ms",
@@ -573,7 +595,7 @@ mod tests {
         for file in [shipped().replace('\r', ""), shipped().replace('\r', "").replace('\n', "\r\n")] {
             for key in KEYS.into_iter().filter(|k| *k != "draw") {
                 let mut s = Settings::default();
-                let to = if Settings::range(key).is_some() { 33 } else { i32::from(Settings::choices(key).is_some()) };
+                let to = if Settings::range(key).is_some() { 33 } else { 1 - s.get(key) };
                 s.set(key, to);
                 assert_eq!((s.get(key), s == Settings::default()), (to, false), "{key}");
                 let new = s.write(&[key], &file);
@@ -588,8 +610,12 @@ mod tests {
     }
 
     #[test]
-    fn the_old_switch_for_the_police_radio_counts_for_both() {
+    fn the_old_switch_for_the_police_radio_still_counts() {
         let mut s = Settings::default();
+        // It was on for everybody, and that doesn't ask for the chatter.
+        s.take("police_radio", "yes").unwrap();
+        assert_eq!(s, Settings::default());
+        s.take("police_chatter", "yes").unwrap();
         s.take("police_radio", "no").unwrap();
         assert_eq!((s.police_chases, s.police_chatter), (false, false));
         s.take("police_chases", "yes").unwrap();

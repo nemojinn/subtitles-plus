@@ -93,7 +93,7 @@
         <choice value="yes" label="Yes" />
       </row>
       <row label="Police chatter" help="The police radio while it's about other crimes in the city."
-           mode="restart" file="SubtitlesPlus.ini" key="police_chatter" kind="choice" default="yes">
+           mode="restart" file="SubtitlesPlus.ini" key="police_chatter" kind="choice" default="no">
         <choice value="no" label="No" />
         <choice value="yes" label="Yes" />
       </row>

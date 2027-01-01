@@ -38,7 +38,8 @@ phone_videos	Video del telefono	I video sul tuo telefono.
 street	Gente in strada	Ciò che si dice intorno a te: passanti, commessi, bande, polizia, e anche Jason e Lucia.
 announcements	Annunci	Ciò che dicono gli altoparlanti di autobus, treni e dell'ospedale.
 police_chases	Inseguimenti della polizia	La radio della polizia quando parla di te: la centrale, gli elicotteri e gli agenti.
-police_chatter	Altre chiamate della polizia	La radio della polizia quando parla di altri crimini in città.
+police_chatter	Altre chiamate della polizia	La radio della polizia quando parla di altri crimini in città. Di norma è disattivato.
+headphones	Cuffie isolanti dall'esterno	Niente da gente, annunci e televisori intorno a te mentre ascolti in cuffia. Jason, Lucia e la radio della polizia nelle orecchie restano. Di norma è attivo.
 other_radios	Radio vicine	Quelle intorno a te, come quella di casa, se la tua è spenta. Quelle delle altre auto non appaiono mai.
 song_names	Nome della canzone	Il titolo e l'artista quando inizia una canzone alla radio.
 lyrics	I tuoi testi	Mostra il testo di una canzone da un file .lrc che metti in SubtitlesPlus\lyrics. La mod non ne contiene.
@@ -48,6 +49,10 @@ tv_distance	Distanza TV, metri	Quanto deve essere vicino un televisore. Di norma
 street_distance	Distanza in strada, metri	Quanto deve essere vicina la gente. I muri aggiungono distanza. Per polizia, Jason, Lucia e le urla vale il doppio. Di norma è 12.
 conversation_distance	Distanza della conversazione, metri	Quanto deve essere vicino il resto di una conversazione già apparsa. 0 è il doppio della distanza in strada. Di norma è 0.
 police_radio_distance	Distanza radio della polizia, metri	Quanto deve essere vicina la radio di un agente o della sua auto. 0 è la distanza in strada. Di norma è 4.
+:Priority	Priorità
+street_priority	Priorità in strada	Quando parla più gente di quanta ce ne stia. Conversazione resta su quella che segui, Più vicino passa a chi è nettamente più vicino. Le chiamate su di te vengono prima.
+street_priority=conversation	Conversazione
+street_priority=nearest	Più vicino
 :Cutoff	Limite
 tv_cutoff	Limite TV, metri	A questa distanza un televisore perde il sottotitolo. 0 è poco più lontano di dove appare. Di norma è 0.
 street_cutoff	Limite in strada, metri	Lo stesso per la gente. 0 è poco più lontano di dove appare il sottotitolo. Di norma è 0.
@@ -77,6 +82,10 @@ position=top	In cima
 :Names	Nomi
 names	Nomi di chi parla	Chi sta parlando. Deve essere attiva anche l'opzione del gioco che mostra i nomi.
 name_colors	Colori dei nomi	Un colore per ogni persona. Se è disattivato, i nomi sono bianchi.
+line_colors	Colori delle righe	Tutta la riga nel colore di chi parla. Polizia in blu, Jason in arancione, Lucia in verde. Di norma è No.
+line_colors=off	No
+line_colors=police	Polizia
+line_colors=characters	Polizia e protagonisti
 :Game subtitles	Sottotitoli del gioco
 hide_for_game_lines	Radio e TV si fanno da parte	Niente righe di radio e TV mentre il gioco mostra una delle sue. Di norma è attivo.
 next_to_game_lines	Righe della strada accanto	La gente e la radio della polizia possono stare accanto alla riga del gioco. Se è disattivato, si fanno da parte anche loro. Di norma è attivo.

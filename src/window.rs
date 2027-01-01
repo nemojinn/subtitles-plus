@@ -43,8 +43,8 @@ fn plain(line: &str) -> String {
 }
 
 /// A line as the window needs it: name, color of the name, what goes in grey
-/// above the text, text.
-type Row = (String, [u8; 3], String, String);
+/// above the text, text, color of the text.
+type Row = (String, [u8; 3], String, String, [u8; 3]);
 /// A word, how far from the left it goes, and its color.
 type Word = (i32, String, [u8; 3]);
 
@@ -118,13 +118,13 @@ fn wrap(rows: &[Row], width: i32, px: i32) -> Option<Text> {
         let (space, line) = (measure(" ").cx, measure("Ag").cy);
         let limit = width * 62 / 100;
         let mut lines: Vec<(Vec<Word>, i32)> = Vec::new();
-        for (name, color, above, text) in rows {
+        for (name, color, above, text, color_of_text) in rows {
             lines.push((Vec::new(), 0));
             let name = (!name.is_empty()).then(|| (format!("{name}:"), *color));
             let words = |text: &str, color| text.split_whitespace().map(|w| (w.to_owned(), color)).collect::<Vec<_>>();
             let between = (!above.is_empty() && !text.is_empty()).then(|| ("\n".to_owned(), TEXT));
             let above = words(above, paint::GREY);
-            for (word, color) in name.into_iter().chain(above).chain(between).chain(words(text, TEXT)) {
+            for (word, color) in name.into_iter().chain(above).chain(between).chain(words(text, *color_of_text)) {
                 if word == "\n" {
                     lines.push((Vec::new(), 0));
                     continue;
@@ -277,7 +277,9 @@ fn rows(now: Instant) -> Vec<Row> {
         .filter(|w| w.until > now)
         .map(|w| {
             let name = w.name.clone().unwrap_or_default();
-            (name, color(w.color).unwrap_or(TEXT), w.above.clone().unwrap_or_default(), w.text.clone())
+            let color = color(w.color).unwrap_or(TEXT);
+            let [named, all] = [w.named, w.all].map(|has| if has { color } else { TEXT });
+            (name, named, w.above.clone().unwrap_or_default(), w.text.clone(), all)
         })
         .collect()
 }
@@ -289,7 +291,7 @@ fn top(look: &Look, width: i32, height: i32, ours: i32) -> i32 {
     }
     // Above what the game shows itself.
     let (size, texts) = &look.theirs;
-    let rows: Vec<Row> = texts.iter().map(|text| (String::new(), TEXT, String::new(), plain(text))).collect();
+    let rows: Vec<Row> = texts.iter().map(|text| (String::new(), TEXT, String::new(), plain(text), TEXT)).collect();
     let theirs = wrap(&rows, width, letters(*size, height)).map_or(0, |t| t.lines.len() as i32 * t.line + t.line / 2);
     let mut bottom = height * 9 / 100 + theirs;
     if look.position == 1 {

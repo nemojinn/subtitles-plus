@@ -120,7 +120,13 @@ pub const PAGE: &[Tab] = &[
                     ),
                     ("announcements", c"Announcements", c"What the speakers say on buses, trains and at the hospital."),
                     ("police_chases", c"Police chases", c"The police radio while it's about you: dispatch, helicopters and officers."),
-                    ("police_chatter", c"Police chatter", c"The police radio while it's about other crimes in the city."),
+                    ("police_chatter", c"Police chatter", c"The police radio while it's about other crimes in the city. Normal is off."),
+                    (
+                        "headphones",
+                        c"Headphones block surroundings",
+                        c"Nothing from people, announcements and TVs around you while you listen with headphones. Jason, Lucia and the \
+                          police radio in your ears still show. Normal is on.",
+                    ),
                     (
                         "other_radios",
                         c"Radios around you",
@@ -160,6 +166,15 @@ pub const PAGE: &[Tab] = &[
                         c"How close the radio of an officer or a police car has to be. 0 is the street distance. Normal is 4.",
                     ),
                 ],
+            ),
+            (
+                c"Priority",
+                &[(
+                    "street_priority",
+                    c"Street priority",
+                    c"When more people talk than there is room for. Conversation stays with the one you are following, Nearest \
+                      goes to whoever is clearly closer. Police calls about you go first.",
+                )],
             ),
             (
                 c"Cutoff",
@@ -218,6 +233,11 @@ pub const PAGE: &[Tab] = &[
                         c"Who is talking. The Speaker Name option in the game's own settings has to be on too.",
                     ),
                     ("name_colors", c"Name colors", c"A color per person. When this is off, names are white."),
+                    (
+                        "line_colors",
+                        c"Line colors",
+                        c"Whole lines in the color of the speaker. The police are blue, Jason is orange, Lucia is green. Normal is off.",
+                    ),
                 ],
             ),
             (
@@ -291,7 +311,7 @@ const OF_A_PRESET: [(&str, [i32; 3]); 17] = [
     ("street", [0, 1, 1]),
     ("announcements", [0, 1, 1]),
     ("police_chases", [0, 1, 1]),
-    ("police_chatter", [0, 1, 1]),
+    ("police_chatter", [0, 0, 1]),
     ("other_radios", [0, 1, 1]),
     ("song_names", [1, 1, 1]),
     ("radio_distance", [8, 8, 15]),
@@ -633,7 +653,7 @@ mod tests {
         p: Text, l: Text, _: Text, all: *const Text, n: u32, v: i32, f: OnChange, u: *mut c_void, o: *mut Handle,
     ) -> i32 {
         let last = unsafe { CStr::from_ptr(*all.add(n as usize - 1)) };
-        assert!([c"Grande", c"Everything", c"Italian", c"Translation only", c"Large", c"Dark", c"Shadow", c"Top"].contains(&last));
+        assert!([c"Grande", c"Everything", c"Italian", c"Translation only", c"Large", c"Dark", c"Shadow", c"Top", c"Nearest", c"Police and main characters"].contains(&last));
         put(p, l, v, Some((0, n as i32 - 1, 1)), Some((f, u as usize)), o)
     }
 
@@ -671,7 +691,10 @@ mod tests {
             if let Some((_, normal)) = about.split_once("Normal is ") {
                 let default = Settings::default().get(key);
                 let normal = normal.trim_end_matches('.');
-                assert!(normal == default.to_string() || normal == "on" && default == 1, "{key}");
+                assert!(
+                    normal == default.to_string() || normal == ["off", "on"][default.clamp(0, 1) as usize],
+                    "{key}"
+                );
             }
         }
     }
@@ -720,7 +743,7 @@ mod tests {
         let old = Table { size: std::mem::offset_of!(Table, _is_menu_open) as u32, _minor: 0, ..table() };
         let (_, missing) = unsafe { put_up(&old, &Settings::default(), &Texts::default()) }.unwrap();
         let up = UP.take();
-        assert_eq!((up.len(), missing), (1 + rows().count() - 18, 18)); // no headings, numbers or lists
+        assert_eq!((up.len(), missing), (1 + rows().count() - 20, 20)); // no headings, numbers or lists
         assert!(up.iter().all(|row| row.range.is_none()));
         let refused = |table: *const Table| unsafe { put_up(table, &Settings::default(), &Texts::default()) }.is_none();
         assert!(refused(std::ptr::null()));
@@ -759,7 +782,7 @@ mod tests {
         let page = Plain::new(&settings);
         assert_eq!(page.says(PRESET), 2);
         page.press(PRESET, 1);
-        let calm = ["jingles", "ads", "street", "announcements", "police_chases", "police_chatter", "other_radios"];
+        let calm = ["jingles", "ads", "street", "announcements", "police_chases", "other_radios"];
         assert_eq!(changes(&page, &mut settings, &mut own), calm);
         assert_eq!((page.says("street"), page.says("tv"), settings.size), (0, 1, 2));
         // One of them is different, so it's nobody's preset any more.

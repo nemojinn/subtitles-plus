@@ -40,9 +40,9 @@ static uint8_t *station(const char *name) { // one object per station, like the 
     all[i] = calloc(1, 0x800); strcpy(names[i], name); uint8_t *info = calloc(1, 64);
     *(uint32_t *)(info + 8) = joaat(name); *(uint8_t **)(all[i] + 0x360) = info;
     *(uint64_t **)(all[i] + 0x18) = list; return all[i]; }
-static void tune(const char *name) { *(uint8_t **)(manager + 0xf60) = name ? station(name) : 0; *(uint64_t *)(manager + 0xf90) = 0; manager[0x1000] = name != 0; }
-
 static uint8_t *taxi, *taxi_radio; // laid out the way 0x144fd45c0 looks up a vehicle's radio
+static void tune(const char *name) { /* at the wheel */ *(uint8_t **)(manager + 0xf60) = name ? station(name) : 0; *(uint8_t **)(manager + 0xf90) = name ? taxi : 0; manager[0x1000] = name != 0; }
+
 static void build_taxi(void) {
     enum { NUMBER = 0x123, WORDS = 0x14, ROW = 7, ROW_SIZE = 0x90, PLACE = 5, ITEM = 0x18 };
     taxi = calloc(1, 0x100); *(uint32_t *)(taxi + 0x9c) = 2 << 17 | NUMBER;
@@ -334,6 +334,7 @@ int main(int argc, char **argv) { // game.exe <mod.asi> <lines|videos|street|cha
         SAY("in a police car of our own"); put(player, -31, 127, 10); radio_sounds(CAR_RADIO, 1, 1); calls_in(5, 2013, FROM_RADIOS); wait(5); radio_sounds(CAR_RADIO, 1, 0);
         SAY("the game has a line of its own for this"); call(0, 3001, IN_EARS); wait(.1); line("Dispatch: Suspect is on foot near the Farm.", 2500); wait(4);
         SAY("Lucia talks meanwhile"); call(0, 3001, IN_EARS); wait(.1); line("~HC_0x00000333~Lucia:~s~ They're right behind us!", 2000); wait(4);
+        SAY("headphones on: an officer right here, one on a radio, and a call about us"); tune("radio_flash_fm"); *(uint64_t *)(manager + 0xf90) = 0; play(0, 601, 0); wait(.7); stand(5, -31, 131); says(5, 2003); call(0, 3001, IN_EARS); wait(3.5); tune(0); play(0, 0, 0); wait(1);
         SAY("a talk show on, a call and two officers"); tune("radio_flash_fm"); play(0, 601, 0); wait(.7); stand(5, -31, 131); says(2, 2003); says(5, 2003); call(0, 3001, IN_EARS); wait(3.5); tune(0); play(0, 0, 0); wait(1);
         SAY("pause menu"); call(0, 3003, IN_EARS); wait(1); pause(1); wait(3); SAY("back"); pause(0); wait(8);
         SAY("subtitles off"); *(int *)(o + 0x360) = 0; call(0, 3001, IN_EARS); wait(1); *(int *)(o + 0x360) = 2; wait(3);

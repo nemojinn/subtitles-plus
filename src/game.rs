@@ -427,12 +427,16 @@ impl Game {
         };
         let on = read::<u8>(manager + RADIO_ON).unwrap_or(0) != 0;
         let driving = pointer(manager + RADIO_TUNED).is_some();
-        let riding = !driving && pointer(manager + RADIO_VEHICLE).is_some();
+        let vehicle = pointer(manager + RADIO_VEHICLE).is_some();
+        let riding = !driving && vehicle;
+        // 0x140643db0: without a vehicle, the one they have with them is the only
+        // one that can be tuned.
+        let portable = on && driving && !vehicle;
         // Zero is a station we can't read. Podcasts still work then, since no
         // other car plays them.
         let name = self.station().and_then(Self::station_name);
         let station = name.or((driving || riding && on).then_some(0));
-        Radio { on, station, riding, ..Radio::default() }
+        Radio { on, station, riding, portable, ..Radio::default() }
     }
 
     fn station_name(station: usize) -> Option<u32> {

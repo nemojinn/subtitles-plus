@@ -709,12 +709,15 @@ impl Worker {
             self.diary.colors(&self.game, now);
             self.diary.waits(&self.game);
         }
+        // With headphones on, nobody hears a TV.
+        let mut settings = self.settings;
+        settings.tv &= !(settings.headphones && view.radio.portable);
         let (mut playing, notes) = {
             let mut screens = hook::screens();
             if view.paused {
                 screens.wait(now);
             }
-            (screens.look(now, library, &self.settings, &self.game), std::mem::take(&mut screens.notes))
+            (screens.look(now, library, &settings, &self.game), std::mem::take(&mut screens.notes))
         };
         notes.iter().for_each(|note| log!("{note}"));
         if let Some(playing) = &mut playing {
@@ -723,7 +726,7 @@ impl Worker {
         self.diary.wishes(playing.as_ref());
         let names = self.settings.names && self.speaker_names;
         let colors = self.settings.name_colors;
-        let captions = self.director.step(&self.settings, library, now, &heard, playing.as_ref(), &view);
+        let captions = self.director.step(&settings, library, now, &heard, playing.as_ref(), &view);
         let mut want: Vec<Want> = captions
             .iter()
             .filter_map(|c| {
@@ -748,6 +751,8 @@ impl Worker {
                     key: (c.clip, c.line),
                     name: who.map(|(name, _)| name.clone()),
                     color: who.filter(|_| colors).map(|(_, color)| *color),
+                    named: true,
+                    all: false,
                     above,
                     text,
                     since: now.checked_sub(Duration::from_millis(c.age_ms.into())).unwrap_or(now),
@@ -834,6 +839,8 @@ impl Worker {
                 key: (NOTICE, line),
                 name: None,
                 color: None,
+                named: true,
+                all: false,
                 above: None,
                 text: text.clone(),
                 since: *until - NOTE,
@@ -862,6 +869,8 @@ impl Worker {
                 key: (SONG, line.number),
                 name: None,
                 color: None,
+                named: true,
+                all: false,
                 above: None,
                 text: line.text,
                 since: line.since,
@@ -892,13 +901,16 @@ impl Worker {
         let screen = Screen {
             theirs: theirs.into_iter().map(|(_, line)| line).collect(),
             room: AT_ONCE.saturating_sub(want.len()),
+            muffled: self.settings.headphones && view.radio.portable,
             aside: !self.settings.next_to_game_lines && self.director.game_talks(now),
         };
         let said = self.street.step(&self.settings, now, talk, &news, &screen, &self.game);
         want.extend(said.into_iter().map(|s| Want {
             key: (STREET | s.key.0, s.key.1),
             name: s.name.filter(|_| names).map(|name| words.name(name)),
-            color: self.settings.name_colors.then_some(s.color),
+            color: Some(s.color),
+            named: self.settings.name_colors,
+            all: s.tint.is_some_and(|tint| tint <= self.settings.line_colors),
             above: None,
             text: s.text,
             since: s.since,
@@ -1136,13 +1148,14 @@ impl Diary {
             self.paused = view.paused;
             log!("{} (flags {:?})", if view.paused { "Paused" } else { "Back in the game" }, game.pause_flags());
         }
-        let Radio { on, station, riding, away, tracks } = &view.radio;
-        let state = (*on, *station, *riding, away.is_some());
+        let Radio { on, station, riding, portable, away, tracks } = &view.radio;
+        let state = (*on, *station, *riding || *portable, away.is_some());
         if self.station != Some(state) {
             self.station = Some(state);
             let name = station.map_or("nothing".into(), |station| Self::station_name(library, station));
             let whose = match away {
                 Some(meters) => format!(", {meters:.1} m away from you"),
+                None if *portable => ", with headphones".into(),
                 None if *riding => ", you aren't driving".into(),
                 None => String::new(),
             };

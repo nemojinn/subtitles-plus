@@ -13,7 +13,7 @@ use std::time::{Duration, Instant};
 
 use crate::clips::{ID, joaat_end, joaat_on};
 use crate::ears::{Key, News};
-use crate::settings::Settings;
+use crate::settings::{NEAREST, Settings};
 use crate::talk::{Talk, Voice};
 
 /// If we can't ask the game about a line, it gets this long to put up its own.
@@ -65,6 +65,12 @@ const SILENCE: Duration = Duration::from_secs(10);
 /// It may be this many times as far away as other lines, unless the settings say
 /// how far.
 const TALKS_ON: f32 = 2.0;
+/// Whoever talks next in a conversation begins within this long. Until then it keeps
+/// one of the places free.
+const ITS_TURN: Duration = Duration::from_millis(2500);
+/// How much closer somebody has to be to take the place of one who is up, if the
+/// nearest go first.
+const CLOSER: f32 = 1.5;
 /// Farther away than this, nobody can be heard: then it's the wrong person.
 const EARSHOT: f32 = 300.0;
 /// A line that is up stays until they're this much farther away than allowed,
@@ -216,6 +222,8 @@ pub struct Screen {
     pub theirs: Vec<String>,
     /// How many lines there may be next to ours, together with the game's.
     pub room: usize,
+    /// The player doesn't hear the world around, for the headphones.
+    pub muffled: bool,
     /// Ours step aside for the game's.
     pub aside: bool,
 }
@@ -227,6 +235,8 @@ pub struct Said {
     pub key: (u32, u32),
     pub name: Option<&'static str>,
     pub color: u8,
+    /// Which of `settings::LINE_COLORS` it takes for the text to have that color, too.
+    pub tint: Option<i32>,
     pub text: String,
     /// When its time came, and when that's over.
     pub since: Instant,
@@ -245,6 +255,8 @@ enum Speaker {
 /// Somebody who had a line up.
 struct Party {
     who: Speaker,
+    /// Which conversation they're in.
+    talk: u32,
     at: Option<[f32; 3]>,
     /// They were near enough by themselves. Only then do the people around them
     /// count, or it would go on through a whole crowd.
@@ -277,6 +289,8 @@ struct Speech {
     /// When the sound is over, or was cut off.
     ends: Instant,
     cut: bool,
+    /// Its stream ended early, but the game still plays it.
+    lasts: bool,
     /// When to look for the speaker.
     search: Instant,
     speaker: Option<Speaker>,
@@ -294,8 +308,11 @@ struct Speech {
     radio: Option<f32>,
     /// That's about the player, and not about somebody else in the city.
     chase: Option<bool>,
-    /// It's part of a conversation that was up.
+    /// It's part of a conversation that was up, this one.
     talks_on: bool,
+    talk: Option<u32>,
+    /// The headphones keep it out.
+    muffled: bool,
     /// It has been on screen, and since when it is.
     up: Option<Instant>,
     seen: bool,
@@ -321,6 +338,10 @@ struct Speech {
 pub struct Street {
     speeches: Vec<Speech>,
     parties: Vec<Party>,
+    /// How many conversations there were, and the one that the player follows, until
+    /// it has had nothing up for a while.
+    talks: u32,
+    follows: Option<(u32, Instant)>,
     count: u32,
     paused: Option<Instant>,
     /// Lines in a row whose speaker we didn't find.
@@ -465,6 +486,33 @@ impl Speech {
             _ => {}
         }
         self.ready = false;
+    }
+
+    /// A stream can end long before the sound does: the game decodes ahead, or goes on
+    /// in another one, which we can't recognise from the middle of a line. So as long
+    /// as the game says that it plays, it isn't cut off.
+    fn last(&mut self, now: Instant, all: Duration, clock: Clock) {
+        match clock {
+            Clock::Plays(_) if self.cut && now < self.began + all => {
+                (self.ends, self.cut, self.lasts) = (self.began + all, false, true);
+            }
+            Clock::Gone if self.lasts && now < self.ends => {
+                (self.ends, self.cut, self.lasts) = (now, true, false);
+            }
+            _ => {}
+        }
+    }
+
+    /// Headphones keep out everything but the voices that the game puts into the
+    /// player's ears, and those of the main characters.
+    fn outside(&self) -> bool {
+        let close = matches!(self.voice, Voice::Jason | Voice::Lucia) || self.person.is_some_and(|p| p.player);
+        !close && self.air != Some(Air::Ears) && self.how() != How::InEars
+    }
+
+    /// It goes before everybody else.
+    fn urgent(&self) -> bool {
+        self.air.is_some() && self.chase == Some(true)
     }
 
     /// The piece of its text for this moment, with when it comes and goes.
@@ -650,6 +698,15 @@ impl Speech {
         }
     }
 
+    /// See `Said::tint`.
+    fn tint(&self) -> Option<i32> {
+        match self.color() {
+            2 if self.voice != Voice::Tower => Some(1),
+            0 | 1 => Some(2),
+            _ => None,
+        }
+    }
+
     /// How late it was on screen, for the log.
     fn delay(&self) -> String {
         let Some(late) = self.late else {
@@ -714,6 +771,7 @@ impl Street {
     pub fn clear(&mut self) {
         self.speeches.clear();
         self.parties.clear();
+        self.follows = None;
         self.paused = None;
     }
 
@@ -739,12 +797,12 @@ impl Street {
         // It has to be from before the cut, or somebody says it once more.
         let goes_on = |s: &Speech| news.at < s.ends && apart(s) < MOVES;
         let echo = |s: &Speech| s.stream != news.stream && apart(s) < ECHO;
-        if let Some(s) = same.find(|s| if s.cut { goes_on(s) } else { echo(s) }) {
-            if s.cut {
+        if let Some(s) = same.find(|s| (s.cut || s.lasts) && goes_on(s) || !s.cut && echo(s)) {
+            if s.cut || s.lasts {
                 // It goes on, maybe after a moment without it.
                 s.began = news.at + s.began.saturating_duration_since(s.first);
                 s.ends = s.began + Duration::from_millis(talk.ms(clip).into());
-                (s.first, s.stream, s.cut, s.timed) = (news.at, news.stream, false, false);
+                (s.first, s.stream, s.cut, s.lasts, s.timed) = (news.at, news.stream, false, false, false);
             } else {
                 s.twin = Some(news.stream);
             }
@@ -770,6 +828,7 @@ impl Street {
             ready: false,
             ends: news.at + Duration::from_millis(talk.ms(clip).into()),
             cut: false,
+            lasts: false,
             search: now,
             speaker: None,
             person: None,
@@ -781,6 +840,8 @@ impl Street {
             radio: None,
             chase: None,
             talks_on: false,
+            talk: None,
+            muffled: false,
             up: None,
             seen: false,
             late: None,
@@ -833,23 +894,26 @@ impl Street {
     }
 
     /// Finds out which calls of the police radio are about the player.
-    fn sort(&mut self, now: Instant, game: &impl People) {
+    fn sort(&mut self, now: Instant, talk: &Talk, game: &impl People) {
         let open = |s: &Speech| s.air.is_some() && s.chase.is_none();
         if !self.speeches.iter().any(open) {
             return;
         }
-        // Headquarters and helicopters don't have the names of our files. But
-        // what they say is the only thing on the radio that nobody here says.
+        // Headquarters and helicopters don't have the names of our files, but the
+        // take is the same. And what they say is the only thing on the radio that
+        // nobody here says.
+        let sounds = if self.speeches.iter().any(|s| open(s) && s.voice.calls()) { game.sounds() } else { Vec::new() };
+        let by_take = |id: u32| sounds.iter().filter(|l| l.live && l.take & ID == id).find_map(|l| l.air);
         let calls = || {
             let people: Vec<_> = game.talkers().unwrap_or_default().into_iter().flat_map(|t| t.lines).collect();
             let theirs = |l: &Line| people.iter().any(|p| p.sound == l.sound);
-            let mut all = game.sounds().into_iter().filter(|l| l.live && !theirs(l)).filter_map(|l| l.air);
+            let mut all = sounds.iter().filter(|l| l.live && !theirs(l)).filter_map(|l| l.air);
             let first = all.next();
             first.filter(|&air| all.all(|other| other == air))
         };
         let calls = self.speeches.iter().any(|s| open(s) && s.voice.calls()).then(calls).flatten();
         for s in self.speeches.iter_mut().filter(|s| open(s)) {
-            let air = if s.voice.calls() { calls } else { s.line.and_then(|l| l.air) };
+            let air = if s.voice.calls() { by_take(talk.id(s.clip)).or(calls) } else { s.line.and_then(|l| l.air) };
             s.chase = match air {
                 Some(Air::Ears) => Some(true),
                 Some(Air::Around) if game.scanner() == Some(true) => Some(false),
@@ -906,15 +970,19 @@ impl Street {
                 s.noticed += gone;
             }
             self.parties.iter_mut().for_each(|p| p.until += gone);
+            self.follows = self.follows.map(|f| (f.0, f.1 + gone));
         }
         news.iter().for_each(|&n| self.hear(now, talk, n));
         self.find(now, talk, game);
-        self.sort(now, game);
+        self.sort(now, talk, game);
         self.speeches.retain(|s| s.wanted(settings));
         let theirs: Vec<_> = screen.theirs.iter().flat_map(|line| words_of_theirs(line)).collect();
         for s in &mut self.speeches {
             if let Some(line) = s.line.filter(|_| !s.timed) {
                 s.follow(now, game.clock(&line));
+            }
+            if let Some(line) = s.line.filter(|l| l.sound != 0 && (s.cut || s.lasts)) {
+                s.last(now, Duration::from_millis(talk.ms(s.clip).into()), game.clock(&line));
             }
             if let Some(line) = s.line.filter(|_| !matches!(s.own, Own::Nothing | Own::Shown)) {
                 // Once the sound is gone there's no more to learn.
@@ -959,15 +1027,20 @@ impl Street {
         // What keeps each of them off the screen.
         for s in &mut self.speeches {
             if !s.seen {
-                s.talks_on = self.parties.iter().any(|p| {
+                let with = self.parties.iter().filter(|p| {
                     let close = || s.person.and_then(|q| between(q.at?, p.at?)).is_some_and(|m| m <= TOGETHER);
                     Some(p.who) == s.speaker || p.near && close()
                 });
+                let ours = self.follows.map(|f| f.0);
+                s.talk = with.map(|p| p.talk).min_by_key(|talk| (Some(*talk) != ours, *talk));
+                s.talks_on = s.talk.is_some();
             }
+            s.muffled = screen.muffled && s.outside();
             let near = if s.up.is_some() { s.stays(settings) } else { s.away(settings) <= 1.0 };
             let known = s.known(now) || self.blind && s.voice != Voice::Announcement;
             let hurdle = match () {
                 _ if s.ready => "the sound",
+                _ if s.muffled => "the headphones",
                 _ if !known => "who says it",
                 _ if s.air.is_some() && s.chase.is_none() && settings.police_chases != settings.police_chatter => {
                     "what it is about"
@@ -982,9 +1055,13 @@ impl Street {
                 s.hurdle = hurdle;
             }
         }
-        // Who may be shown, the ones that are up first, and then the ones that
-        // are nearest for how far they carry.
-        let mut may: Vec<(bool, f32, usize)> = Vec::new();
+        // Who may be shown: what the police say about the player, and then the ones
+        // that are up, who they talk with, and the ones that are nearest for how far
+        // they carry. Or just those.
+        let nearest = settings.street_priority == NEAREST;
+        self.follows = self.follows.filter(|f| now < f.1);
+        let follows = self.follows.map(|f| f.0);
+        let mut may: Vec<(u8, f32, usize)> = Vec::new();
         for (i, s) in self.speeches.iter().enumerate().filter(|(_, s)| s.free) {
             // Whoever goes on with something else takes their last line down.
             let next = |n: &Speech| {
@@ -992,14 +1069,31 @@ impl Street {
             };
             let goes_on = || self.speeches.iter().any(|n| next(n) && n.piece(now, talk).is_some());
             if s.speaker.is_none() || now < s.ends || !goes_on() {
-                may.push((s.up.is_none(), s.away(settings), i));
+                let up = s.up.is_some();
+                // Those who talk with somebody count from farther away, but that
+                // doesn't bring them any closer.
+                let far = s.meters / settings.street_distance as f32;
+                let away = if nearest && s.talks_on { s.away(settings).max(far) } else { s.away(settings) };
+                let rank = match () {
+                    _ if s.urgent() => 0,
+                    _ if nearest || up => 1,
+                    _ if s.talk.is_some() && s.talk == follows => 2,
+                    _ => 3,
+                };
+                may.push((rank, if nearest && up { away / CLOSER } else { away }, i));
             }
         }
         may.sort_by(|a, b| a.0.cmp(&b.0).then(a.1.total_cmp(&b.1)));
         let mut said = Vec::new();
-        for &(new, _, i) in &may {
+        // The conversation has its place even while nobody in it says anything.
+        let goes_on = |s: &Speech| s.free && s.talk.is_some() && s.talk == follows;
+        let mut kept = usize::from(!nearest && follows.is_some() && !self.speeches.iter().any(goes_on));
+        for &(rank, _, i) in &may {
             let s = &mut self.speeches[i];
-            if said.len() >= room {
+            let new = s.up.is_none();
+            // There's always one for somebody else, too.
+            kept = kept.min(room.saturating_sub(1));
+            if said.len() + if rank == 3 { kept } else { 0 } >= room {
                 s.hurdle = "room";
                 continue;
             }
@@ -1011,7 +1105,7 @@ impl Street {
                 continue;
             }
             let (key, text) = ((s.number, piece), text.into());
-            said.push(Said { key, name: s.name(), color: s.color(), text, since, until });
+            said.push(Said { key, name: s.name(), color: s.color(), tint: s.tint(), text, since, until });
         }
         for s in &mut self.speeches {
             let shown = said.iter().any(|a| a.key.0 == s.number);
@@ -1022,9 +1116,23 @@ impl Street {
                 continue;
             };
             let near = person.sounds.unwrap_or(person.meters) <= settings.street_distance as f32;
-            match self.parties.iter_mut().find(|p| p.who == who) {
-                Some(p) => (p.at, p.near, p.until) = (person.at, near || p.near, now + SILENCE),
-                None => self.parties.push(Party { who, at: person.at, near, until: now + SILENCE }),
+            let talk = match self.parties.iter_mut().find(|p| p.who == who) {
+                Some(p) => {
+                    (p.at, p.near, p.until) = (person.at, near || p.near, now + SILENCE);
+                    p.talk
+                }
+                None => {
+                    let talk = s.talk.unwrap_or_else(|| {
+                        self.talks += 1;
+                        self.talks
+                    });
+                    self.parties.push(Party { who, talk, at: person.at, near, until: now + SILENCE });
+                    talk
+                }
+            };
+            s.talk = Some(talk);
+            if s.air.is_none() && self.follows.is_none_or(|f| f.0 == talk) {
+                self.follows = Some((talk, now + ITS_TURN));
             }
         }
         self.write_down(settings, now, talk);
@@ -1074,6 +1182,7 @@ impl Street {
                 Own::Due(_) if !s.ours(now, self.sure) => ", the game is about to show it itself",
                 _ if unknown && s.voice == Voice::Announcement => ", not shown since the game doesn't say where it is",
                 _ if unknown => ", not shown since we can't find out who says it",
+                _ if s.muffled => ", not shown because of the headphones",
                 _ if s.away(settings) > 1.0 => ", too far away",
                 _ if !s.ours(now, self.sure) => ", not shown since the game has a line up",
                 _ => ", no room for it",
@@ -1389,6 +1498,128 @@ mod tests {
     }
 
     #[test]
+    fn a_line_stays_while_the_game_plays_it() {
+        let mut c = corner();
+        // 1 is somewhere in this line when its stream ends, and the sound goes on.
+        c.puts(1, "cough", true, 5.0, true);
+        c.says(&[(1, 7)]);
+        assert_eq!(c.after(300), ["Man: Hey."]);
+        c.stops(1);
+        assert_eq!(c.after(2000), ["Man: Hey."]);
+        // Somebody else gets the stream, and the line isn't over.
+        c.puts(2, NAME, true, 6.0, false);
+        c.says(&[(1, 0)]);
+        assert_eq!(c.after(300), ["Man: Hey.", "Woman: Hi."]);
+        // Then the man really stops.
+        c.town.borrow_mut().clocks = vec![(1, Clock::Gone)];
+        c.after(400);
+        assert_eq!(c.street.speeches.iter().filter(|s| s.clip == 7).count(), 0);
+    }
+
+    /// Everybody in one place, this far from each other along a street.
+    fn stand(c: &Corner, people: &[(u32, f32)]) {
+        let mut town = c.town.borrow_mut();
+        for &(place, x) in people {
+            town.people.iter_mut().find(|p| p.0 == place).unwrap().1.at = Some([x, 0.0, 0.0]);
+        }
+    }
+
+    #[test]
+    fn keeps_to_a_conversation_or_to_the_nearest() {
+        for nearest in [false, true] {
+            let mut c = corner();
+            c.settings.street_priority = i32::from(nearest);
+            // Two talk to each other, and two others begin right next to the player.
+            c.puts(1, "cough", true, 12.0, true);
+            c.puts(2, "rant", true, 13.0, false);
+            stand(&c, &[(1, 12.0), (2, 13.0)]);
+            c.says(&[(1, 7), (2, 5)]);
+            assert_eq!(c.after(600), ["Man: Hey.", "Woman: First."]);
+            c.puts(3, NAME, true, 3.0, true);
+            stand(&c, &[(3, -3.0)]);
+            c.says(&[(3, 0)]);
+            let up = c.after(300);
+            // The one who is closest of the two stays.
+            let now: [&str; 2] = if nearest { ["Man: Hey.", "Man: Hi."] } else { ["Man: Hey.", "Woman: First."] };
+            assert_eq!(up, now);
+        }
+    }
+
+    #[test]
+    fn a_conversation_has_its_place_between_two_lines() {
+        let mut c = corner();
+        c.puts(1, NAME, true, 12.0, true);
+        stand(&c, &[(1, 12.0)]);
+        c.says(&[(1, 0)]);
+        assert_eq!(c.after(300), ["Man: Hi."]);
+        c.after(2200);
+        // Two strangers begin before there's an answer.
+        c.puts(3, "cough", true, 3.0, true);
+        c.puts(4, "rant", true, 4.0, true);
+        stand(&c, &[(3, -3.0), (4, -24.0)]);
+        c.says(&[(3, 7), (4, 5)]);
+        assert_eq!(c.after(600), ["Man: Hey."]);
+        c.puts(1, NAME, false, 12.0, true);
+        c.says(&[(2, 1)]);
+        c.puts(2, NAME, true, 13.0, false);
+        stand(&c, &[(2, 13.0)]);
+        assert_eq!(c.after(300), ["Man: Hey.", "Woman: Hello."]);
+    }
+
+    #[test]
+    fn the_police_go_first_if_it_is_about_the_player() {
+        for hunted in [true, false] {
+            let mut c = corner();
+            c.town.borrow_mut().hunted = hunted;
+            c.puts(1, "cough", true, 5.0, true);
+            c.puts(2, "rant", true, 6.0, false);
+            c.says(&[(1, 7), (2, 5)]);
+            assert_eq!(c.after(600), ["Man: Hey.", "Woman: First."]);
+            c.says(&[(3, radio(0))]);
+            let other = if hunted { "Dispatch: He's in a van." } else { "Woman: First." };
+            assert_eq!(c.after(300), ["Man: Hey.", other]);
+        }
+    }
+
+    #[test]
+    fn headphones_keep_the_world_out() {
+        let mut c = corner();
+        c.screen.muffled = true;
+        c.puts(1, NAME, true, 5.0, true);
+        c.puts(2, "get_in", true, 5.0, false);
+        c.says(&[(1, 0), (2, 4)]);
+        assert_eq!(c.after(300), ["Lucia: Get in!"]);
+        // The player takes them off.
+        c.screen.muffled = false;
+        assert_eq!(c.after(10), ["Man: Hi.", "Lucia: Get in!"]);
+        // The police radio in the ears stays, and that of an officer doesn't.
+        c.after(4000);
+        c.screen.muffled = true;
+        c.town.borrow_mut().radio = Some(2.0);
+        for (air, up) in [(Air::Ears, true), (Air::Around, false)] {
+            c.puts(1, "lost_them", true, 5.0, true);
+            c.calls_in(air);
+            c.says(&[(1, 8)]);
+            assert_eq!(!c.after(300).is_empty(), up);
+            c.after(4000);
+        }
+        assert!(c.street.notes.iter().any(|n| n.contains("not shown because of the headphones")));
+    }
+
+    #[test]
+    fn two_calls_at_once_are_told_apart() {
+        let mut c = corner();
+        (c.town.borrow_mut().scanner, c.settings.police_chatter) = (true, false);
+        let nowhere = Person { meters: 0.0, sounds: None, at: None, player: false, man: None, officer: false };
+        let call = |take: &str, air, sound| {
+            (Line { take: id(take), air: Some(air), ..line("no_name_of_ours", true, sound) }, nowhere)
+        };
+        c.town.borrow_mut().others = vec![call("backup_03", Air::Around, 8), call("suspect_seen_01", Air::Ears, 7)];
+        c.says(&[(1, radio(1)), (2, radio(0))]);
+        assert_eq!(c.after(300), ["Dispatch: He's in a van."]);
+    }
+
+    #[test]
     fn a_conversation_goes_on_farther_away() {
         // How far away the answer is and the two are from each other, with which
         // distance and cutoff, and whether it comes up.
@@ -1445,6 +1676,7 @@ mod tests {
         c.puts(1, "rant", true, 5.0, true);
         c.says(&[(1, 5)]);
         assert_eq!(c.after(600), ["Man: First."]);
+        c.town.borrow_mut().clocks = vec![(1, Clock::Gone)];
         c.stops(1);
         assert_eq!(c.after(1000), ["Man: First."]);
         assert!(c.after(200).is_empty());

@@ -17,6 +17,10 @@ pub struct Want {
     pub name: Option<String>,
     /// Index into the palette; `None` leaves the name white.
     pub color: Option<u8>,
+    /// The name has it.
+    pub named: bool,
+    /// The text has that color, too.
+    pub all: bool,
     /// In grey, on a line of its own above the text.
     pub above: Option<String>,
     pub text: String,
@@ -76,10 +80,13 @@ fn markup(w: &Want, color: Option<u32>, grey: Option<u32>) -> CString {
         (None, _) => String::new(),
     };
     let between = if above.is_empty() || w.text.is_empty() { "" } else { "~n~" };
-    let text = above + between + &w.text;
+    let text = match color.filter(|_| w.all && !w.text.is_empty()) {
+        Some(color) => format!("{above}{between}~HC_0x{color:08x}~{}~s~", w.text),
+        None => above + between + &w.text,
+    };
     let line = match (&w.name, color) {
-        (Some(name), Some(color)) => format!("~HC_0x{color:08x}~{name}:~s~ {text}"),
-        (Some(name), None) => format!("{name}: {text}"),
+        (Some(name), Some(color)) if w.named => format!("~HC_0x{color:08x}~{name}:~s~ {text}"),
+        (Some(name), _) => format!("{name}: {text}"),
         (None, _) => text,
     };
     CString::new(line).unwrap_or_default()
@@ -241,7 +248,17 @@ mod tests {
 
     fn want(line: u32, name: &str, color: u8, text: &str, until: Instant) -> Want {
         let name = (!name.is_empty()).then(|| name.into());
-        Want { key: (1, line), name, color: Some(color), above: None, text: text.into(), since: until, until }
+        Want {
+            key: (1, line),
+            name,
+            color: Some(color),
+            named: true,
+            all: false,
+            above: None,
+            text: text.into(),
+            since: until,
+            until,
+        }
     }
     const MS: Duration = Duration::from_millis(1);
 
@@ -253,6 +270,17 @@ mod tests {
         s.turn(t, &mut b);
         assert_eq!(b.texts(), ["~HC_0x0000abc1~Robyn:~s~ Hey.", "Alex: Yo."]);
         assert_eq!(b.lines[0].2, 1300);
+    }
+
+    #[test]
+    fn colors_the_name_or_all_of_it() {
+        let line = Want { name: Some("Officer".into()), ..want(1, "", 2, "Stop!", Instant::now()) };
+        let say = |w: &Want| markup(w, Some(0xab), None).into_string().unwrap();
+        assert_eq!(say(&line), "~HC_0x000000ab~Officer:~s~ Stop!");
+        let all = Want { all: true, ..line.clone() };
+        assert_eq!(say(&all), "~HC_0x000000ab~Officer:~s~ ~HC_0x000000ab~Stop!~s~");
+        assert_eq!(say(&Want { named: false, ..all.clone() }), "Officer: ~HC_0x000000ab~Stop!~s~");
+        assert_eq!(say(&Want { named: false, all: false, ..all }), "Officer: Stop!");
     }
 
     #[test]
