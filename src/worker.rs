@@ -273,6 +273,7 @@ fn work(module: usize, dir: &Path) {
         street: Street::default(),
         songs,
         song: songs::Follower::default(),
+        song_told: None,
         looked_at_songs: None,
         started: Instant::now(),
         round: Instant::now(),
@@ -354,6 +355,8 @@ struct Worker {
     /// The songs we know, and those that play.
     songs: Names,
     song: songs::Follower,
+    /// The last one whose name went up.
+    song_told: Option<u32>,
     looked_at_songs: Option<Instant>,
     /// When the last round began, how long after the one before, and whether
     /// there was nothing to do.
@@ -847,15 +850,24 @@ impl Worker {
         let aside = view.game_line && self.settings.hide_for_game_lines;
         let room = if view.playing && view.subtitles && !aside { AT_ONCE.saturating_sub(want.len()) } else { 0 };
         let lines = self.song.step(&self.settings, now, &self.songs, &view.radio, fresh, room);
-        want.extend(lines.into_iter().map(|line| Want {
-            key: (SONG, line.number),
-            name: None,
-            color: None,
-            above: line.name.then(|| line.text.clone()),
-            text: if line.name { String::new() } else { line.text },
-            since: line.since,
-            until: line.until,
-        }));
+        for line in lines {
+            if line.name {
+                // In the corner, as a note, and away from what people say.
+                if self.song_told.replace(line.number) != Some(line.number) {
+                    self.notes.push(line.text);
+                }
+                continue;
+            }
+            want.push(Want {
+                key: (SONG, line.number),
+                name: None,
+                color: None,
+                above: None,
+                text: line.text,
+                since: line.since,
+                until: line.until,
+            });
+        }
         self.song.notes.drain(..).for_each(|note| log!("{note}"));
     }
 

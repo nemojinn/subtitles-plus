@@ -43,9 +43,9 @@ lyrics	Vos propres paroles	Affiche les paroles d'une chanson depuis un fichier .
 :How close	À quelle distance
 radio_distance	Distance de la radio, mètres	À quelle distance doit être une radio dans la maison. Normal : 8.
 tv_distance	Distance de la télé, mètres	À quelle distance doit être une télé. Normal : 4.
-street_distance	Distance dans la rue, mètres	À quelle distance doivent être les gens. La police, Jason, Lucia et les cris comptent depuis le double. Normal : 4.
+street_distance	Distance dans la rue, mètres	À quelle distance doivent être les gens. Les murs ajoutent de la distance. La police, Jason, Lucia et les cris comptent depuis le double. Normal : 12.
 conversation_distance	Distance des conversations, mètres	À quelle distance doit être la suite d'une conversation déjà affichée. 0 : le double de la distance dans la rue. Normal : 0.
-police_radio_distance	Distance de la radio de police, mètres	À quelle distance doit être la radio d'un agent ou d'une voiture de police. 0 : la distance dans la rue. Normal : 0.
+police_radio_distance	Distance de la radio de police, mètres	À quelle distance doit être la radio d'un agent ou d'une voiture de police. 0 : la distance dans la rue. Normal : 4.
 :Cutoff	Limite
 tv_cutoff	Limite de la télé, mètres	À cette distance, une télé perd son sous-titre. 0 : un peu plus loin que là où il apparaît. Normal : 0.
 street_cutoff	Limite dans la rue, mètres	Pareil pour les gens. 0 : un peu plus loin que là où le sous-titre apparaît. Normal : 0.

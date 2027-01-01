@@ -18,6 +18,12 @@ use crate::settings::Settings;
 const A_SONG: u32 = 0x2be4_2a81;
 /// The name stays up this long, and has this long to find room.
 const TITLE: Duration = Duration::from_millis(5000);
+/// It has to have been playing for this long: one song fades into the next, and
+/// the game has that in its list before there's anything to hear.
+const HEARD: Duration = Duration::from_millis(3000);
+/// A radio that stands around may be this far away, as a share of from how far
+/// its subtitles show. Farther away, a song is just a murmur.
+const CLEAR: f32 = 0.6;
 const FIND_ROOM: Duration = Duration::from_secs(20);
 /// The same song isn't announced again until it has been gone for this long:
 /// the radio is off for a moment whenever somebody gets out of a car.
@@ -282,6 +288,8 @@ pub struct Follower {
     songs: Vec<Song>,
     /// The station, and since when it's on.
     station: Option<(u32, Instant)>,
+    /// Since when it is near enough to hear what song it plays.
+    clear: Option<Instant>,
     /// The last songs whose names we have shown, and when they last played.
     told: Vec<(u32, Instant)>,
     paused: Option<Instant>,
@@ -314,6 +322,7 @@ impl Follower {
             let gone = now.saturating_duration_since(since);
             for song in &mut self.songs {
                 (song.first, song.last) = (song.first + gone, song.last + gone);
+                self.clear = self.clear.map(|t| t + gone);
                 song.named = song.named.map(|t| t + gone);
                 song.at = song.at.map(|(ms, t)| (ms, t + gone));
             }
@@ -322,8 +331,11 @@ impl Follower {
         if self.station.map(|s| s.0) != station {
             self.station = station.map(|station| (station, now));
             self.songs.clear();
+            self.clear = None;
             self.clock.pause();
         }
+        let near = radio.away.is_none_or(|meters| meters <= settings.radio_distance as f32 * CLEAR);
+        self.clear = near.then(|| self.clear.unwrap_or(now));
         let Some((_, tuned)) = self.station else {
             return Vec::new();
         };
@@ -341,7 +353,11 @@ impl Follower {
         if let Some(told) = self.told.iter_mut().find(|t| t.0 == song.number) {
             told.1 = now;
         }
-        if settings.song_names && !song.quiet && lines.len() < room {
+        // When the player began to hear it.
+        let heard = self.clear.map(|clear| clear.max(song.first));
+        let clear = heard.is_some_and(|heard| now.saturating_duration_since(heard) >= HEARD);
+        let clear = clear || song.named.is_some();
+        if settings.song_names && !song.quiet && clear && lines.len() < room {
             let until = *song.named.get_or_insert(now + TITLE);
             if let Some((name, artist)) = names.names.get(&song.number).filter(|_| now < until) {
                 if !self.told.iter().any(|t| t.0 == song.number) {
@@ -353,7 +369,8 @@ impl Follower {
                 song.quiet = true;
             }
         }
-        song.quiet |= song.named.is_none() && now.saturating_duration_since(song.first) > FIND_ROOM;
+        song.quiet |=
+            song.named.is_none() && heard.is_some_and(|heard| now.saturating_duration_since(heard) > FIND_ROOM);
         let at = song.at.map(|(ms, then)| ms + now.saturating_duration_since(then).as_millis() as u32);
         let at = at.or_else(|| song.whole.then(|| now.saturating_duration_since(song.first).as_millis() as u32));
         if let Some(at) = at.filter(|_| settings.lyrics && lines.len() < room) {
@@ -521,8 +538,10 @@ mod tests {
         let mut car = Car::new("name");
         car.plays(SUZUKI);
         let name = ["\"First Song\" - Ann & Bob ft. Cy"];
+        // Nobody hears it yet.
+        assert!(car.after(2900).is_empty());
         assert_eq!(car.after(4900), name);
-        assert!(car.after(200).is_empty());
+        assert!(car.after(300).is_empty());
         // Out of the car and back in.
         car.radio.on = false;
         car.after(5000);
@@ -531,20 +550,40 @@ mod tests {
         // The next one begins while this one ends, and there's no room at first.
         car.radio.tracks.push(track(2, vec![0; 40]));
         car.room = 0;
-        assert!(car.after(3000).is_empty());
+        assert!(car.after(4000).is_empty());
         car.room = 1;
         assert_eq!(car.after(100), ["\"Second\" - Dee"]);
         car.radio.on = false;
         car.after(200_000);
         car.radio.on = true;
         car.radio.tracks.truncate(1);
-        assert_eq!(car.after(100), name);
+        assert_eq!(car.after(3200), name);
         car.settings.song_names = false;
         assert!(car.after(100).is_empty());
         // One without a name.
         car.settings.song_names = true;
         car.plays(77);
-        assert!(car.after(3000).is_empty());
+        assert!(car.after(8000).is_empty());
+    }
+
+    #[test]
+    fn a_murmur_has_no_name() {
+        let mut car = Car::new("murmur");
+        car.plays(SUZUKI);
+        // In the next room, and on and off at the edge of what counts.
+        for _ in 0..5 {
+            car.radio.away = Some(7.9);
+            assert!(car.after(8000).is_empty());
+            car.radio.on = false;
+            car.after(1000);
+            car.radio.on = true;
+        }
+        car.radio.away = Some(3.0);
+        assert!(car.after(2500).is_empty());
+        assert_eq!(car.after(1000), ["\"First Song\" - Ann & Bob ft. Cy"]);
+        // It stays up for somebody who walks away.
+        car.radio.away = Some(7.0);
+        assert_eq!(car.after(1000).len(), 1);
     }
 
     #[test]

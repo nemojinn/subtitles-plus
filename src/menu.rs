@@ -145,7 +145,7 @@ pub const PAGE: &[Tab] = &[
                     (
                         "street_distance",
                         c"Street distance, meters",
-                        c"How close people have to be. The police, Jason, Lucia and shouts count from twice as far. Normal is 4.",
+                        c"How close people have to be. Walls add to it. The police, Jason, Lucia and shouts count from twice as far. Normal is 12.",
                     ),
                     (
                         "conversation_distance",
@@ -155,7 +155,7 @@ pub const PAGE: &[Tab] = &[
                     (
                         "police_radio_distance",
                         c"Police radio distance, meters",
-                        c"How close the radio of an officer or a police car has to be. 0 is the street distance. Normal is 0.",
+                        c"How close the radio of an officer or a police car has to be. 0 is the street distance. Normal is 4.",
                     ),
                 ],
             ),
@@ -292,7 +292,7 @@ const OF_A_PRESET: [(&str, [i32; 3]); 15] = [
     ("song_names", [1, 1, 1]),
     ("radio_distance", [8, 8, 15]),
     ("tv_distance", [4, 4, 8]),
-    ("street_distance", [4, 4, 8]),
+    ("street_distance", [12, 12, 20]),
 ];
 
 /// The preset that these settings are, 0 if they aren't one.
@@ -765,10 +765,10 @@ mod tests {
         // Through all of them and back.
         page.press(PRESET, 3);
         assert_eq!(changes(&page, &mut settings, &mut own).len(), 9);
-        assert_eq!((page.says("tv"), page.says("street_distance"), settings.street_distance), (1, 8, 8));
+        assert_eq!((page.says("tv"), page.says("street_distance"), settings.street_distance), (1, 20, 20));
         page.press(PRESET, 0);
         assert_eq!(changes(&page, &mut settings, &mut own).len(), 9);
-        assert_eq!((settings.tv, settings.street, settings.street_distance, page.says(PRESET)), (false, false, 4, 0));
+        assert_eq!((settings.tv, settings.street, settings.street_distance, page.says(PRESET)), (false, false, 12, 0));
         // There is nothing to go back to.
         page.press(PRESET, 2);
         changes(&page, &mut settings, &mut own);

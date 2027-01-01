@@ -82,6 +82,9 @@ const VEHICLE_PARTS: usize = 0x28;
 const EXTRAS_SLOT: usize = 0x160;
 const EXTRAS_FUNCTION: usize = 0x04e6_da50;
 const EXTRAS: usize = 0x1b0;
+/// The same in people.
+const PERSON_EXTRAS_FUNCTION: usize = 0x0504_c120;
+const PERSON_EXTRAS: usize = 0x130;
 /// 0x144dd9c90: finds an extra by its hash and takes it from a pool.
 const EXTRA_RADIO: u32 = 0x6e24_e5b7;
 const EXTRA_POOL: usize = 0x0758_fc30;
@@ -160,6 +163,34 @@ const SOUND_READY: std::ops::RangeInclusive<u32> = 2..=4;
 const SOUND_PLAYS: u32 = 5;
 const SOUND_BEGAN: usize = 0x248 / 4;
 const VOICE_OWNER: usize = 0x40;
+/// How the world around changes a sound. The game's own subtitles go by it, too
+/// (0x1414196a0 and 0x144c9edb0). 0x145213c60 finds it for a sound of a voice:
+/// it is there, or it's that of a thing, or of the voice's own parts.
+const SOUND_AROUND: usize = 0x1b0 / 4;
+const SOUND_THING: usize = 0x1a4 / 4;
+const VOICE_PARTS: usize = 0x30;
+/// 0x144dd30d0: from a person to their parts. 0x144dd9c10 looks for this one,
+/// and has what we want there.
+const PERSON_PARTS: usize = 0x60;
+const EXTRA_AROUND: u32 = 0x02d8_98a9;
+const AROUND: usize = 0x68;
+/// There's an open way for the sound: where it comes in, and how many meters it
+/// has behind it by then.
+const AROUND_WAY: usize = 0x320; // 1
+const AROUND_PLACE: usize = 0x8;
+const AROUND_BEHIND: usize = 0x2b0;
+/// How much of it gets lost in walls, from 0 to 1.
+const AROUND_LOST: usize = 0xb40;
+/// How loud a line is by itself, for the log. 0x1405ce800 keeps it there, in
+/// lines of this kind.
+const LINE_VTABLE: usize = 0x0631_f0d0;
+const LINE_GAIN: usize = 0xa94;
+/// Most walls let something through. But nothing counts as farther away than
+/// this many times.
+const THROUGH: f32 = 0.05;
+/// Voices that belong to nobody and that the game doesn't tell us more about
+/// come out of houses, phones and the like. They sound this much farther away.
+const FROM_NOBODY: f32 = 3.0;
 /// The hash of the line's name with the take, and then the one without. The
 /// first we only know from looking: it was right for all of the police's lines
 /// in a log of 1.5.
@@ -297,19 +328,32 @@ impl Game {
     }
 
     fn vehicle_radio(&self, vehicle: usize) -> Option<usize> {
-        let number = read::<u32>(vehicle + ENTITY_NUMBER)?;
-        if number & 0x3e_0000 != VEHICLE_KIND {
-            return None;
-        }
-        let word = (number & 0x1_ffff).wrapping_mul(read(self.at(ROW_WORDS))?).wrapping_add(9) as usize;
-        let row = read::<u16>(pointer(self.at(ROWS))? + word * 2).filter(|&row| row != u16::MAX)?;
-        let table = pointer(self.at(VEHICLES))?;
+        Some(self.extra(self.parts(vehicle)?, EXTRA_RADIO)? + VEHICLE_RADIO)
+    }
+
+    /// The parts of a person or a vehicle that have to do with sound.
+    fn parts(&self, thing: usize) -> Option<usize> {
+        let number = read::<u32>(thing + ENTITY_NUMBER)?;
+        let (rows, words, table, parts) = match number & 0x3e_0000 {
+            VEHICLE_KIND => (ROWS, ROW_WORDS, VEHICLES, VEHICLE_PARTS),
+            PERSON_KIND => (PERSON_ROWS, PERSON_ROW_WORDS, PERSONS, PERSON_PARTS),
+            _ => return None,
+        };
+        let word = (number & 0x1_ffff).wrapping_mul(read(self.at(words))?).wrapping_add(9) as usize;
+        let row = read::<u16>(pointer(self.at(rows))? + word * 2).filter(|&row| row != u16::MAX)?;
+        let table = pointer(self.at(table))?;
         let row = usize::from(row).checked_mul(read::<u64>(table + 0x98)? as usize)?;
-        let parts = pointer(pointer(table + 0x90)?.checked_add(row)? + VEHICLE_PARTS)?;
-        if read::<u64>(pointer(parts)? + EXTRAS_SLOT)? != self.at(EXTRAS_FUNCTION) as u64 {
-            return None;
-        }
-        let extras = parts + EXTRAS;
+        pointer(pointer(table + 0x90)?.checked_add(row)? + parts)
+    }
+
+    /// One of their extras, by the hash of what it is.
+    fn extra(&self, parts: usize, what: u32) -> Option<usize> {
+        let function = read::<u64>(pointer(parts)? + EXTRAS_SLOT)? as usize;
+        let extras = match function.checked_sub(self.base)? {
+            EXTRAS_FUNCTION => parts + EXTRAS,
+            PERSON_EXTRAS_FUNCTION => parts + PERSON_EXTRAS,
+            _ => return None,
+        };
         if read::<u8>(extras + 0x46)? & 8 == 0 {
             return None;
         }
@@ -318,14 +362,48 @@ impl Game {
         if !copy(pointer(extras + 0x18)?, &mut pairs) {
             return None;
         }
-        let place = pairs.as_chunks::<2>().0.iter().find(|pair| pair[0] == EXTRA_RADIO)?[1] as usize & 0xffff;
+        let place = pairs.as_chunks::<2>().0.iter().find(|pair| pair[0] == what)?[1] as usize & 0xffff;
         let pool = pointer(self.at(EXTRA_POOL))?;
         let state = read::<u32>(pointer(pool + 0x28)? + place * 4)?;
         if read::<u32>(pool + 0x30)? & !state != 0 {
             return None;
         }
-        let extra = pointer(pointer(pool)? + place * read::<u32>(pool + 8)? as usize)?;
-        Some(extra + VEHICLE_RADIO)
+        pointer(pointer(pool)? + place * read::<u32>(pool + 8)? as usize)
+    }
+
+    /// How far away something in this place sounds to the player: walls make it
+    /// more, and so does the way around them.
+    fn sounds_away(around: usize, place: [f32; 3], player: [f32; 3]) -> Option<f32> {
+        let lost = read::<f32>(around + AROUND_LOST).filter(|lost| (0.0..=1.0).contains(lost))?;
+        let (from, behind) = if read::<u8>(around + AROUND_WAY)? & 1 != 0 {
+            let mut way = [0u32; 3];
+            let behind = read::<f32>(around + AROUND_BEHIND).filter(|m| (0.0..1000.0).contains(m))?;
+            (copy(around + AROUND_PLACE, &mut way).then(|| way.map(f32::from_bits))?, behind)
+        } else {
+            (place, 0.0)
+        };
+        // That can't be shorter than straight through the wall.
+        let meters = (between(from, player)? + behind).max(between(place, player)?);
+        Some(meters / (1.0 - lost).max(THROUGH))
+    }
+
+    /// What is around a person or a vehicle.
+    fn around(&self, parts: usize) -> Option<usize> {
+        pointer(self.extra(parts, EXTRA_AROUND)? + AROUND)
+    }
+
+    /// ... and around a sound of a voice.
+    fn around_sound(&self, words: &[u32; SOUND_WORDS]) -> Option<usize> {
+        let thing = || self.around(self.parts(self.thing(words[SOUND_THING])?)?);
+        let voice = || self.around(pointer(address(wide(words, SOUND_VOICE))? + VOICE_PARTS)?);
+        address(wide(words, SOUND_AROUND)).or_else(thing).or_else(voice)
+    }
+
+    /// How loud a line is by itself, from 0 to 1.
+    fn gain(&self, words: &[u32; SOUND_WORDS]) -> Option<f32> {
+        let line = address(wide(words, SOUND_LINE))?;
+        let known = read::<u64>(line)? == self.at(LINE_VTABLE) as u64;
+        read::<f32>(line + LINE_GAIN).filter(|gain| known && (0.0..=1.0).contains(gain))
     }
 
     pub fn radio(&self) -> Radio {
@@ -809,9 +887,12 @@ impl People for Game {
         }
         let player = pointer(self.at(PLAYER))?;
         let looks = self.looks(owner);
+        let (at, ours) = (Self::position(owner)?, Self::position(player)?);
+        let around = self.parts(owner).and_then(|parts| self.around(parts));
         Some(Person {
-            meters: Self::apart(owner, player)?,
-            at: Self::position(owner),
+            meters: between(at, ours)?,
+            sounds: around.and_then(|around| Self::sounds_away(around, at, ours)),
+            at: Some(at),
             player: owner == player,
             man: looks.map(|l| l.0),
             officer: looks.is_some_and(|l| l.1),
@@ -829,8 +910,13 @@ impl People for Game {
         // One without a place is as loud wherever the player goes.
         let place = [words[0], words[1], words[2]].map(f32::from_bits);
         let nowhere = place == [0.0; 3];
+        let ours = Self::position(player)?;
+        let meters = if nowhere { 0.0 } else { between(place, ours)? };
+        let sounds = self.around_sound(&words).filter(|_| !nowhere);
+        let sounds = sounds.and_then(|around| Self::sounds_away(around, place, ours));
         Some(Person {
-            meters: if nowhere { 0.0 } else { between(place, Self::position(player)?)? },
+            meters,
+            sounds: sounds.or_else(|| (owner.is_none() && !nowhere).then_some(meters * FROM_NOBODY)),
             at: (!nowhere).then_some(place),
             player: owner == Some(player),
             man: looks.map(|l| l.0),
@@ -880,6 +966,15 @@ impl People for Game {
         let front: String = fronts.iter().filter_map(|f| Self::letters(f)).collect();
         let texts = Self::texts(&words).unwrap_or_default();
         texts.iter().filter_map(|t| Some((t[TEXT_DUE], front.clone() + &Self::letters(t)?))).collect()
+    }
+
+    fn gain(&self, line: &Line) -> Option<f32> {
+        Self::sound_of(line).and_then(|words| Game::gain(self, &words))
+    }
+
+    fn aboard(&self) -> bool {
+        let radio = Game::radio(self);
+        radio.riding && !radio.on
     }
 
     fn radio(&self) -> Option<f32> {

@@ -76,7 +76,7 @@ const LOST: u32 = 12;
 /// may be this many times as far away.
 const FARTHER: f32 = 2.0;
 /// The same for announcements, if we can tell where they come from.
-const ANNOUNCED: f32 = 5.0;
+const ANNOUNCED: f32 = 2.0;
 /// Plenty in one place, and enough to learn from in the log.
 const MOST: usize = 64;
 const NOTES: u32 = 600;
@@ -165,6 +165,8 @@ pub enum Clock {
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Person {
     pub meters: f32,
+    /// How far away they sound, with what is in between; `None` if we can't tell.
+    pub sounds: Option<f32>,
     pub at: Option<[f32; 3]>,
     /// The one the player plays.
     pub player: bool,
@@ -183,6 +185,10 @@ pub trait People {
     fn sounds(&self) -> Vec<Line>;
     /// Where the sound of a line comes from, as long as it's there.
     fn source(&self, line: &Line) -> Option<Person>;
+    /// How loud it is by itself, from 0 to 1. For the log.
+    fn gain(&self, line: &Line) -> Option<f32>;
+    /// The player rides in something that has no radio, like a bus.
+    fn aboard(&self) -> bool;
     fn clock(&self, line: &Line) -> Clock;
     fn own(&self, line: &Line) -> Own;
     /// What the game's own subtitle for a line says, piece by piece, each with
@@ -272,8 +278,11 @@ struct Speech {
     person: Option<Person>,
     /// The game's idea of this line.
     line: Option<Line>,
-    /// How far away it is, as far as we know.
+    /// How far away it sounds, as far as we know.
     meters: f32,
+    gain: Option<f32>,
+    /// The player is in something that could be where it comes from.
+    aboard: bool,
     /// It's on the police radio, whether the game says so or not. If it comes
     /// out of those around, the nearest one is this far away.
     air: Option<Air>,
@@ -473,9 +482,14 @@ impl Speech {
     }
 
     /// Those who are heard only by the player, or are the player, count
-    /// whether we know where they are or not.
+    /// whether we know where they are or not. The game gets announcements ready
+    /// for every bus in the city, near or not.
     fn needs_speaker(&self) -> bool {
-        matches!(self.voice, Voice::Anyone | Voice::Officer)
+        match self.voice {
+            Voice::Anyone | Voice::Officer => true,
+            Voice::Announcement => !self.aboard,
+            _ => false,
+        }
     }
 
     /// Whether the settings ask for lines like this. An officer may be on the
@@ -641,7 +655,10 @@ impl Speech {
                     How::Megaphone => " with a megaphone",
                     How::InEars => " in your ears,",
                 };
-                format!("{who}{how} {:.1} m away", p.meters)
+                let sounds = p.sounds.filter(|sounds| sounds - p.meters >= 0.1);
+                let sounds = sounds.map_or(String::new(), |m| format!(", sounds like {m:.1}"));
+                let gain = self.gain.map_or(String::new(), |gain| format!(", gain {gain:.2}"));
+                format!("{who}{how} {:.1} m away{sounds}{gain}", p.meters)
             }
             None => who.into(),
         };
@@ -737,6 +754,8 @@ impl Street {
             person: None,
             line: None,
             meters: 0.0,
+            gain: None,
+            aboard: false,
             air: voice.on_radio().then_some(Air::Ears),
             radio: None,
             talks_on: false,
@@ -870,7 +889,13 @@ impl Street {
                 None => None,
             };
             s.person = person.or(s.person);
-            s.meters = s.person.map_or(s.meters, |p| p.meters);
+            s.meters = s.person.map_or(s.meters, |p| p.sounds.unwrap_or(p.meters));
+            if s.gain.is_none() && !s.noted {
+                s.gain = s.line.and_then(|line| game.gain(&line)).filter(|&gain| gain > 0.0);
+            }
+            if s.voice == Voice::Announcement && s.speaker.is_none() {
+                s.aboard = now >= s.first + WAIT && game.aboard();
+            }
             if s.air == Some(Air::Around) {
                 s.radio = game.radio();
             }
@@ -889,7 +914,7 @@ impl Street {
                 });
             }
             let near = if s.up.is_some() { s.stays(settings) } else { s.away(settings) <= 1.0 };
-            let known = s.known(now) || self.blind;
+            let known = s.known(now) || self.blind && s.voice != Voice::Announcement;
             let hurdle = match () {
                 _ if s.ready => "the sound",
                 _ if !known => "who says it",
@@ -942,7 +967,7 @@ impl Street {
             let Some((who, person)) = s.speaker.zip(s.person).filter(|(_, p)| shown && !p.player) else {
                 continue;
             };
-            let near = person.meters <= settings.street_distance as f32;
+            let near = person.sounds.unwrap_or(person.meters) <= settings.street_distance as f32;
             match self.parties.iter_mut().find(|p| p.who == who) {
                 Some(p) => (p.at, p.near, p.until) = (person.at, near || p.near, now + SILENCE),
                 None => self.parties.push(Party { who, at: person.at, near, until: now + SILENCE }),
@@ -984,7 +1009,7 @@ impl Street {
             }
             s.noted = true;
             let unknown = s.speaker.is_none() && s.needs_speaker();
-            if unknown {
+            if unknown && s.voice != Voice::Announcement {
                 self.lost += 1;
             }
             let why = match s.own {
@@ -993,6 +1018,7 @@ impl Street {
                 Own::Shown => ", the game shows it itself",
                 _ if s.cut && s.ends < s.began + LEAST => ", cut off before there was anything to hear",
                 Own::Due(_) if !s.ours(now, self.sure) => ", the game is about to show it itself",
+                _ if unknown && s.voice == Voice::Announcement => ", not shown since the game doesn't say where it is",
                 _ if unknown => ", not shown since we can't find out who says it",
                 _ if s.away(settings) > 1.0 => ", too far away",
                 _ if !s.ours(now, self.sure) => ", not shown since the game has a line up",
@@ -1043,6 +1069,7 @@ mod tests {
         own: Vec<(usize, Own)>,
         own_text: Vec<(u32, String)>,
         radio: Option<f32>,
+        aboard: bool,
         /// The log is to have a closer look at what the police say.
         curious: bool,
     }
@@ -1060,6 +1087,12 @@ mod tests {
         }
         fn source(&self, line: &Line) -> Option<Person> {
             self.borrow().others.iter().find(|o| o.0 == *line).map(|o| o.1)
+        }
+        fn gain(&self, _: &Line) -> Option<f32> {
+            None
+        }
+        fn aboard(&self) -> bool {
+            self.borrow().aboard
         }
         fn clock(&self, line: &Line) -> Clock {
             let plays = if line.sound == 0 { Clock::Gone } else { Clock::Plays(None) };
@@ -1146,8 +1179,10 @@ mod tests {
             // The sound of a line that is over is gone.
             let lines = vec![super::tests::line(line, live, if live { place as usize } else { 0 })];
             town.talkers.push(Talker { place, owner: 0x1000 + place as usize, lines });
-            town.people
-                .push((place, Person { meters, at: None, player: meters == 0.0, man: Some(man), officer: false }));
+            town.people.push((
+                place,
+                Person { meters, sounds: None, at: None, player: meters == 0.0, man: Some(man), officer: false },
+            ));
         }
         /// The one who came last says it like this, and may be with the police.
         fn like(&self, how: How, officer: bool) {
@@ -1515,7 +1550,7 @@ mod tests {
     #[test]
     fn finds_those_who_are_not_in_the_list() {
         let mut c = corner();
-        let guest = |meters| Person { meters, at: None, player: false, man: None, officer: false };
+        let guest = |meters| Person { meters, sounds: None, at: None, player: false, man: None, officer: false };
         c.town.borrow_mut().others = vec![
             (line(NAME, true, 7), guest(40.0)),
             (line(NAME, true, 8), Person { man: Some(false), ..guest(4.0) }),
@@ -1551,21 +1586,47 @@ mod tests {
     }
 
     #[test]
-    fn announcements_need_nobody() {
+    fn announcements_come_from_somewhere() {
         let mut c = corner();
+        // They are for every bus in the city.
+        c.says(&[(1, 10)]);
+        assert!(c.after(3000).is_empty());
+        c.town.borrow_mut().aboard = true;
         c.says(&[(1, 10)]);
         assert!(c.after(150).is_empty());
         assert_eq!(c.after(100), ["Announcement: Thank you."]);
         c.after(3000);
         // Unless we know where the speaker is.
-        let place = |meters| Person { meters, at: None, player: false, man: None, officer: false };
-        for (meters, shows) in [(60.0, true), (90.0, false)] {
+        let place = |meters| Person { meters, sounds: None, at: None, player: false, man: None, officer: false };
+        c.town.borrow_mut().aboard = false;
+        for (meters, shows) in [(25.0, true), (60.0, false)] {
             c.town.borrow_mut().others = vec![(line("bus_arrives", true, 7), place(meters))];
             c.says(&[(1, 10)]);
             assert_eq!(!c.after(300).is_empty(), shows);
             c.after(3000);
         }
-        assert_eq!(c.log()[2], "Street, Announcement 90.0 m away, too far away: Thank you.");
+        let log = c.log();
+        assert_eq!(log[0], "Street, Announcement, not shown since the game doesn't say where it is: Thank you.");
+        assert_eq!(log[3], "Street, Announcement 60.0 m away, too far away: Thank you.");
+    }
+
+    #[test]
+    fn goes_by_how_far_away_it_sounds() {
+        let mut c = corner();
+        c.puts(1, NAME, true, 5.0, true);
+        c.town.borrow_mut().people[0].1.sounds = Some(40.0);
+        c.says(&[(1, 0)]);
+        assert!(c.after(3000).is_empty());
+        // Through the door.
+        c.town.borrow_mut().people[0].1.sounds = Some(7.0);
+        c.says(&[(1, 0)]);
+        assert_eq!(c.after(300), ["Man: Hi."]);
+        c.after(3000);
+        let log = [
+            "Street, Man 5.0 m away, sounds like 40.0, too far away: Hi.",
+            "Street, Man 5.0 m away, sounds like 7.0: Hi.",
+        ];
+        assert_eq!(c.log(), log);
     }
 
     #[test]
@@ -1812,7 +1873,7 @@ mod tests {
         c.after(3000);
         // Without a place.
         let caller = Line { air: Some(Air::Ears), ..line("stop_police", true, 7) };
-        let nowhere = Person { meters: 0.0, at: None, player: false, man: None, officer: false };
+        let nowhere = Person { meters: 0.0, sounds: None, at: None, player: false, man: None, officer: false };
         c.town.borrow_mut().others = vec![(caller, nowhere)];
         c.puts(1, "cough", true, 5.0, true);
         c.says(&[(1, 2)]);
@@ -1863,7 +1924,7 @@ mod tests {
         }
         // Without a place it isn't in our ears.
         let caller = Line { air: Some(Air::Around), ..line("stop_police", true, 7) };
-        let nowhere = Person { meters: 0.0, at: None, player: false, man: None, officer: false };
+        let nowhere = Person { meters: 0.0, sounds: None, at: None, player: false, man: None, officer: false };
         c.town.borrow_mut().others = vec![(caller, nowhere)];
         c.town.borrow_mut().radio = Some(20.0);
         c.says(&[(1, 2)]);

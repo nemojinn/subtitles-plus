@@ -155,9 +155,9 @@ impl Settings {
         lyrics: true,
         radio_distance: 8,
         tv_distance: 4,
-        street_distance: 4,
+        street_distance: 12,
         conversation_distance: 0,
-        police_radio_distance: 0,
+        police_radio_distance: 4,
         tv_cutoff: 0,
         street_cutoff: 0,
         shout_cutoff: 0,
@@ -419,6 +419,7 @@ pub const FOR_SCENES: Settings = {
     let mut s = Settings::NEW;
     s.tv_distance = 12;
     s.street_distance = 15;
+    s.police_radio_distance = 0;
     s
 };
 

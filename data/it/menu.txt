@@ -43,9 +43,9 @@ lyrics	I tuoi testi	Mostra il testo di una canzone da un file .lrc che metti in 
 :How close	Quanto vicino
 radio_distance	Distanza radio, metri	Quanto deve essere vicina una radio in casa. Di norma è 8.
 tv_distance	Distanza TV, metri	Quanto deve essere vicino un televisore. Di norma è 4.
-street_distance	Distanza in strada, metri	Quanto deve essere vicina la gente. Per polizia, Jason, Lucia e le urla vale il doppio. Di norma è 4.
+street_distance	Distanza in strada, metri	Quanto deve essere vicina la gente. I muri aggiungono distanza. Per polizia, Jason, Lucia e le urla vale il doppio. Di norma è 12.
 conversation_distance	Distanza della conversazione, metri	Quanto deve essere vicino il resto di una conversazione già apparsa. 0 è il doppio della distanza in strada. Di norma è 0.
-police_radio_distance	Distanza radio della polizia, metri	Quanto deve essere vicina la radio di un agente o della sua auto. 0 è la distanza in strada. Di norma è 0.
+police_radio_distance	Distanza radio della polizia, metri	Quanto deve essere vicina la radio di un agente o della sua auto. 0 è la distanza in strada. Di norma è 4.
 :Cutoff	Limite
 tv_cutoff	Limite TV, metri	A questa distanza un televisore perde il sottotitolo. 0 è poco più lontano di dove appare. Di norma è 0.
 street_cutoff	Limite in strada, metri	Lo stesso per la gente. 0 è poco più lontano di dove appare il sottotitolo. Di norma è 0.
