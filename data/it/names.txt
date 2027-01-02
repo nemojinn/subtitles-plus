@@ -8,7 +8,7 @@ Tower	Torre
 Officer	Agente
 Woman	Donna
 Man	Uomo
-Someone	Qualcuno
+Stranger	Sconosciuto
 Jason	Jason
 Lucia	Lucia
 Announcement	Annuncio

@@ -12,7 +12,7 @@ use windows_sys::Win32::UI::HiDpi::{DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, 
 use windows_sys::Win32::UI::WindowsAndMessaging::*;
 use windows_sys::core::{BOOL, w};
 
-use crate::card::{self, Card, Letters};
+use crate::card::{self, Card, Letters, Style};
 use crate::log::log;
 use crate::paint;
 use crate::vicehook::stage;
@@ -282,7 +282,7 @@ fn letters_of(text: &str, px: i32, bold: bool, widest: i32) -> Option<Letters> {
 }
 
 /// The card for a song, as large as the game's window needs it.
-pub fn card(name: &str, artist: &str) -> Option<Card> {
+pub fn card(style: Style, name: &str, artist: &str) -> Option<Card> {
     let mut r = RECT::default();
     // SAFETY: asks for the size of a window, in real pixels.
     unsafe {
@@ -292,7 +292,7 @@ pub fn card(name: &str, artist: &str) -> Option<Card> {
         }
         SetThreadDpiAwarenessContext(before);
     }
-    card::paint((r.right, r.bottom), name, artist, letters_of)
+    card::paint((r.right, r.bottom), style, name, artist, letters_of)
 }
 
 unsafe extern "system" fn on_message(window: HWND, message: u32, wp: WPARAM, lp: LPARAM) -> LRESULT {

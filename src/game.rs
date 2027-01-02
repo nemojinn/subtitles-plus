@@ -290,6 +290,10 @@ const PERSON_OFFICER: usize = 0x3c; // 1
 const PERSON_LAW: usize = 0x4a;
 const LAW: usize = 0x4a0;
 const LAW_STARS: usize = 0x5f2c;
+/// 0x1409af9a0: in there, too, is what somebody is wanted for, with a mark in the
+/// lowest bits. 0x1410a9b90 reads from it who it was.
+const LAW_CASE: usize = 0x8;
+const CASE_WHO: usize = 0x9c;
 
 /// 0x141b713d0, the text tag parser: colors by the hash of their name.
 const COLORS: usize = 0x09e2_4db8;
@@ -764,10 +768,24 @@ impl Game {
         pointer(table + kind)?.checked_add(usize::from(row).checked_mul(read::<u64>(table + kind + 8)? as usize)?)
     }
 
+    /// The player's number, and what the law has on them.
+    fn law(&self) -> Option<(u32, usize)> {
+        let number = read::<u32>(pointer(self.at(PLAYER))? + ENTITY_NUMBER)?;
+        Some((number, (number & 0x3e_0000 == PERSON_KIND).then(|| self.row(number, PERSON_LAW, LAW))??))
+    }
+
+    /// Whether there's a case against the player.
+    fn case(&self) -> Option<bool> {
+        let (number, law) = self.law()?;
+        match read::<u64>(law + LAW_CASE)? & !15 {
+            0 => Some(false),
+            case => read::<u32>(address(case)? + CASE_WHO).map(|who| who == number),
+        }
+    }
+
     /// The player's stars.
     fn stars(&self) -> Option<i32> {
-        let number = read::<u32>(pointer(self.at(PLAYER))? + ENTITY_NUMBER)?;
-        let law = (number & 0x3e_0000 == PERSON_KIND).then(|| self.row(number, PERSON_LAW, LAW))??;
+        let (_, law) = self.law()?;
         read::<i32>(law + LAW_STARS).filter(|stars| (0..=6).contains(stars))
     }
 
@@ -1017,6 +1035,10 @@ impl People for Game {
         self.stars().map(|stars| stars > 0)
     }
 
+    fn reported(&self) -> bool {
+        self.case() == Some(true)
+    }
+
     fn scanner(&self) -> Option<bool> {
         Game::scanner(self)
     }
@@ -1036,7 +1058,7 @@ impl People for Game {
             Some(meters) => format!("nearest radio {meters:.0} m"),
             None => "no list of radios".into(),
         }];
-        all.push(format!("stars {:?}, scanner {:?}", self.stars(), self.scanner()));
+        all.push(format!("stars {:?}, case {:?}, scanner {:?}", self.stars(), self.case(), self.scanner()));
         let calls = Self::list([CALLS, CALLS + 8].map(|at| read(self.at(at)).unwrap_or(0)));
         let of = |call: usize| [CALL_TOPIC, CALL_EARS, CALL_WAY].map(|at| read::<u32>(call + at).unwrap_or(u32::MAX));
         let calls: Vec<_> = calls.into_iter().map(of).collect();

@@ -225,6 +225,15 @@ pub const PAGE: &[Tab] = &[
                 ],
             ),
             (
+                c"Song name",
+                &[
+                    ("song_position", c"Song position", c"Where the name of a song comes up. Left is above the map. Normal is left."),
+                    ("song_size", c"Song size", c"How large it is. Normal is medium."),
+                    ("song_background", c"Song background", c"The box behind it. Light lets more of the game through. Normal is dark."),
+                    ("song_seconds", c"Song time, seconds", c"How long it stays. Normal is 5."),
+                ],
+            ),
+            (
                 c"Names",
                 &[
                     (
@@ -653,7 +662,7 @@ mod tests {
         p: Text, l: Text, _: Text, all: *const Text, n: u32, v: i32, f: OnChange, u: *mut c_void, o: *mut Handle,
     ) -> i32 {
         let last = unsafe { CStr::from_ptr(*all.add(n as usize - 1)) };
-        assert!([c"Grande", c"Everything", c"Italian", c"Translation only", c"Large", c"Dark", c"Shadow", c"Top", c"Nearest", c"Police and main characters"].contains(&last));
+        assert!([c"Grande", c"Everything", c"Italian", c"Translation only", c"Large", c"Dark", c"Shadow", c"Top", c"Nearest", c"Bottom right", c"None", c"Police and main characters"].contains(&last));
         put(p, l, v, Some((0, n as i32 - 1, 1)), Some((f, u as usize)), o)
     }
 
@@ -691,8 +700,11 @@ mod tests {
             if let Some((_, normal)) = about.split_once("Normal is ") {
                 let default = Settings::default().get(key);
                 let normal = normal.trim_end_matches('.');
+                let choice = Settings::choices(key).map(|all| all[default as usize].0);
                 assert!(
-                    normal == default.to_string() || normal == ["off", "on"][default.clamp(0, 1) as usize],
+                    normal == default.to_string()
+                        || Some(normal) == choice
+                        || normal == ["off", "on"][default.clamp(0, 1) as usize],
                     "{key}"
                 );
             }
@@ -743,7 +755,7 @@ mod tests {
         let old = Table { size: std::mem::offset_of!(Table, _is_menu_open) as u32, _minor: 0, ..table() };
         let (_, missing) = unsafe { put_up(&old, &Settings::default(), &Texts::default()) }.unwrap();
         let up = UP.take();
-        assert_eq!((up.len(), missing), (1 + rows().count() - 20, 20)); // no headings, numbers or lists
+        assert_eq!((up.len(), missing), (1 + rows().count() - 24, 24)); // no headings, numbers or lists
         assert!(up.iter().all(|row| row.range.is_none()));
         let refused = |table: *const Table| unsafe { put_up(table, &Settings::default(), &Texts::default()) }.is_none();
         assert!(refused(std::ptr::null()));

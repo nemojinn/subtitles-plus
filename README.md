@@ -100,6 +100,8 @@ Both have the same settings, in the language of the subtitles. **Preset** change
 
 **Line colors** gives whole lines the color of the speaker: the police (blue), or Jason (orange) and Lucia (green) as well.
 
+**Song name:** the name of a song comes up on a small card once it has begun and the DJ is done talking. Under **Look** you can choose where the card goes, how large it is, what is behind it and for how many seconds it stays.
+
 **Foreign languages** decides what you see when somebody speaks another language: both (the original in grey, the translation underneath), the original only, or the translation only. For now it works for Spanish on the radio and TV, like Cocoteo FM or the shows on Megamundo. Lines that mix both languages stay as they are said.
 
 Under **Look of these subtitles** you can choose the size, background, edge and position. Auto, the default, puts them in the game's own subtitle box, so they have the size and background from the game's settings. With anything else the mod draws its subtitles itself, which needs the game borderless or in a window. The game's own subtitles stay the way they are.

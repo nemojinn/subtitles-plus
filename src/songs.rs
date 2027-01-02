@@ -16,8 +16,6 @@ use crate::settings::Settings;
 
 /// Every song's description has this for its first name.
 const A_SONG: u32 = 0x2be4_2a81;
-/// The name stays up this long.
-const TITLE: Duration = Duration::from_millis(6000);
 /// It has to have been playing for this long: one song fades into the next, and
 /// the game has that in its list before there's anything to hear.
 const HEARD: Duration = Duration::from_millis(4000);
@@ -369,14 +367,21 @@ impl Follower {
         let heard = heard.map(|heard| self.talk.map_or(heard, |talk| heard.max(talk + SAID)));
         let clear = song.named.is_some() || heard.is_some_and(|heard| now >= heard);
         if settings.song_names && !song.quiet && clear && room.is_some() {
-            let until = *song.named.get_or_insert(now + TITLE);
+            let title = Duration::from_secs(settings.song_seconds as u64);
+            let until = *song.named.get_or_insert(now + title);
             if let Some((name, artist)) = names.names.get(&song.number).filter(|_| now < until) {
                 if !self.told.iter().any(|t| t.0 == song.number) {
                     self.told.push((song.number, now));
                 }
                 let text = format!("\"{name}\" - {artist}");
                 let name = Some((name.clone(), artist.clone()));
-                lines.push(Line { number: self.count << 12 | NAME, text, name, since: until - TITLE, until });
+                lines.push(Line {
+                    number: self.count << 12 | NAME,
+                    text,
+                    name,
+                    since: until.checked_sub(title).unwrap_or(now),
+                    until,
+                });
             } else {
                 song.quiet = true;
             }
@@ -552,7 +557,7 @@ mod tests {
         let name = ["\"First Song\" - Ann & Bob ft. Cy"];
         // Nobody hears it yet.
         assert!(car.after(3900).is_empty());
-        assert_eq!(car.after(5900), name);
+        assert_eq!(car.after(4900), name);
         assert!(car.after(300).is_empty());
         // Out of the car and back in.
         car.radio.on = false;
@@ -596,7 +601,7 @@ mod tests {
         // It stays up if the DJ has more to say.
         car.radio.talk = true;
         assert_eq!(car.after(3000), name);
-        assert!(car.after(3000).is_empty());
+        assert!(car.after(2000).is_empty());
     }
 
     #[test]

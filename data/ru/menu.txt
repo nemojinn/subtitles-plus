@@ -79,6 +79,23 @@ position	Положение	«Авто»: внизу, над строкой иг
 position=auto	Авто
 position=higher	Выше
 position=top	Вверху
+:Song name	Название песни
+song_position	Место песни	Где появляется название песни. Слева: над картой. Обычно слева.
+song_position=left	Слева
+song_position=top_left	Вверху слева
+song_position=top	Вверху
+song_position=top_right	Вверху справа
+song_position=right	Справа
+song_position=bottom_right	Внизу справа
+song_size	Размер песни	Насколько оно крупное. Обычно средний.
+song_size=small	Мелкий
+song_size=medium	Средний
+song_size=large	Крупный
+song_background	Фон песни	Рамка за названием. Сквозь светлый фон лучше видно игру. Обычно тёмный.
+song_background=dark	Тёмный
+song_background=light	Светлый
+song_background=none	Нет
+song_seconds	Время песни, с	Сколько секунд название на экране. Обычно 5.
 :Names	Имена
 names	Имена говорящих	Кто говорит. Показ имён должен быть включён и в настройках самой игры.
 name_colors	Цвета имён	Свой цвет у каждого. Если выключено, имена белые.

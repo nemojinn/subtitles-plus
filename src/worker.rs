@@ -14,6 +14,7 @@ use windows_sys::Win32::System::LibraryLoader::{
 use windows_sys::Win32::System::Threading::CreateMutexW;
 use windows_sys::core::w;
 
+use crate::card::Style;
 use crate::clips::{Clip, Kind, Library};
 use crate::cost;
 use crate::director::{AT_ONCE, Director, Nearby, ONLY_SPOKEN, Radio, SETTLED_MS, THEIRS, Track, View, Why};
@@ -274,6 +275,7 @@ fn work(module: usize, dir: &Path) {
         songs,
         song: songs::Follower::default(),
         song_told: None,
+        song_name: None,
         looked_at_songs: None,
         started: Instant::now(),
         round: Instant::now(),
@@ -357,6 +359,8 @@ struct Worker {
     song: songs::Follower,
     /// The last one whose name went up.
     song_told: Option<u32>,
+    /// The last name that was up.
+    song_name: Option<(String, String)>,
     looked_at_songs: Option<Instant>,
     /// When the last round began, how long after the one before, and whether
     /// there was nothing to do.
@@ -468,6 +472,11 @@ impl Worker {
                 menu::follow(menu, &before, &self.settings);
             }
             changed.extend(more);
+        }
+        // So that one sees what it does.
+        if changed.iter().any(|key| key.starts_with("song_") && *key != "song_names") {
+            let (name, artist) = self.song_name.as_ref().map_or(("Subtitles Plus", update::VERSION), |(n, a)| (n, a));
+            self.show_card(name, artist);
         }
         for key in changed {
             stage().renamed |= matches!(key, "names" | "name_colors" | "foreign_languages");
@@ -854,6 +863,15 @@ impl Worker {
         }
     }
 
+    /// Shows the name of a song on a card. False if there can't be one.
+    fn show_card(&self, name: &str, artist: &str) -> bool {
+        let Settings { song_position: position, song_size: size, song_background: background, .. } = self.settings;
+        let can = self.script_runs && vicehook::has_cards();
+        let card = can.then(|| window::card(Style { position, size, background }, name, artist)).flatten();
+        let time = Duration::from_secs(self.settings.song_seconds as u64);
+        card.map(|card| vicehook::show(card, format!("\"{name}\" - {artist}"), time)).is_some()
+    }
+
     /// Adds the name of a song that begins, and its words, if there's room.
     fn follow_the_songs(&mut self, now: Instant, view: &View, fresh: bool, want: &mut Vec<Want>) {
         if view.paused {
@@ -867,13 +885,12 @@ impl Worker {
                 // At the side, away from what people say: on a card if there can
                 // be one, or as a note.
                 if self.song_told.replace(line.number) != Some(line.number) {
-                    let card = (self.script_runs && vicehook::has_cards()).then(|| window::card(&name, &artist));
-                    let how = if card.as_ref().is_some_and(Option::is_some) { "on a card" } else { "as a note" };
-                    log!("The song's name is up, {how}: {}", line.text);
-                    match card.flatten() {
-                        Some(card) => vicehook::show(card, line.text, line.until - line.since),
-                        None => self.notes.push(line.text),
+                    let on_card = self.show_card(&name, &artist);
+                    log!("The song's name is up, {}: {}", if on_card { "on a card" } else { "as a note" }, line.text);
+                    if !on_card {
+                        self.notes.push(line.text);
                     }
+                    self.song_name = Some((name, artist));
                 }
                 continue;
             }

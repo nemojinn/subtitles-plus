@@ -8,7 +8,7 @@ Tower	Вышка
 Officer	Полицейский
 Woman	Женщина
 Man	Мужчина
-Someone	Кто-то
+Stranger	Незнакомец
 Jason	Джейсон
 Lucia	Лусия
 Announcement	Объявление

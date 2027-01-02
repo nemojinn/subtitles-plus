@@ -72,6 +72,17 @@ const PRIORITIES: Choices = &[("conversation", c"Conversation"), ("nearest", c"N
 pub const NEAREST: i32 = 1;
 /// Whose lines have the color of their name.
 const LINE_COLORS: Choices = &[("off", c"Off"), ("police", c"Police"), ("characters", c"Police and main characters")];
+/// Where the card with a song's name goes, how large it is, and what is behind it.
+const SONG_POSITIONS: Choices = &[
+    ("left", c"Left"),
+    ("top_left", c"Top left"),
+    ("top", c"Top"),
+    ("top_right", c"Top right"),
+    ("right", c"Right"),
+    ("bottom_right", c"Bottom right"),
+];
+const SONG_SIZES: Choices = &[("small", c"Small"), ("medium", c"Medium"), ("large", c"Large")];
+const SONG_BACKGROUNDS: Choices = &[("dark", c"Dark"), ("light", c"Light"), ("none", c"None")];
 const POSITIONS: Choices = &[("auto", c"Auto"), ("higher", c"Higher"), ("top", c"Top")];
 
 /// What the file says when the mod makes it, at its first start.
@@ -134,6 +145,12 @@ pub struct Settings {
     pub background: i32,
     pub edge: i32,
     pub position: i32,
+    /// Which of `SONG_POSITIONS`, `SONG_SIZES` and `SONG_BACKGROUNDS`, and for how
+    /// many seconds.
+    pub song_position: i32,
+    pub song_size: i32,
+    pub song_background: i32,
+    pub song_seconds: i32,
     pub names: bool,
     pub name_colors: bool,
     /// Which of `LINE_COLORS`.
@@ -186,6 +203,10 @@ impl Settings {
         background: 0,
         edge: 0,
         position: 0,
+        song_position: 0,
+        song_size: 1,
+        song_background: 0,
+        song_seconds: 5,
         names: true,
         name_colors: true,
         line_colors: 0,
@@ -256,6 +277,10 @@ impl Settings {
             "background" => Field::Choice(&mut self.background, BACKGROUNDS),
             "edge" => Field::Choice(&mut self.edge, EDGES),
             "position" => Field::Choice(&mut self.position, POSITIONS),
+            "song_position" => Field::Choice(&mut self.song_position, SONG_POSITIONS),
+            "song_size" => Field::Choice(&mut self.song_size, SONG_SIZES),
+            "song_background" => Field::Choice(&mut self.song_background, SONG_BACKGROUNDS),
+            "song_seconds" => Field::Number(&mut self.song_seconds, 2..=20),
             "names" => Field::Switch(&mut self.names),
             "name_colors" => Field::Switch(&mut self.name_colors),
             "line_colors" => Field::Choice(&mut self.line_colors, LINE_COLORS),
@@ -458,7 +483,7 @@ pub const FOR_SCENES: Settings = {
 
 /// What a line in the file can begin with.
 #[cfg(test)]
-pub const KEYS: [&str; 43] = [
+pub const KEYS: [&str; 47] = [
     "language",
     "foreign_languages",
     "podcasts",
@@ -491,6 +516,10 @@ pub const KEYS: [&str; 43] = [
     "background",
     "edge",
     "position",
+    "song_position",
+    "song_size",
+    "song_background",
+    "song_seconds",
     "names",
     "name_colors",
     "line_colors",
@@ -595,7 +624,7 @@ mod tests {
         for file in [shipped().replace('\r', ""), shipped().replace('\r', "").replace('\n', "\r\n")] {
             for key in KEYS.into_iter().filter(|k| *k != "draw") {
                 let mut s = Settings::default();
-                let to = if Settings::range(key).is_some() { 33 } else { 1 - s.get(key) };
+                let to = if Settings::range(key).is_some() { 17 } else { 1 - s.get(key) };
                 s.set(key, to);
                 assert_eq!((s.get(key), s == Settings::default()), (to, false), "{key}");
                 let new = s.write(&[key], &file);

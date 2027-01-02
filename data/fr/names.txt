@@ -8,7 +8,7 @@ Tower	Tour
 Officer	Agent
 Woman	Femme
 Man	Homme
-Someone	Quelqu'un
+Stranger	Inconnu
 Jason	Jason
 Lucia	Lucia
 Announcement	Annonce

@@ -79,6 +79,23 @@ position	Posizione	Auto è in basso, sopra la riga del gioco. Più in alto è a 
 position=auto	Auto
 position=higher	Più in alto
 position=top	In cima
+:Song name	Nome della canzone
+song_position	Posizione della canzone	Dove appare il nome di una canzone. A sinistra è sopra la mappa. Di norma è a sinistra.
+song_position=left	A sinistra
+song_position=top_left	In alto a sinistra
+song_position=top	In alto
+song_position=top_right	In alto a destra
+song_position=right	A destra
+song_position=bottom_right	In basso a destra
+song_size	Dimensione della canzone	Quanto è grande. Di norma è media.
+song_size=small	Piccola
+song_size=medium	Media
+song_size=large	Grande
+song_background	Sfondo della canzone	Il riquadro dietro. Chiaro lascia vedere di più il gioco. Di norma è scuro.
+song_background=dark	Scuro
+song_background=light	Chiaro
+song_background=none	Nessuno
+song_seconds	Durata della canzone, secondi	Quanto resta sullo schermo. Di norma è 5.
 :Names	Nomi
 names	Nomi di chi parla	Chi sta parlando. Deve essere attiva anche l'opzione del gioco che mostra i nomi.
 name_colors	Colori dei nomi	Un colore per ogni persona. Se è disattivato, i nomi sono bianchi.
