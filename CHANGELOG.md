@@ -1,5 +1,38 @@
 # Changelog
 
+## Subtitles Plus v1.4.0
+
+### New
+
+- Italian for the radio, podcasts, TV, phone videos and police radio.
+- French for all of the street talk, about 418,000 lines.
+- Settings page in the pause menu, under VISE Plugins. Needs VISE 1.2 or later. The page in VISE's own menu stays.
+- The menu is in the language of the subtitles, and has presets: Calm, Normal and Everything.
+- The name of a song comes up on a small card once the DJ is done talking. Position, size, background and time can be changed.
+- Support for your own `.lrc` lyrics files, in `SubtitlesPlus\lyrics`. No lyrics are included.
+- Subtitles for the announcements on buses, trains and at the hospital, with a switch.
+- Separate switches for police chases, which are about you, and police chatter, which is about other crimes.
+- Headphones block surroundings: no subtitles for people, announcements and TVs around you while you listen to the radio or a podcast on foot.
+- Line colors: blue for the police, and optionally orange for Jason and green for Lucia. Off by default.
+- Street priority: stay with the conversation you are following, or go to whoever is nearest.
+- Conversation distance and police radio distance.
+
+### Changed
+
+- People count by how far away they sound, so walls make a difference. The default distances are now 12 meters for the street, 6 for TVs and 4 for the police radio.
+- Police chatter is off by default. Police calls about you go before everything else on the street.
+- More lines say who is talking: DJ, News, Ad, Jingle or Stranger where there is no name.
+- Spanish TV shows have their translation in white and no longer start with "In Spanish:".
+- The mod reads the game's memory less often, and the log says how much time it takes.
+
+### Fixed
+
+- Conversations broke off after a line or two.
+- Long lines stopped after their first part, or went away while the person was still talking.
+- The readme and the Linux installer named PengVIn, which can't load this mod.
+
+Thanks to KandoOo777 for the street talk in French and the ideas for the police radio, and primefield for finding out why conversations broke off.
+
 ## Subtitles Plus v1.3.0
 
 ### New

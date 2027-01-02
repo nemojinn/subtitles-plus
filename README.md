@@ -6,15 +6,17 @@ Adds the subtitles GTA VI is missing: radio, podcasts, TV, phone videos, police 
 
 **Supported languages:** English, Spanish, Russian, French, Portuguese (Brazil), Italian
 
-## What's new in 1.3
+## What's new in 1.4
 
-- **Street talk in Spanish**, by agl0503: all of it, about 418,000 lines.
-- **Portuguese (Brazil)**, by gugutab and phillipeque: radio, podcasts, TV, phone videos, police radio and street talk.
-- **French, complete except for street talk:** the 90 videos from 1.2, and a corrected police radio.
-- **Two languages at once:** when somebody on the radio or TV speaks Spanish, you see the Spanish in grey and the translation underneath. You can also choose only one of them.
-- **Radios around you:** the one in a safehouse gets subtitles too.
-- **New installer** that finds VISE with any launcher, and one for Linux.
-- **Settings in the game's own menu**, by JGtm. Optional, with the Native Settings mod.
+- **Italian:** radio, podcasts, TV, phone videos and police radio.
+- **French street talk**, by KandoOo777: all of it, about 418,000 lines.
+- **Settings in the pause menu**, under VISE Plugins, in the language of the subtitles. With presets: Calm, Normal and Everything.
+- **Song names** on a small card when a song starts. You can also add your own `.lrc` lyrics files.
+- **Announcements** on buses, trains and at the hospital.
+- **Police chases and police chatter** have a switch each. Chatter about other crimes is off by default.
+- **Better street talk:** conversations no longer break off, lines stay as long as the voice, and only people you can really hear get subtitles.
+- **Headphones:** while you listen to the radio on foot, the world around you gets no subtitles.
+- **Line colors** for the police, Jason and Lucia. Optional.
 
 The full list is in the [changelog](CHANGELOG.md).
 
@@ -66,11 +68,11 @@ Spanish, French and Portuguese have it all. In Russian and Italian it's still in
 
 ## Install
 
-You need GTA VI build 1.0.2.1 and [VISE](https://github.com/letilav0/VISE/releases) 0.9.10 or later, on any launcher that VISE runs on: Vodka, Vodka Continued, Tequila, LMB, Darner, Suspect, PengVIn and others. Download the zip from [Releases](https://github.com/nemojinn/subtitles-plus/releases).
+You need GTA VI build 1.0.2.1 and [VISE](https://github.com/letilav0/VISE/releases) 0.9.10 or later, on any launcher that VISE runs on: Vodka, Vodka Continued, Tequila, LMB, Darner, Suspect and others. Download the zip from [Releases](https://github.com/nemojinn/subtitles-plus/releases).
 
 **With the installer:** close the game, unpack the whole zip and double-click `Install.cmd`. It looks for VISE on your computer, shows the launchers it's in with the one you played last on top, copies the mod to the ones you choose with the arrow keys and Space, and asks before it switches off a mod that clashes with this one.
 
-**On Linux**, for launchers that use Proton like PengVIn: run `./install.sh`.
+**On Linux**, for launchers that run the game with Proton or Wine: run `./install.sh`. PengVIn runs the game without them, so this mod can't be used there.
 
 **By hand:**
 
@@ -136,7 +138,7 @@ You don't need to know how to code.
 **Translations.** Much of the text was translated by an AI, and only one or two people per language have gone through it, so a native speaker will find things to fix. If you speak one of them, corrections are very welcome, even for a single line:
 
 - **The easy way:** open a [translation fix](https://github.com/nemojinn/subtitles-plus/issues/new?template=translation.yml) and write how the line should read.
-- **With a pull request:** edit the files in [`data/es`](data/es), [`data/ru`](data/ru), [`data/fr`](data/fr) or [`data/pt`](data/pt). Change only the text, and leave the numbers, times and tabs as they are.
+- **With a pull request:** edit the files in [`data/es`](data/es), [`data/ru`](data/ru), [`data/fr`](data/fr), [`data/pt`](data/pt) or [`data/it`](data/it). Change only the text, and leave the numbers, times and tabs as they are.
 - **A new language:** open an issue first, so two people don't translate the same thing. Each language is a folder in `data/` with the same files as the English.
 
 **Bugs.** Open a [bug report](https://github.com/nemojinn/subtitles-plus/issues/new?template=bug.md), say where in the game it happened, and attach `SubtitlesPlus\SubtitlesPlus.log`. The log says what the mod heard, and why a line came up or didn't.

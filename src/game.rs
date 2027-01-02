@@ -653,7 +653,10 @@ impl Game {
     fn sound(at: usize) -> Option<([u32; SOUND_WORDS], [u32; 2])> {
         let (mut words, mut names) = ([0; SOUND_WORDS], [0; 2]);
         let line = copy(at, &mut words).then(|| address(wide(&words, SOUND_LINE)))??;
-        (copy(line + LINE_NAMES, &mut names) && names[1] != 0).then_some((words, names))
+        // What headquarters and helicopters say has a take, but no name.
+        let known =
+            copy(line + LINE_NAMES, &mut names) && (names[1] != 0 || names[0] != 0 && Self::air(&words).is_some());
+        known.then_some((words, names))
     }
 
     fn is_live(state: u32) -> bool {
@@ -1073,10 +1076,6 @@ impl People for Game {
 
     fn hunted(&self) -> Option<bool> {
         self.stars().map(|stars| stars > 0)
-    }
-
-    fn reported(&self) -> bool {
-        self.case() == Some(true)
     }
 
     fn scanner(&self) -> Option<bool> {

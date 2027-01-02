@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Installs Subtitles Plus on Linux, for launchers that run the game with Proton
-# or Wine, like PengVIn. Finds VISE by its vise_core.dll.
+# or Wine. Finds VISE by its vise_core.dll.
 #   ./install.sh [--uninstall] [folder of your launcher]
 set -u
 version=1.4.0
@@ -38,7 +38,7 @@ done < <(look "${roots[@]}" | sort -u)
 if [ -n "$out" ]; then
     kept=(); for p in "${places[@]+"${places[@]}"}"; do [ -f "$(plugins_of "$p")/SubtitlesPlus.asi" ] && kept+=("$p"); done; places=("${kept[@]+"${kept[@]}"}")
 fi
-for p in "${native[@]+"${native[@]}"}"; do printf "    %s!%s %s has VISE for Linux, which can't load this mod.\n      Use VISE's Windows version with Proton there.\n" "$y" "$n" "$p"; done
+for p in "${native[@]+"${native[@]}"}"; do printf "    %s!%s %s has VISE for Linux, which can't load this mod.\n      It needs a launcher that runs the game with Proton or Wine.\n" "$y" "$n" "$p"; done
 [ ${#places[@]} -gt 0 ] || stop "$none"
 echo
 for i in "${!places[@]}"; do printf '    %s%2d%s  %s\n' "$y" $((i + 1)) "$n" "${places[$i]}"; done

@@ -209,9 +209,6 @@ pub trait People {
     fn radio(&self) -> Option<f32>;
     /// Whether the police are after the player.
     fn hunted(&self) -> Option<bool>;
-    /// Whether somebody has told the police about the player. That comes before
-    /// the stars.
-    fn reported(&self) -> bool;
     /// Whether the player has the scanner for the police radio on the phone.
     fn scanner(&self) -> Option<bool>;
     /// All there is to find out about something the police say, for the log:
@@ -909,9 +906,9 @@ impl Street {
 
     /// Finds out which calls of the police radio are about the player.
     fn sort(&mut self, now: Instant, talk: &Talk, game: &impl People) {
-        self.hunted = (game.hunted() == Some(true) || game.reported()).then(|| self.hunted.unwrap_or(now));
-        // The game sends the first call about the player to all the radios, like
-        // any other, and only what follows right to them.
+        self.hunted = (game.hunted() == Some(true)).then(|| self.hunted.unwrap_or(now));
+        // The first call about the player comes before their first star. Without
+        // the scanner it goes to all the radios, like any other.
         if let Some(since) = self.hunted {
             let apart = |s: &Speech| s.first.max(since).saturating_duration_since(s.first.min(since));
             let first = |s: &&mut Speech| s.chase == Some(false) && s.voice.calls() && apart(s) <= FIRST_CALL;
@@ -938,7 +935,8 @@ impl Street {
             let air = if s.voice.calls() { by_take(talk.id(s.clip)).or(calls) } else { s.line.and_then(|l| l.air) };
             s.chase = match air {
                 Some(Air::Ears) => Some(true),
-                Some(Air::Around) if game.scanner() == Some(true) => Some(false),
+                // Helicopters after the player go to all the radios even then.
+                Some(Air::Around) if game.scanner() == Some(true) && !s.voice.calls() => Some(false),
                 // Then it's whatever the police are busy with.
                 Some(Air::Around) => Some(game.hunted().unwrap_or(true)),
                 None => (now >= s.first + WAIT).then(|| game.hunted().unwrap_or(true)),
@@ -1259,7 +1257,6 @@ mod tests {
         aboard: bool,
         /// The player has stars, and the scanner.
         hunted: bool,
-        reported: bool,
         scanner: bool,
         /// The log is to have a closer look at what the police say.
         curious: bool,
@@ -1301,9 +1298,6 @@ mod tests {
         }
         fn hunted(&self) -> Option<bool> {
             Some(self.borrow().hunted)
-        }
-        fn reported(&self) -> bool {
-            self.borrow().reported
         }
         fn scanner(&self) -> Option<bool> {
             Some(self.borrow().scanner)
@@ -2318,6 +2312,7 @@ mod tests {
                         c.town.borrow_mut().others = vec![(call, nowhere)];
                         c.says(&[(2, radio(0))]);
                     }
+                    let chase = chase || air == Some(Air::Around) && hunted && !officer;
                     let up = if chase { chases } else { chatter };
                     let what = format!("{air:?} {scanner} {hunted} {officer} {chases} {chatter}");
                     // It never comes up for a moment first.
@@ -2330,16 +2325,12 @@ mod tests {
 
     #[test]
     fn the_first_call_counts_as_a_chase() {
-        // How long after the call begins the stars come, or the case does.
-        for (ms, case) in [(-9000, false), (-500, true), (0, false), (900, false), (900, true)] {
+        // How long after the call begins the stars come.
+        for ms in [-9000, -500, 0, 900] {
             let mut c = corner();
             (c.town.borrow_mut().scanner, c.settings.police_chatter) = (true, false);
-            let found = |c: &mut Corner| {
-                let mut town = c.town.borrow_mut();
-                if case { town.reported = true } else { town.hunted = true }
-            };
             if ms < 0 {
-                found(&mut c);
+                c.town.borrow_mut().hunted = true;
                 c.after(-ms as u64);
             }
             let call = Line { air: Some(Air::Around), ..line("no_name_of_ours", true, 7) };
@@ -2348,13 +2339,14 @@ mod tests {
             c.says(&[(2, radio(0))]);
             if ms >= 0 {
                 assert!(c.after(ms as u64).is_empty());
-                found(&mut c);
+                c.town.borrow_mut().hunted = true;
             }
-            assert_eq!(c.after(300), ["Dispatch: He's in a van."], "{ms} {case}");
-            // The next one is about somebody else.
+            assert_eq!(c.after(300), ["Dispatch: He's in a van."], "{ms}");
+            // The next one is about somebody else, now that they gave up.
             c.after(20_000);
+            c.town.borrow_mut().hunted = false;
             c.says(&[(2, radio(0))]);
-            assert!(c.after(300).is_empty(), "{ms} {case}");
+            assert!(c.after(300).is_empty(), "{ms}");
             c.after(5000);
             let log = c.log();
             assert!(log.last().unwrap().contains("Dispatch"), "{log:?}");

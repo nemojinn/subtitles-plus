@@ -162,8 +162,8 @@ static void says_so(int who, int clip, int loud) { int i = number(clip); *(uint3
 static void says(int who, int clip) { says_so(who, clip, SPOKEN); }
 static void tag(uint8_t *sound, int mode) { *(uint32_t *)(sound + 0x288) = mode == IN_EARS ? 0xb6435a42 : 0xee81a1a1; *(uint32_t *)(sound + 0x28c) = NO_TAG; *(uint32_t *)(sound + 0x298) = 2; } // 0x142437ec0
 static void calls_in(int who, int clip, int mode) { says(who, clip); tag(sound_of(who), mode); }
-static void call(int k, int clip, int mode) { // the game has a hash of the words for these, and no name
-    int i = number(clip); line_on(call_sounds[k], i, FRONT_END); tag(call_sounds[k], mode); *(uint32_t *)(*(uint8_t **)(call_sounds[k] + 0x1c8) + 0xa3c) = 0xca110000 + i; begins(call_sounds[k]); play(CALL_STREAM + k, clip, 0); radios[CALL_STREAM + k].end = lines[i].packets; }
+static void call(int k, int clip, int mode) { // the game has a take for these, and no name
+    int i = number(clip); line_on(call_sounds[k], i, FRONT_END); tag(call_sounds[k], mode); *(uint32_t *)(*(uint8_t **)(call_sounds[k] + 0x1c8) + 0xa38) = 0xca110000 + i; *(uint32_t *)(*(uint8_t **)(call_sounds[k] + 0x1c8) + 0xa3c) = 0; begins(call_sounds[k]); play(CALL_STREAM + k, clip, 0); radios[CALL_STREAM + k].end = lines[i].packets; }
 static void hang_up(int k) { *(uint32_t *)(call_sounds[k] + 0x214) = 6; command(CALL_STREAM + k, 2); radios[CALL_STREAM + k].on = 0; }
 
 typedef struct { uint32_t width, height, frames, next, frame, rate, per; uint8_t more[0x200]; } Bink;
