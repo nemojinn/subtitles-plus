@@ -247,6 +247,9 @@ mod tests {
             // Songs stay as they're sung, and some stations speak Spanish anyway.
             assert!(same * 15 < all, "{same} of {all} lines are still in English");
             assert_ne!(words.name("Officer"), "Officer");
+            assert_ne!(words.name("News"), "News");
+            let labels = |words: &Words| words.library.clips.iter().map(|c| c.label()).collect::<Vec<_>>();
+            assert!(labels(&words) == labels(&english), "{folder:?}");
             assert_eq!((words.name("Robyn"), english.name("Man")), ("Robyn".into(), "Man".into()));
         }
     }

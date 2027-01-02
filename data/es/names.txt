@@ -12,3 +12,6 @@ Stranger	Desconocido
 Jason	Jason
 Lucia	Lucia
 Announcement	Megafonía
+News	Noticias
+Ad	Anuncio
+Jingle	Cuña

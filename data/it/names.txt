@@ -12,3 +12,6 @@ Stranger	Sconosciuto
 Jason	Jason
 Lucia	Lucia
 Announcement	Annuncio
+News	Notiziario
+Ad	Pubblicità
+Jingle	Jingle

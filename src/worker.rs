@@ -740,9 +740,11 @@ impl Worker {
         let names = self.settings.names && self.speaker_names;
         let colors = self.settings.name_colors;
         let captions = self.director.step(&settings, library, now, &heard, playing.as_ref(), &view);
+        let words = &self.words[self.language].1;
         let mut want: Vec<Want> = captions
             .iter()
             .filter_map(|c| {
+                let mut label = None;
                 let (who, spoken, text) = if c.clip == THEIRS {
                     let playing = playing.as_ref()?;
                     let wish = playing.wishes.as_ref()?.iter().find(|wish| wish.number == c.line)?;
@@ -753,6 +755,7 @@ impl Worker {
                     // The game's own line says who it is.
                     let theirs = c.line & ONLY_SPOKEN != 0;
                     let who = line.who.filter(|_| names && !theirs).map(|i| &clip.cast[usize::from(i)]);
+                    label = clip.label().filter(|_| names && !theirs && line.who.is_none());
                     (who, line.spoken.clone(), if theirs { String::new() } else { line.text.clone() })
                 };
                 let (above, text) = match (self.settings.foreign_languages, spoken) {
@@ -762,7 +765,7 @@ impl Worker {
                 };
                 Some(Want {
                     key: (c.clip, c.line),
-                    name: who.map(|(name, _)| name.clone()),
+                    name: who.map(|(name, _)| name.clone()).or_else(|| label.map(|name| words.name(name))),
                     color: who.filter(|_| colors).map(|(_, color)| *color),
                     named: true,
                     all: false,

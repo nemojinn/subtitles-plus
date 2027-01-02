@@ -84,6 +84,23 @@ impl Clip {
         f64::from(self.packets) * f64::from(PACKET_MS) / 1000.0
     }
 
+    /// What to call whoever talks when no line says who it is, if the clip is
+    /// of a sort that speaks for itself.
+    pub fn label(&self) -> Option<&'static str> {
+        match self.kind {
+            Kind::News => Some("News"),
+            Kind::Advert => Some("Ad"),
+            Kind::Ident => Some("Jingle"),
+            // The titles of ours say what a video is.
+            Kind::Tv | Kind::Phone => {
+                let mut words = self.title.split(|c: char| !c.is_alphanumeric());
+                let news = ["Weazel News", "Megamundo News"].iter().any(|show| self.title.starts_with(show));
+                if news { Some("News") } else { words.any(|word| word == "ad").then_some("Ad") }
+            }
+            _ => None,
+        }
+    }
+
     /// Lines to have on screen at `ms`, oldest first.
     pub fn at(&self, ms: u32) -> impl Iterator<Item = (usize, &Line)> {
         let until = self.lines.partition_point(|l| l.start <= ms);
@@ -553,6 +570,16 @@ pub(crate) mod tests {
         let numbers: std::collections::HashSet<_> =
             lib.videos.iter().map(|v| lib.clips[v.clip as usize].number).collect();
         assert_eq!(numbers.len(), lib.videos.len());
+        // What the sorts that have no speakers go by.
+        let called = |title: &str| lib.clips.iter().find(|c| c.title.contains(title)).unwrap().label();
+        assert_eq!(called("Sprunk Fuel ad"), Some("Ad"));
+        assert_eq!(called("Big Ball Burger ad (Marbles)"), Some("Ad"));
+        assert_eq!(called("banana drought"), Some("News"));
+        assert_eq!(called("The Tyrone Show"), None);
+        assert_eq!(called("a ladder and pig shit"), None);
+        for (kind, label) in [(Kind::News, Some("News")), (Kind::Advert, Some("Ad")), (Kind::Banter, None)] {
+            assert!(lib.clips.iter().filter(|c| c.kind == kind).all(|c| c.label() == label));
+        }
         for c in &lib.clips {
             assert!(c.lines.iter().all(|l| l.end <= c.packets * PACKET_MS), "clip {}", c.number);
             assert!(c.lines.iter().all(|l| c.at(l.start).count() <= 2), "clip {}", c.number);

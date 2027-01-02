@@ -12,3 +12,6 @@ Stranger	Inconnu
 Jason	Jason
 Lucia	Lucia
 Announcement	Annonce
+News	Infos
+Ad	Pub
+Jingle	Jingle

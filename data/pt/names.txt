@@ -12,3 +12,6 @@ Stranger	Desconhecido
 Jason	Jason
 Lucia	Lucia
 Announcement	Aviso
+News	Notícias
+Ad	Anúncio
+Jingle	Vinheta

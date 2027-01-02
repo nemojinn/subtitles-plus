@@ -12,3 +12,6 @@ Stranger	Незнакомец
 Jason	Джейсон
 Lucia	Лусия
 Announcement	Объявление
+News	Новости
+Ad	Реклама
+Jingle	Заставка
