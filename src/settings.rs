@@ -173,7 +173,7 @@ impl Settings {
         song_names: true,
         lyrics: true,
         radio_distance: 8,
-        tv_distance: 4,
+        tv_distance: 6,
         street_distance: 12,
         conversation_distance: 0,
         police_radio_distance: 4,
@@ -578,7 +578,7 @@ mod tests {
         let (s, wrong) = Settings::read(
             "\u{feff}news = off\nads=maybe\nshout = yes\nhello\ndelay_ms = -150\ndraw = Window\ntv_distance = 0\nlanguage = RU\nlanguage = xx\n",
         );
-        assert_eq!((s.news, s.ads, s.delay_ms, s.draw, s.tv_distance), (false, true, -150, Draw::Window, 4));
+        assert_eq!((s.news, s.ads, s.delay_ms, s.draw, s.tv_distance), (false, true, -150, Draw::Window, 6));
         assert_eq!(s.written("language"), "ru");
         let wants = [
             "line 2: ads is yes or no",

@@ -59,6 +59,8 @@ pub struct Track {
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Radio {
     pub on: bool,
+    /// Somebody on it says something: the DJ, an ad or a jingle.
+    pub talk: bool,
     /// Name hash of the tuned station.
     pub station: Option<u32>,
     /// In a vehicle, but not as the driver. For the log.

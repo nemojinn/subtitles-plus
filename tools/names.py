@@ -161,6 +161,11 @@ ALONE = {
     ("radio_kaleidoscope_fm", "banter"): "DJ Dicky", ("radio_symphony_fm", "banter"): "Yuja",
     ("radio_dirty_south_classics", "talk"): "Guwop",
 }
+# Who it is whenever a DJ talks and the transcript doesn't say. Most stations
+# have two DJs, and then all we know is that it's one of them.
+DJS = {"radio_v_rock": "The Buck"}
+# Somebody calls in, and nothing tells who says what.
+CALLS = {1714, 2118}
 # Clips where the labels are plainly off.
 CLIPS = {
     899: {"LEONIDA": None}, 917: {"HOST": "Liquid"}, 920: {"MARVIN": "Liquid"},
@@ -259,6 +264,13 @@ class Cast:
         if self.station == "radio_v_rock":
             return None
         return proper(label)
+
+
+def dj(clip, kind, stations, title, cues):
+    """A name for all of a clip in which a DJ talks and none has one, if any."""
+    if kind != "banter" or clip in CALLS or len(stations) != 1 or "jingle" in title or any(who for _, _, who, _ in cues):
+        return None
+    return DJS.get(stations[0], "DJ")
 
 
 COLORS = 6

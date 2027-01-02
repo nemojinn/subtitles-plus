@@ -416,6 +416,8 @@ def main(pack, old, wanted, found, out):
                 named.append([s, e, cast.introduced(text) or cast.name(who, text), text, other])
         capitals(named)
         cues = windows(split_long(join_short(named)), length)
+        alone = N.dj(clip, kind, stations, title, cues)
+        cues = [(s, e, who or alone, line) for s, e, who, line in cues]
         if not cues:
             stats[f"{kind}: no text"] += 1
             continue

@@ -3,14 +3,15 @@
 //! falls back to its own window) on a setup without VISE.
 
 use std::ffi::{CStr, CString, c_char, c_int, c_void};
-use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Mutex, MutexGuard, OnceLock, TryLockError};
-use std::time::Instant;
+use std::time::{Duration, Instant};
 
 use windows_sys::Win32::Foundation::HMODULE;
 use windows_sys::Win32::System::LibraryLoader::{GetModuleHandleW, GetProcAddress};
 use windows_sys::core::w;
 
+use crate::card::{self, Card};
 use crate::cost::FRAMES;
 use crate::game::Game;
 use crate::stage::{Screen, Stage};
@@ -20,10 +21,21 @@ struct Api {
     subtitle: unsafe extern "C" fn(*const c_char, c_int) -> u32,
     clear: unsafe extern "C" fn(u32) -> c_int,
     wait: unsafe extern "C" fn(u32),
-    /// To ask one of the game's natives: which one, and its answer.
     /// Puts a note in the corner of the screen for a few seconds.
     note: Option<unsafe extern "C" fn(*const c_char)>,
+    /// To show a picture of ours.
+    pictures: Option<Pictures>,
+    /// To ask one of the game's natives: which one, and its answer.
     native: Option<(unsafe extern "C" fn(u64), unsafe extern "C" fn() -> *const u64)>,
+}
+
+#[derive(Clone, Copy)]
+struct Pictures {
+    /// Takes the pixels, width and height, and gives it a number above 0.
+    make: unsafe extern "C" fn(*const u32, c_int, c_int) -> c_int,
+    /// Shows it for a frame: left, top, width, height and opacity.
+    draw: unsafe extern "C" fn(c_int, f32, f32, f32, f32, f32),
+    forget: unsafe extern "C" fn(c_int),
 }
 
 /// LOCALIZATION::GET_CURRENT_LANGUAGE, by its name in VISE's list for 1.0.2.1.
@@ -49,6 +61,76 @@ pub fn note(lines: &[String]) -> bool {
         notes.extend(lines.iter().filter_map(|line| CString::new(line.as_str()).ok()));
     }
     can
+}
+
+/// A card that is up or about to be.
+struct Shown {
+    card: Card,
+    /// What a note says if the card can't be shown.
+    text: String,
+    texture: Option<c_int>,
+    /// How long it has been up, and until when that counts.
+    age: Duration,
+    seen: Option<Instant>,
+    up: Duration,
+}
+
+static CARD: Mutex<Option<Shown>> = Mutex::new(None);
+/// The textures of cards that are gone.
+static OLD: Mutex<Vec<c_int>> = Mutex::new(Vec::new());
+/// The game is paused, and so is the card.
+static PAUSED: AtomicBool = AtomicBool::new(false);
+
+/// Whether there can be cards.
+pub fn has_cards() -> bool {
+    SCRIPT.get().is_some_and(|(api, _)| api.pictures.is_some())
+}
+
+/// Shows a card for so long, in place of the last one.
+pub fn show(card: Card, text: String, up: Duration) {
+    let mut shown = CARD.lock().unwrap_or_else(|e| e.into_inner());
+    let last = shown.replace(Shown { card, text, texture: None, age: Duration::ZERO, seen: None, up });
+    OLD.lock().unwrap_or_else(|e| e.into_inner()).extend(last.and_then(|last| last.texture));
+}
+
+pub fn pause(paused: bool) {
+    PAUSED.store(paused, Ordering::Relaxed);
+}
+
+/// A frame of the card, on the game's thread.
+fn turn_card(pictures: Pictures, now: Instant) {
+    if let Ok(mut old) = OLD.try_lock() {
+        // SAFETY: called from our registered script, with numbers it gave us.
+        old.drain(..).for_each(|texture| unsafe { (pictures.forget)(texture) });
+    }
+    let Ok(mut card) = CARD.try_lock() else {
+        return;
+    };
+    let Some(shown) = card.as_mut() else {
+        return;
+    };
+    if PAUSED.load(Ordering::Relaxed) {
+        shown.seen = None;
+        return;
+    }
+    shown.age += shown.seen.replace(now).map_or(Duration::ZERO, |seen| now.saturating_duration_since(seen));
+    let Card { width, height, ref pixels, .. } = shown.card;
+    // SAFETY: as above; the pixels are as many as the sizes say, and are copied.
+    let texture = *shown.texture.get_or_insert_with(|| unsafe { (pictures.make)(pixels.as_ptr(), width, height) });
+    let place = card::place(&shown.card, shown.age, shown.up);
+    match place.filter(|_| texture > 0) {
+        // SAFETY: as above.
+        Some([x, y, w, h, opacity]) => unsafe { (pictures.draw)(texture, x, y, w, h, opacity) },
+        None => {
+            if texture > 0 {
+                // SAFETY: as above.
+                unsafe { (pictures.forget)(texture) };
+            } else {
+                note(std::slice::from_ref(&shown.text));
+            }
+            *card = None;
+        }
+    }
 }
 
 static STAGE: Mutex<Stage> = Mutex::new(Stage::new());
@@ -98,6 +180,9 @@ extern "C" fn script() {
             // SAFETY: as above, with a live string that VISE copies.
             notes.drain(..).for_each(|line| unsafe { note(line.as_ptr()) });
         }
+        if let Some(pictures) = api.pictures {
+            let _ = std::panic::catch_unwind(|| turn_card(pictures, Instant::now()));
+        }
         let _ = std::panic::catch_unwind(|| {
             let mut stage = match STAGE.try_lock() {
                 Ok(stage) => stage,
@@ -143,6 +228,17 @@ pub fn start(module: HMODULE, game: Game) -> Hook {
             wait: std::mem::transmute::<*const c_void, unsafe extern "C" fn(u32)>(wait),
             note: find(c"showNotification")
                 .map(|f| std::mem::transmute::<*const c_void, unsafe extern "C" fn(*const c_char)>(f)),
+            pictures: find(c"createTextureFromPixels").zip(find(c"drawImage")).zip(find(c"releaseTexture")).map(
+                |((make, draw), forget)| Pictures {
+                    make: std::mem::transmute::<*const c_void, unsafe extern "C" fn(*const u32, c_int, c_int) -> c_int>(
+                        make,
+                    ),
+                    draw: std::mem::transmute::<*const c_void, unsafe extern "C" fn(c_int, f32, f32, f32, f32, f32)>(
+                        draw,
+                    ),
+                    forget: std::mem::transmute::<*const c_void, unsafe extern "C" fn(c_int)>(forget),
+                },
+            ),
             native: find(c"nativeInit").zip(find(c"nativeCall")).map(|(begin, call)| {
                 (
                     std::mem::transmute::<*const c_void, unsafe extern "C" fn(u64)>(begin),

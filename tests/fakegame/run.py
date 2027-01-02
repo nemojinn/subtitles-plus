@@ -56,10 +56,10 @@ POLICE = [
 ]
 
 
-# Two songs of songs.txt, one with words of our own.
+# Three songs of songs.txt, one with words of our own.
 SONGS = [
     next(l.split("\t")[0] for l in (shipped / "songs.txt").read_text(encoding="utf-8").splitlines() if l.split("\t")[1:] == song)
-    for song in (["Suzuki", "Fuerza Regida"], ["Drive", "The Cars"])
+    for song in (["Suzuki", "Fuerza Regida"], ["Drive", "The Cars"], ["Gold Dust Woman", "Waylon Jennings"])
 ]
 WORDS = "[ti:Suzuki]\n[00:06.00]Line at six\n[00:08.50]Line at eight and a half\n[00:10.50]\n[00:24.00]Line at twenty-four\n"
 
@@ -142,7 +142,7 @@ def data(out):
     # "old" starts without one, as after an installation. The scenes are laid out for these distances.
     if name != "old":
         ini = default_ini.read_text(encoding="utf-8")
-        ini = ini.replace("tv_distance = 4", "tv_distance = 12").replace("street_distance = 12", "street_distance = 15")
+        ini = ini.replace("tv_distance = 6", "tv_distance = 12").replace("street_distance = 12", "street_distance = 15")
         ini = ini.replace("police_chatter = no", "police_chatter = yes")
         if name == "chase":
             ini = ini.replace("line_colors = off", "line_colors = police")
@@ -161,7 +161,7 @@ work.mkdir(parents=True)
 cc = ["x86_64-w64-mingw32-gcc", "-O1", "-Wall", "-static"]
 flags = {"refused": ["-DREFUSE"], "old": ["-DOLD"]}.get(name, [])
 (work / "street.h").write_text("".join(f'{{{line[0]}, {line[2]}, "{line[3]}"}},\n' for line in STREET + POLICE))
-subprocess.run(cc + ["-I", work, f"-DSPANISH={joaat('es')}u", f"-DSUZUKI=0x{SONGS[0]}", f"-DOTHER=0x{SONGS[1]}", "-o", work / "game.exe", here / "game.c", "-lgdi32"], check=True)
+subprocess.run(cc + ["-I", work, f"-DSPANISH={joaat('es')}u", f"-DSUZUKI=0x{SONGS[0]}", f"-DOTHER=0x{SONGS[1]}", f"-DTHIRD=0x{SONGS[2]}", "-o", work / "game.exe", here / "game.c", "-lgdi32"], check=True)
 subprocess.run(cc + flags + ["-shared", "-o", work / "ViceHook.dll", here / "vicehook.c"], check=True)
 data(work / "plugins" / "SubtitlesPlus")
 shutil.copy(asi, work / "plugins" / "SubtitlesPlus.asi")
@@ -194,7 +194,7 @@ if name == "game":
 
 
 def play(*args):
-    p = subprocess.Popen([wine, str(work / "game.exe"), *args], env=env, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, encoding="utf-8")
+    p = subprocess.Popen([wine, str(work / "game.exe"), *args], env=env, cwd=work, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, encoding="utf-8")
     for line in p.stdout:
         print(line.rstrip())
         if "SHOT" in line:

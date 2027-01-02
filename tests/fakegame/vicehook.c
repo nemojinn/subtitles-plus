@@ -28,6 +28,14 @@ API uint32_t hudSubtitle(const char *t, int ms) {
 API int hudSubtitleClear(uint32_t id) { if (in_script && id) for (int i = 0; i < 3; i++) if (place[i].id == id) { drop(i); return 1; } return 0; }
 #endif
 API void showNotification(const char *t) { printf("        note: %s\n", t); }
+#ifndef OLD
+API int createTextureFromPixels(const uint32_t *pixels, int w, int h) { // and keeps it, to look at
+    static int made; char name[32]; sprintf(name, "card-%d.ppm", ++made); FILE *f = fopen(name, "wb"); if (f) { fprintf(f, "P6 %d %d 255\n", w, h);
+        for (int i = 0; i < w * h; i++) { uint32_t p = pixels[i], a = 255 - (p >> 24), back[3] = {70, 100, 120}; for (int c = 0; c < 3; c++) fputc((p >> (16 - 8 * c) & 255) + back[c] * a / 255, f); } fclose(f); }
+    printf("        card %d: %d x %d\n", made, w, h); return made; }
+API void drawImage(int id, float x, float y, float w, float h, float opacity) { static float last; if (in_script && opacity != last) printf("        card %d at %.4f %.3f, %.4f x %.3f, opacity %.2f\n", id, x, y, w, h, opacity); last = opacity; }
+API void releaseTexture(int id) { printf("        card %d is gone\n", id); }
+#endif
 API void scriptWait(uint32_t ms) { (void)ms; in_script = 0; SwitchToFiber(main_fiber); in_script = 1; }
 static void CALLBACK run(void *x) { (void)x; in_script = 1; script(); for (;;) scriptWait(0); }
 API void scriptRegister(HMODULE m, void (*f)(void)) { (void)m; script = f; }

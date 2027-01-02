@@ -233,7 +233,7 @@ pub struct Screen {
 pub struct Said {
     /// Who said it, counted since the start, and which piece of it this is.
     pub key: (u32, u32),
-    pub name: Option<&'static str>,
+    pub name: &'static str,
     pub color: u8,
     /// Which of `settings::LINE_COLORS` it takes for the text to have that color, too.
     pub tint: Option<i32>,
@@ -667,8 +667,8 @@ impl Speech {
         }
     }
 
-    fn name(&self) -> Option<&'static str> {
-        Some(match self.voice {
+    fn name(&self) -> &'static str {
+        match self.voice {
             Voice::Dispatch => "Dispatch",
             Voice::Helicopter | Voice::Crew => "Helicopter",
             Voice::Loudspeaker => "Police",
@@ -678,16 +678,20 @@ impl Speech {
             Voice::Announcement => "Announcement",
             _ if self.officer() && self.air.is_none() && self.how() == How::Megaphone => "Police",
             _ if self.officer() => "Officer",
-            _ => match self.person? {
-                Person { player: true, .. } => return None,
-                Person { man, .. } => ["Woman", "Man"][usize::from(man?)],
+            _ => match self.person {
+                Some(Person { player: true, man: Some(man), .. }) => ["Lucia", "Jason"][usize::from(man)],
+                Some(Person { man: Some(man), .. }) => ["Woman", "Man"][usize::from(man)],
+                _ => "Someone",
             },
-        })
+        }
     }
 
     /// The main characters and the police have a color of their own. The rest
     /// share the others, so that two people who talk to each other look apart.
     fn color(&self) -> u8 {
+        if let Some(Person { player: true, man: Some(man), .. }) = self.person.filter(|_| self.voice == Voice::Anyone) {
+            return u8::from(!man);
+        }
         match (self.voice, self.speaker) {
             (Voice::Jason, _) => 0,
             (Voice::Lucia, _) => 1,
@@ -723,7 +727,7 @@ impl Speech {
 
     /// Who and where, for the log.
     fn whence(&self) -> String {
-        let who = self.name().unwrap_or("somebody");
+        let who = self.name();
         let from = match self.person {
             Some(p) if p.player => return "you".into(),
             Some(p) => {
@@ -1388,7 +1392,7 @@ mod tests {
                 }
                 self.up = said.iter().map(|s| s.key).collect();
             }
-            said.iter().map(|s| format!("{}{}", s.name.map(|n| format!("{n}: ")).unwrap_or_default(), s.text)).collect()
+            said.iter().map(|s| format!("{}: {}", s.name, s.text)).collect()
         }
         /// The log, without how late lines were.
         fn log(&self) -> Vec<String> {
@@ -1862,11 +1866,11 @@ mod tests {
         c.after(3000);
         // We may know where it is and nothing else.
         c.says(&[(1, 7)]);
-        assert_eq!(c.after(300), ["Hey."]);
+        assert_eq!(c.after(300), ["Someone: Hey."]);
         c.town.borrow_mut().others[2].1.meters = 30.0;
         assert!(c.after(300).is_empty());
         c.town.borrow_mut().others[2].1.meters = 5.0;
-        assert_eq!(c.after(300), ["Hey."]);
+        assert_eq!(c.after(300), ["Someone: Hey."]);
         c.after(20000);
         // This one is over.
         c.says(&[(1, 5)]);
@@ -1878,8 +1882,8 @@ mod tests {
         c.after(3000);
         let log = [
             "Street, Woman 4.0 m away: Hi.",
-            "Street, somebody 3.0 m away: Hey.",
-            "Street, somebody, not shown since we can't find out who says it: First. Then. Last.",
+            "Street, Someone 3.0 m away: Hey.",
+            "Street, Someone, not shown since we can't find out who says it: First. Then. Last.",
             "Street, Man 9.0 m away: Hi.",
         ];
         assert_eq!(c.log(), log);
@@ -1943,11 +1947,11 @@ mod tests {
         c.says(&[(1, 3), (2, 4)]);
         assert_eq!(c.after(300), ["Tower: Hold.", "Lucia: Get in!"]);
         assert_eq!(c.log(), ["Street, Tower: Hold.", "Street, Lucia: Get in!"]);
-        // The player's own voice, when it isn't one we know, has no name.
+        // The player's own voice, when it isn't one we know, is one of the two.
         c.after(3000);
         c.puts(1, NAME, true, 0.0, true);
         c.says(&[(1, 0)]);
-        assert_eq!(c.after(300), ["Hi."]);
+        assert_eq!(c.after(300), ["Jason: Hi."]);
     }
 
     #[test]
@@ -2459,7 +2463,7 @@ mod tests {
             "Street, Woman shouting 28.0 m away: Hey.",
             "Street, Officer 120.0 m away, too far away: Stop!",
             "Street, Police with a megaphone 120.0 m away: Stop!",
-            "Street, somebody, not shown since we can't find out who says it: Hi.",
+            "Street, Someone, not shown since we can't find out who says it: Hi.",
             "Street, Woman in your ears, 2000.0 m away: Hi.",
         ];
         assert_eq!(c.log(), log);
@@ -2537,7 +2541,7 @@ mod tests {
         }
         assert_eq!(c.street.notes.iter().filter(|n| n.contains("isn't where we expect it")).count(), 1);
         c.says(&[(1, 0)]);
-        assert_eq!(c.after(300), ["Hi."]);
+        assert_eq!(c.after(300), ["Someone: Hi."]);
         // But not if it could before: then that's just someone we don't know.
         let mut c = corner();
         c.puts(1, NAME, true, 5.0, true);

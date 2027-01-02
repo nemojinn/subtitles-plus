@@ -659,6 +659,10 @@ impl Worker {
             radio.tracks = around.map_or_else(|| self.game.tracks(), |near| Game::tracks_of(near.station));
             self.diary.tracks(now, library, &radio);
         }
+        radio.talk = heard.iter().any(|h| {
+            let clip = &library.clips[h.clip as usize];
+            !clip.kind.is_video() && Director::ours(library, clip, &radio).is_some()
+        });
         let (theirs, went_up) = {
             // Read under the stage's lock, so that no line of ours comes in between.
             let mut stage = stage();
@@ -760,6 +764,7 @@ impl Worker {
                 })
             })
             .collect();
+        vicehook::pause(view.paused || !view.playing);
         self.follow_the_street(now, &view, theirs, names, &mut want);
         self.follow_the_songs(now, &view, fresh, &mut want);
         self.mind_the_silence(now, &view);
@@ -855,13 +860,20 @@ impl Worker {
             return self.song.wait(now);
         }
         let aside = view.game_line && self.settings.hide_for_game_lines;
-        let room = if view.playing && view.subtitles && !aside { AT_ONCE.saturating_sub(want.len()) } else { 0 };
+        let room = (view.playing && view.subtitles && !aside).then(|| AT_ONCE.saturating_sub(want.len()));
         let lines = self.song.step(&self.settings, now, &self.songs, &view.radio, fresh, room);
         for line in lines {
-            if line.name {
-                // In the corner, as a note, and away from what people say.
+            if let Some((name, artist)) = line.name {
+                // At the side, away from what people say: on a card if there can
+                // be one, or as a note.
                 if self.song_told.replace(line.number) != Some(line.number) {
-                    self.notes.push(line.text);
+                    let card = (self.script_runs && vicehook::has_cards()).then(|| window::card(&name, &artist));
+                    let how = if card.as_ref().is_some_and(Option::is_some) { "on a card" } else { "as a note" };
+                    log!("The song's name is up, {how}: {}", line.text);
+                    match card.flatten() {
+                        Some(card) => vicehook::show(card, line.text, line.until - line.since),
+                        None => self.notes.push(line.text),
+                    }
                 }
                 continue;
             }
@@ -907,7 +919,7 @@ impl Worker {
         let said = self.street.step(&self.settings, now, talk, &news, &screen, &self.game);
         want.extend(said.into_iter().map(|s| Want {
             key: (STREET | s.key.0, s.key.1),
-            name: s.name.filter(|_| names).map(|name| words.name(name)),
+            name: names.then(|| words.name(s.name)),
             color: Some(s.color),
             named: self.settings.name_colors,
             all: s.tint.is_some_and(|tint| tint <= self.settings.line_colors),
@@ -1148,7 +1160,7 @@ impl Diary {
             self.paused = view.paused;
             log!("{} (flags {:?})", if view.paused { "Paused" } else { "Back in the game" }, game.pause_flags());
         }
-        let Radio { on, station, riding, portable, away, tracks } = &view.radio;
+        let Radio { on, station, riding, portable, away, tracks, .. } = &view.radio;
         let state = (*on, *station, *riding || *portable, away.is_some());
         if self.station != Some(state) {
             self.station = Some(state);

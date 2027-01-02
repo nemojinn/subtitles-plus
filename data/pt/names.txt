@@ -8,6 +8,7 @@ Tower	Torre
 Officer	Policial
 Woman	Mulher
 Man	Homem
+Someone	Alguém
 Jason	Jason
 Lucia	Lucia
 Announcement	Aviso

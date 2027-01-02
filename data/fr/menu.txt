@@ -45,7 +45,7 @@ song_names	Titres des chansons	Le titre et l'artiste quand une chanson commence 
 lyrics	Vos propres paroles	Affiche les paroles d'une chanson depuis un fichier .lrc placé dans SubtitlesPlus\lyrics. Le mod n'en contient aucune.
 :How close	À quelle distance
 radio_distance	Distance de la radio, mètres	À quelle distance doit être une radio dans la maison. Normal : 8.
-tv_distance	Distance de la télé, mètres	À quelle distance doit être une télé. Normal : 4.
+tv_distance	Distance de la télé, mètres	À quelle distance doit être une télé. Normal : 6.
 street_distance	Distance dans la rue, mètres	À quelle distance doivent être les gens. Les murs ajoutent de la distance. La police, Jason, Lucia et les cris comptent depuis le double. Normal : 12.
 conversation_distance	Distance des conversations, mètres	À quelle distance doit être la suite d'une conversation déjà affichée. 0 : le double de la distance dans la rue. Normal : 0.
 police_radio_distance	Distance de la radio de police, mètres	À quelle distance doit être la radio d'un agent ou d'une voiture de police. 0 : la distance dans la rue. Normal : 4.

@@ -149,7 +149,7 @@ pub const PAGE: &[Tab] = &[
                 c"How close",
                 &[
                     ("radio_distance", c"Radio distance, meters", c"How close a radio in the house has to be. Normal is 8."),
-                    ("tv_distance", c"TV distance, meters", c"How close a TV has to be. Normal is 4."),
+                    ("tv_distance", c"TV distance, meters", c"How close a TV has to be. Normal is 6."),
                     (
                         "street_distance",
                         c"Street distance, meters",
@@ -315,7 +315,7 @@ const OF_A_PRESET: [(&str, [i32; 3]); 17] = [
     ("other_radios", [0, 1, 1]),
     ("song_names", [1, 1, 1]),
     ("radio_distance", [8, 8, 15]),
-    ("tv_distance", [4, 4, 8]),
+    ("tv_distance", [4, 6, 8]),
     ("street_distance", [12, 12, 20]),
 ];
 
@@ -782,7 +782,7 @@ mod tests {
         let page = Plain::new(&settings);
         assert_eq!(page.says(PRESET), 2);
         page.press(PRESET, 1);
-        let calm = ["jingles", "ads", "street", "announcements", "police_chases", "other_radios"];
+        let calm = ["jingles", "ads", "street", "announcements", "police_chases", "other_radios", "tv_distance"];
         assert_eq!(changes(&page, &mut settings, &mut own), calm);
         assert_eq!((page.says("street"), page.says("tv"), settings.size), (0, 1, 2));
         // One of them is different, so it's nobody's preset any more.

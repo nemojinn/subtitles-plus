@@ -401,7 +401,8 @@ int main(int argc, char **argv) { // game.exe <mod.asi> <lines|videos|street|cha
         SAY("a station, and 2 s later a song begins"); tune("radio_wktt"); playing("radio_wktt", 40, 0x11); wait(2.5); playing("radio_wktt", 100, SUZUKI); song = 0; song_clock = (float *)(tracks[0] + 0x120); wait(7);
         SAY("the pause menu for 3 s"); pause(1); wait(3); pause(0); SAY("back"); wait(5);
         SAY("out of the car and into the next, the song is at 20 s, and the game says so"); tune(0); wait(1); song = 20; tune("radio_wktt"); wait(8);
-        SAY("the names of songs off"); choose("Song names", 0); wait(.3); playing("radio_wktt", 100, OTHER); song = 0; wait(3); SAY("on"); choose("Song names", 1); wait(3);
+        SAY("the names of songs off"); choose("Song names", 0); wait(.3); playing("radio_wktt", 100, OTHER); song = 0; wait(3); SAY("on"); choose("Song names", 1); wait(4);
+        SAY("a DJ goes on over the next song"); tune(0); wait(.5); tune("radio_dirty_south_classics"); play(0, 373, 9); wait(2); playing("radio_dirty_south_classics", 100, THIRD); wait(14);
         tune(0); wait(.5); puts("END"); return 0; }
     if (!strcmp(argv[2], "lost")) { // the list of people isn't where it should be
         G64(0x099fb640) = 0; for (int i = 0; i < 12; i++) { SAY("line %d", i + 1); play(i % 4, i % 2 ? 2001 : 2002, 0); wait(.6); } wait(1.5);

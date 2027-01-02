@@ -12,6 +12,7 @@ use windows_sys::Win32::UI::HiDpi::{DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, 
 use windows_sys::Win32::UI::WindowsAndMessaging::*;
 use windows_sys::core::{BOOL, w};
 
+use crate::card::{self, Card, Letters};
 use crate::log::log;
 use crate::paint;
 use crate::vicehook::stage;
@@ -224,6 +225,74 @@ fn draw(rows: &[Row], width: i32, height: i32, look: &Look) -> Option<Picture> {
         }
         Some(Picture { dc, size })
     }
+}
+
+/// A line in white on black, for its letters alone. What is too long ends in
+/// dots.
+fn letters_of(text: &str, px: i32, bold: bool, widest: i32) -> Option<Letters> {
+    // SAFETY: as in `wrap`.
+    unsafe {
+        let mut dc = Dc(CreateCompatibleDC(std::ptr::null_mut()), Vec::new());
+        let (weight, face) = match bold {
+            true => (FW_SEMIBOLD, w!("Segoe UI Semibold")),
+            false => (FW_NORMAL, w!("Segoe UI")),
+        };
+        let (charset, quality) = (DEFAULT_CHARSET as u32, ANTIALIASED_QUALITY as u32);
+        let font = CreateFontW(-px, 0, 0, 0, weight as i32, 0, 0, 0, charset, 0, 0, quality, 0, face);
+        dc.1.push(font);
+        SelectObject(dc.0, font);
+        let measure = |s: &str| {
+            let (t, mut size) = (utf16(s), SIZE::default());
+            GetTextExtentPoint32W(dc.0, t.as_ptr(), t.len() as i32, &mut size);
+            size
+        };
+        let mut shown = text.to_owned();
+        let mut left: Vec<char> = text.chars().collect();
+        while measure(&shown).cx > widest && left.pop().is_some() {
+            shown = left.iter().collect::<String>().trim_end().to_owned() + "…";
+        }
+        let (size, mut metrics) = (measure(&shown), TEXTMETRICW::default());
+        GetTextMetricsW(dc.0, &mut metrics);
+        // Slanted ends may stick out.
+        let (width, height) = (size.cx + px / 8, size.cy);
+        let header = BITMAPINFOHEADER {
+            biSize: size_of::<BITMAPINFOHEADER>() as u32,
+            biWidth: width,
+            biHeight: -height,
+            biPlanes: 1,
+            biBitCount: 32,
+            ..Default::default()
+        };
+        let info = BITMAPINFO { bmiHeader: header, ..Default::default() };
+        let mut bits = std::ptr::null_mut();
+        let bitmap = CreateDIBSection(dc.0, &info, DIB_RGB_COLORS, &mut bits, std::ptr::null_mut(), 0);
+        if bitmap.is_null() || bits.is_null() {
+            return None;
+        }
+        SelectObject(dc.0, bitmap);
+        dc.1.push(bitmap);
+        SetBkMode(dc.0, TRANSPARENT as i32);
+        SetTextColor(dc.0, 0xff_ffff);
+        let t = utf16(&shown);
+        TextOutW(dc.0, 0, 0, t.as_ptr(), t.len() as i32);
+        GdiFlush();
+        let pixels = std::slice::from_raw_parts(bits.cast::<[u8; 4]>(), (width * height) as usize);
+        Some(Letters { width, height, base: metrics.tmAscent, cover: pixels.iter().map(|p| p[1]).collect() })
+    }
+}
+
+/// The card for a song, as large as the game's window needs it.
+pub fn card(name: &str, artist: &str) -> Option<Card> {
+    let mut r = RECT::default();
+    // SAFETY: asks for the size of a window, in real pixels.
+    unsafe {
+        let before = SetThreadDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
+        if let Some(game) = game_window(std::ptr::null_mut()) {
+            GetClientRect(game, &mut r);
+        }
+        SetThreadDpiAwarenessContext(before);
+    }
+    card::paint((r.right, r.bottom), name, artist, letters_of)
 }
 
 unsafe extern "system" fn on_message(window: HWND, message: u32, wp: WPARAM, lp: LPARAM) -> LRESULT {
