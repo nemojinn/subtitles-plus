@@ -10,6 +10,8 @@ use crate::paint::Named;
 /// A line outlives its time by this much, in case nobody comes to clear it.
 const SPARE_MS: u32 = 400;
 const RETRY: Duration = Duration::from_millis(250);
+/// A line of the game's that is still there after so many turns won't go.
+const TRIES: u32 = 30;
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct Want {
@@ -36,6 +38,10 @@ pub trait Screen {
     fn clear(&mut self, handle: u32);
     /// What is in its three places.
     fn handles(&self) -> Option<[u32; 3]>;
+    /// Where in the box these of the game's texts are.
+    fn handles_of(&self, texts: &[u32]) -> Vec<u32>;
+    /// Takes a line of the game's down, a frame later maybe.
+    fn take_down(&mut self, handle: u32);
 }
 
 #[derive(Debug)]
@@ -57,6 +63,10 @@ pub struct Stage {
     pub renamed: bool,
     /// Our own window shows the lines, so they stay out of the box.
     pub window: bool,
+    /// Texts of the game's that we show ourselves, so its own go.
+    pub take: Vec<u32>,
+    /// One that stayed up all the same, and for how many turns.
+    stays: (u32, u32),
     /// The script has had a turn.
     pub runs: bool,
     /// Lines we took down a moment ago.
@@ -101,6 +111,8 @@ impl Stage {
             grey: None,
             renamed: false,
             window: false,
+            take: Vec::new(),
+            stays: (0, 0),
             runs: false,
             past: Vec::new(),
             same_handles: false,
@@ -112,6 +124,11 @@ impl Stage {
 
     pub fn set(&mut self, want: Vec<Want>) {
         self.want = want;
+    }
+
+    /// Whether lines of the game's go if we want them to.
+    pub fn can_take(&self) -> bool {
+        self.runs && self.stays.1 < TRIES
     }
 
     pub fn wants(&self) -> &[Want] {
@@ -148,6 +165,15 @@ impl Stage {
             }
             stays
         });
+        if !self.take.is_empty() && self.stays.1 < TRIES {
+            let up = screen.handles().unwrap_or_default();
+            for handle in screen.handles_of(&self.take).into_iter().filter(|h| up.contains(h)) {
+                screen.take_down(handle);
+                self.stays = (handle, if self.stays.0 == handle { self.stays.1 + 1 } else { 1 });
+                past.retain(|p| p.0 != handle);
+                past.push((handle, now));
+            }
+        }
         // Most of the time there's nothing to do, and this is the game's own thread.
         if want.is_empty() && shown.is_empty() {
             return;
@@ -209,6 +235,8 @@ mod tests {
         refuse: bool,
         /// Give out numbers that aren't the ones in the box.
         other_numbers: bool,
+        /// Lines of the game's own stay, whatever we do.
+        stubborn: bool,
     }
     impl Box3 {
         fn add(&mut self, text: &str, ms: i32) -> u32 {
@@ -238,6 +266,13 @@ mod tests {
         fn clear(&mut self, handle: u32) {
             let h = if self.other_numbers { handle - 1000 } else { handle };
             self.lines.retain(|l| l.0 != h);
+        }
+        fn handles_of(&self, texts: &[u32]) -> Vec<u32> {
+            // A text's number is a hundred more than its line's.
+            texts.iter().map(|text| text - 100).collect()
+        }
+        fn take_down(&mut self, handle: u32) {
+            self.lines.retain(|l| l.0 != handle || self.stubborn);
         }
         fn handles(&self) -> Option<[u32; 3]> {
             let mut h = [0; 3];
@@ -400,6 +435,27 @@ mod tests {
         b.pass(1000);
         s.turn(t + 1100 * MS, &mut b);
         assert_eq!(b.texts(), ["Robyn: Wait!", "Too.", "Three."]);
+    }
+
+    #[test]
+    fn takes_a_line_of_the_games_down_to_show_it_itself() {
+        let t = Instant::now();
+        let (mut stage, mut screen) = (Stage::new(), Box3::default());
+        screen.add("Turn that off.", 9000);
+        screen.add("In Spanish: Hello.", 9000);
+        stage.take = vec![102];
+        stage.set(vec![want(1, "", 0, "Hello.", t + 900 * MS)]);
+        stage.turn(t, &mut screen);
+        assert_eq!(screen.texts(), ["Turn that off.", "Hello."]);
+        stage.turn(t + 16 * MS, &mut screen);
+        assert_eq!(stage.game_lines(t, screen.handles().unwrap()), [1]);
+        assert!(stage.can_take());
+        // If that doesn't work, the game's stays and we leave it alone.
+        let (mut stage, mut screen) = (Stage::new(), Box3 { stubborn: true, ..Box3::default() });
+        screen.add("In Spanish: Hello.", 9000);
+        stage.take = vec![101];
+        (0..TRIES).for_each(|n| stage.turn(t + n * MS, &mut screen));
+        assert!(!stage.can_take());
     }
 
     #[test]

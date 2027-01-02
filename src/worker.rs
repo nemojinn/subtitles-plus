@@ -676,6 +676,9 @@ impl Worker {
             // Read under the stage's lock, so that no line of ours comes in between.
             let mut stage = stage();
             let theirs = self.game.subtitle_handles().map_or(Vec::new(), |h| stage.game_lines(now, h));
+            // Those that are about to go don't count.
+            let going = self.game.handles_of(&stage.take);
+            let theirs: Vec<_> = theirs.into_iter().filter(|h| !going.contains(h)).collect();
             (theirs, std::mem::take(&mut stage.went_up))
         };
         for (key, ms) in went_up {
@@ -735,11 +738,17 @@ impl Worker {
         notes.iter().for_each(|note| log!("{note}"));
         if let Some(playing) = &mut playing {
             playing.sees(&theirs);
+            if stage().can_take() && self.game.can_take_down() {
+                playing.take_over();
+            }
         }
         self.diary.wishes(playing.as_ref());
         let names = self.settings.names && self.speaker_names;
         let colors = self.settings.name_colors;
         let captions = self.director.step(&settings, library, now, &heard, playing.as_ref(), &view);
+        let ours = playing.iter().flat_map(|p| p.wishes.iter().flatten()).filter(|wish| wish.ours);
+        let take = ours.filter(|wish| captions.iter().any(|c| c.clip == THEIRS && c.line == wish.number));
+        let take = take.map(|wish| wish.number).collect();
         let words = &self.words[self.language].1;
         let mut want: Vec<Want> = captions
             .iter()
@@ -792,6 +801,7 @@ impl Worker {
                 self.unseen = if unseen { self.unseen + self.took } else { Duration::ZERO };
             }
             stage.set(want);
+            stage.take = take;
         }
     }
 
@@ -1093,15 +1103,18 @@ impl Diary {
     fn wishes(&mut self, playing: Option<&Playing>) {
         let wishes = playing.and_then(|p| p.wishes.as_deref()).unwrap_or_default();
         self.wishes.retain(|number| wishes.iter().any(|wish| wish.number == *number));
-        for wish in wishes.iter().filter(|wish| wish.up || wish.ms >= SETTLED_MS) {
+        for wish in wishes.iter().filter(|wish| wish.up || wish.ours || wish.ms >= SETTLED_MS) {
             if self.wishes.contains(&wish.number) {
                 continue;
             }
             self.wishes.push(wish.number);
             self.wished += 1;
             if self.wished <= MOST {
-                let who =
-                    if wish.up { "the game shows this itself" } else { "the game leaves this out, so we show it" };
+                let who = match (wish.up, wish.ours) {
+                    (true, _) => "the game shows this itself",
+                    (_, true) => "in another language, so we show it in the game's place",
+                    _ => "the game leaves this out, so we show it",
+                };
                 log!("TV, {who}: {}", wish.text);
             }
         }

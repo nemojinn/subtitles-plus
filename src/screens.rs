@@ -46,10 +46,15 @@ pub struct Reading {
 }
 
 /// A line of its own that the game would like to have on screen.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Wish {
     pub number: u32,
+    /// Without the "In Spanish:".
     pub text: String,
+    /// It had that. The game shows such a line all in grey.
+    pub foreign: bool,
+    /// We show it in the game's place.
+    pub ours: bool,
     /// It has it on screen. It doesn't if the TV is too far away or too quiet for
     /// its taste, or if there's no room.
     pub up: bool,
@@ -59,6 +64,37 @@ pub struct Wish {
     pub left_ms: u32,
     /// How many ms ago the game asked for it.
     pub asked_ms: u32,
+}
+
+/// How "Spanish" begins in the languages of the game.
+const SPANISH: [&str; 6] = ["spanish", "español", "espagnol", "spagnolo", "espanhol", "испанск"];
+
+/// A line of the game's without the "In Spanish:" in front of what somebody
+/// says, and whether it had one. Where a second person begins, a dash stays.
+pub fn without_label(text: &str) -> (String, bool) {
+    let all: Vec<_> = text.split_whitespace().collect();
+    let (mut out, mut foreign, mut i) = (Vec::new(), false, 0);
+    while let Some(&word) = all.get(i) {
+        // "In Spanish:", "En espagnol :", "По-испански:"
+        let begins = |at: usize| {
+            let word = all.get(at)?;
+            let is_it = SPANISH.iter().any(|language| word.to_lowercase().contains(language));
+            let colon = if word.ends_with(':') { at } else { at + 1 };
+            (is_it && (colon == at || all.get(colon) == Some(&":"))).then_some(colon + 1)
+        };
+        let small = word.chars().count() <= 3;
+        match begins(i).or_else(|| small.then(|| begins(i + 1)).flatten()) {
+            Some(next) => {
+                out.extend((!out.is_empty()).then_some("-"));
+                (foreign, i) = (true, next);
+            }
+            None => {
+                out.push(word);
+                i += 1;
+            }
+        }
+    }
+    (if foreign { out.join(" ") } else { text.to_owned() }, foreign)
 }
 
 /// What the game knows about an open video. `bink` is the player's handle.
@@ -89,7 +125,15 @@ impl Playing {
     /// what we find in its lists.
     pub fn sees(&mut self, lines: &[(u32, String)]) {
         for wish in self.wishes.iter_mut().flatten() {
-            wish.up |= lines.iter().any(|(_, line)| plain(line).contains(&wish.text));
+            wish.up |= lines.iter().any(|(_, line)| without_label(&plain(line)).0.contains(&wish.text));
+        }
+    }
+
+    /// From here on we show those that only say what something in another
+    /// language means, so that the words and what they mean go together.
+    pub fn take_over(&mut self) {
+        for wish in self.wishes.iter_mut().flatten().filter(|wish| wish.foreign) {
+            (wish.ours, wish.up) = (true, false);
         }
     }
 }
@@ -438,7 +482,7 @@ mod tests {
     fn asks_for_the_games_own_lines_until_it_has_them() {
         let mut r = Room::new();
         r.screens.opened(0x10, "tv/a".into(), None);
-        r.game.wishes = vec![Wish { number: 5, text: "Hi.".into(), up: true, ms: 0, left_ms: 900, asked_ms: 0 }];
+        r.game.wishes = vec![Wish { number: 5, text: "Hi.".into(), up: true, left_ms: 900, ..Wish::default() }];
         let theirs = |r: &mut Room| {
             r.at(&[(0x10, TV)]);
             r.at(&[(0x10, TV)]);
@@ -469,7 +513,15 @@ mod tests {
         // frame late, and what a channel that's gone by now had asked for.
         let wish = |number, start: u32, end: u32| {
             let asked_ms = 1297_u32.saturating_sub(start + 33);
-            Wish { number, text: "Hi.".into(), up: false, ms: asked_ms, left_ms: end - 1297, asked_ms }
+            Wish {
+                number,
+                text: "Hi.".into(),
+                up: false,
+                ms: asked_ms,
+                left_ms: end - 1297,
+                asked_ms,
+                ..Wish::default()
+            }
         };
         r.game.wishes = vec![wish(1, 1000, 3000), wish(2, 1200, 4000), wish(3, 1100, 2500), wish(4, 1000, 9000)];
         let mut hears = |places: &[(usize, Place)], ms: u32| {
@@ -490,7 +542,15 @@ mod tests {
 
     #[test]
     fn believes_what_is_on_screen() {
-        let wish = |number, text: &str, up| Wish { number, text: text.into(), up, ms: 90, left_ms: 900, asked_ms: 110 };
+        let wish = |number, text: &str, up| Wish {
+            number,
+            text: text.into(),
+            up,
+            ms: 90,
+            left_ms: 900,
+            asked_ms: 110,
+            ..Wish::default()
+        };
         let wishes = Some(vec![wish(1, "Buy one now!", false), wish(2, "Or two.", false), wish(3, "Bye.", true)]);
         let mut playing = Playing { clip: 1, ms: 0, theirs: [].into(), wishes };
         let up = |p: &Playing| p.wishes.iter().flatten().map(|wish| wish.up).collect::<Vec<_>>();
@@ -498,5 +558,29 @@ mod tests {
         assert_eq!(up(&playing), [false, false, true]);
         playing.sees(&[(7, "Lucia: Bye.".into()), (8, "~HC_0x00000222~TV:~s~ Buy one~n~now!".into())]);
         assert_eq!(up(&playing), [true, false, true]);
+    }
+
+    #[test]
+    fn takes_lines_over_that_say_what_language_it_is() {
+        for (line, without) in [
+            ("In Spanish: Easy, my love.", "Easy, my love."),
+            ("In Spanish: José Luis... In Spanish: Father?", "José Luis... - Father?"),
+            ("In Spanish: Stick to the plan: distract Marisol", "Stick to the plan: distract Marisol"),
+            ("En espagnol : Où est Marisol ?", "Où est Marisol ?"),
+            ("In spagnolo: Dov'è?", "Dov'è?"),
+            ("По-испански: Где она?", "Где она?"),
+        ] {
+            assert_eq!(without_label(line), (without.into(), true));
+        }
+        for line in ["It's easy: speak Spanish.", "Learn this in Spanish class: hola.", "Lucia:  Hi."] {
+            assert_eq!(without_label(line), (line.into(), false));
+        }
+        let wish = |number, foreign| Wish { number, text: "Easy.".into(), foreign, ..Wish::default() };
+        let mut playing =
+            Playing { clip: 1, ms: 0, theirs: [].into(), wishes: Some(vec![wish(1, true), wish(2, false)]) };
+        playing.sees(&[(7, "~HC_0x00000333~In Spanish: Easy.~s~".into())]);
+        playing.take_over();
+        let all: Vec<_> = playing.wishes.iter().flatten().map(|wish| (wish.ours, wish.up)).collect();
+        assert_eq!(all, [(true, false), (false, true)]);
     }
 }

@@ -157,6 +157,12 @@ impl Screen for Box3 {
     fn handles(&self) -> Option<[u32; 3]> {
         self.game.subtitle_handles()
     }
+    fn handles_of(&self, texts: &[u32]) -> Vec<u32> {
+        self.game.handles_of(texts)
+    }
+    fn take_down(&mut self, handle: u32) {
+        self.game.take_down(handle);
+    }
 }
 
 /// Runs on the game's thread for as long as the game does.

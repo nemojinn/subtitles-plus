@@ -232,7 +232,7 @@ impl Director {
         if !wishes.is_empty() {
             self.wish = Some(now);
         }
-        if wishes.iter().any(|wish| wish.up) {
+        if wishes.iter().any(|wish| wish.up || wish.ours) {
             self.video_line = Some(now);
         }
         let hide = settings.hide_for_game_lines && self.game_talks(now);
@@ -310,7 +310,7 @@ impl Director {
         let left_out = playing.wishes.iter().flatten().filter(|wish| !wish.up).filter_map(|wish| {
             let at = wish.ms.saturating_add_signed(-settings.tv_delay_ms);
             let end = at.saturating_add(wish.left_ms);
-            (at >= SETTLED_MS).then(|| self.caption(THEIRS, wish.number, [0, at, end])).flatten()
+            (wish.ours || at >= SETTLED_MS).then(|| self.caption(THEIRS, wish.number, [0, at, end])).flatten()
         });
         lines.extend(left_out);
         // What it shows itself is only what they mean.
@@ -453,7 +453,8 @@ mod tests {
         }
         /// The game would like to have line 7 on screen, or has it there.
         fn wants(&mut self, up: bool, ms: u32, left_ms: u32) {
-            self.wishes = Some(vec![Wish { number: 7, text: "Hi.".into(), up, ms, left_ms, asked_ms: ms }]);
+            self.wishes =
+                Some(vec![Wish { number: 7, text: "Hi.".into(), up, ms, left_ms, asked_ms: ms, ..Wish::default() }]);
         }
     }
 

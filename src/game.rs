@@ -9,7 +9,7 @@
 use crate::clips::ID;
 use crate::director::{Nearby, Radio, Track};
 use crate::mem::{address, copy, pointer, read, text};
-use crate::screens::{Place, Reading, Source, Wish};
+use crate::screens::{Place, Reading, Source, Wish, without_label};
 use crate::street::{Air, Clock, How, Line, Own, People, Person, Talker, between, plain};
 
 pub const STAMP: u32 = 0x6af7_83d4;
@@ -102,6 +102,12 @@ const PLAYER: usize = 0x0ab5_6e38;
 const SUBTITLES: usize = 0x0ab8_3dc8;
 const SUBTITLE_PLACES: [usize; 3] = [0x30, 0x48, 0x60];
 const SUBTITLE_HANDLE: usize = 0xc;
+/// The function that the game takes one of its lines down with: it gets that
+/// place and the line's number. All it does is put the wish in a queue made for
+/// several threads. This is how it begins.
+const TAKE_DOWN: usize = 0x027f_7d40;
+const TAKE_DOWN_CODE: [u8; 16] =
+    [0x44, 0x8b, 0x02, 0x45, 0x85, 0xc0, 0x0f, 0x84, 0x9b, 0x00, 0x00, 0x00, 0x8b, 0x81, 0xc8, 0x00];
 
 /// 0x14035f150: the options screen's values. 0x145917cd0 reads the fields.
 const OPTIONS: usize = 0x0aad_3ce0;
@@ -242,6 +248,8 @@ const ENTRY_WORDS: usize = 0x70 / 4;
 const ENTRY_TEXT: usize = 0x20 / 4;
 const ENTRY_KIND: usize = 0x38 / 4;
 const ENTRY_SOURCE: usize = 0x3c / 4;
+/// The number that the line has in the box, once it's there.
+const ENTRY_HANDLE: usize = 0x48 / 4;
 const ENTRY_MS: usize = 0x58 / 4;
 const ENTRY_ASKED: usize = 0x64 / 4;
 /// 0x14035f1b0: a text has to wait for so many ms before it comes up. That's one
@@ -542,6 +550,25 @@ impl Game {
         copy(queue + first + SUBTITLE_HANDLE, &mut words).then(|| SUBTITLE_PLACES.map(|p| words[(p - first) / 4]))
     }
 
+    /// Whether the function for that is where we know it.
+    pub fn can_take_down(&self) -> bool {
+        let mut code = [0u8; 16];
+        copy(self.at(TAKE_DOWN), &mut code) && code == TAKE_DOWN_CODE
+    }
+
+    /// Takes a line down, one of the game's own as well.
+    pub fn take_down(&self, mut handle: u32) {
+        let Some(queue) = pointer(self.at(SUBTITLES)).filter(|_| handle != 0 && self.can_take_down()) else {
+            return;
+        };
+        // SAFETY: that is the function, going by its code, and the place it
+        // works on. A number that isn't in the box anymore is simply not found.
+        unsafe {
+            let take_down: extern "C" fn(usize, *mut u32) = std::mem::transmute(self.at(TAKE_DOWN));
+            take_down(queue, &mut handle);
+        }
+    }
+
     /// What the line with this handle says, marks and all.
     pub fn subtitle(&self, handle: u32) -> Option<String> {
         let queue = pointer(self.at(SUBTITLES)).filter(|_| handle != 0)?;
@@ -733,6 +760,16 @@ impl Game {
         Some(entries.collect())
     }
 
+    /// Where in the box these of its texts are, as far as they are there.
+    pub fn handles_of(&self, numbers: &[u32]) -> Vec<u32> {
+        if numbers.is_empty() {
+            return Vec::new();
+        }
+        let asked = self.texts_asked_for().unwrap_or_default();
+        let ours = asked.iter().filter(|entry| numbers.contains(&entry[0]) && entry[ENTRY_HANDLE] != 0);
+        ours.map(|entry| entry[ENTRY_HANDLE]).collect()
+    }
+
     /// How long the game makes a text wait before it comes up, in ms.
     pub fn texts_wait(&self) -> u32 {
         let which = read::<u8>(self.at(TEXT_WAITS) + 12).filter(|&which| which < 3);
@@ -894,9 +931,12 @@ impl Source for Game {
         let (now, waits) = (read::<u32>(self.at(TEXT_CLOCK))?, self.texts_wait());
         let wish = |entry: &[u32; ENTRY_WORDS]| {
             let since = now.checked_sub(entry[ENTRY_ASKED])?;
+            let (text, foreign) = without_label(&plain(&Self::letters(&entry[ENTRY_TEXT..])?));
             Some(Wish {
                 number: entry[0],
-                text: Some(plain(&Self::letters(&entry[ENTRY_TEXT..])?)).filter(|text| !text.is_empty())?,
+                text: Some(text).filter(|text| !text.is_empty())?,
+                foreign,
+                ours: false,
                 up: up.contains(&entry[0]),
                 ms: since.saturating_sub(waits),
                 left_ms: entry[ENTRY_MS].saturating_sub(since),
